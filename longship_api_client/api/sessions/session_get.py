@@ -1,52 +1,54 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response
 from ... import errors
-
-from ...models.session_dto import SessionDto
+from ...client import AuthenticatedClient, Client
 from ...models.longship_error import LongshipError
+from ...models.session_dto import SessionDto
+from ...types import Response
 
 
 def _get_kwargs(
     id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/v1/sessions/{id}".format(
-            id=id,
-        ),
+        "url": f"/v1/sessions/{id}",
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[LongshipError, SessionDto]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | SessionDto | None:
+    if response.status_code == 200:
         response_200 = SessionDto.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.NOT_FOUND:
-        response_404 = LongshipError.from_dict(response.json())
-
-        return response_404
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 404:
+        response_404 = LongshipError.from_dict(response.json())
+
+        return response_404
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -54,8 +56,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[LongshipError, SessionDto]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | SessionDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -67,8 +69,8 @@ def _build_response(
 def sync_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[LongshipError, SessionDto]]:
+    client: AuthenticatedClient | Client,
+) -> Response[LongshipError | SessionDto]:
     """Gets the session.
 
      Gets the session base on the id.
@@ -81,7 +83,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[LongshipError, SessionDto]]
+        Response[LongshipError | SessionDto]
     """
 
     kwargs = _get_kwargs(
@@ -98,8 +100,8 @@ def sync_detailed(
 def sync(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[LongshipError, SessionDto]]:
+    client: AuthenticatedClient | Client,
+) -> LongshipError | SessionDto | None:
     """Gets the session.
 
      Gets the session base on the id.
@@ -112,7 +114,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[LongshipError, SessionDto]
+        LongshipError | SessionDto
     """
 
     return sync_detailed(
@@ -124,8 +126,8 @@ def sync(
 async def asyncio_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[LongshipError, SessionDto]]:
+    client: AuthenticatedClient | Client,
+) -> Response[LongshipError | SessionDto]:
     """Gets the session.
 
      Gets the session base on the id.
@@ -138,7 +140,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[LongshipError, SessionDto]]
+        Response[LongshipError | SessionDto]
     """
 
     kwargs = _get_kwargs(
@@ -153,8 +155,8 @@ async def asyncio_detailed(
 async def asyncio(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[LongshipError, SessionDto]]:
+    client: AuthenticatedClient | Client,
+) -> LongshipError | SessionDto | None:
     """Gets the session.
 
      Gets the session base on the id.
@@ -167,7 +169,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[LongshipError, SessionDto]
+        LongshipError | SessionDto
     """
 
     return (

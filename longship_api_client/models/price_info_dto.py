@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="PriceInfoDto")
 
@@ -18,29 +15,29 @@ T = TypeVar("T", bound="PriceInfoDto")
 class PriceInfoDto:
     """
     Attributes:
-        start_price (Union[Unset, float]):
-        energy_price (Union[Unset, float]):
-        total_parking_time_in_minutes (Union[Unset, float]):
-        total_parking_time_steps (Union[Unset, int]):
-        parking_time_price (Union[Unset, float]):
-        total_charging_time_in_minutes (Union[Unset, float]):
-        total_charging_time_steps (Union[Unset, int]):
-        charging_time_price (Union[Unset, float]):
-        total_price (Union[Unset, float]):
+        start_price (float | Unset):
+        energy_price (float | Unset):
+        total_parking_time_in_minutes (float | Unset):
+        total_parking_time_steps (int | Unset):
+        parking_time_price (float | Unset):
+        total_charging_time_in_minutes (float | Unset):
+        total_charging_time_steps (int | Unset):
+        charging_time_price (float | Unset):
+        total_price (float | Unset):
     """
 
-    start_price: Union[Unset, float] = UNSET
-    energy_price: Union[Unset, float] = UNSET
-    total_parking_time_in_minutes: Union[Unset, float] = UNSET
-    total_parking_time_steps: Union[Unset, int] = UNSET
-    parking_time_price: Union[Unset, float] = UNSET
-    total_charging_time_in_minutes: Union[Unset, float] = UNSET
-    total_charging_time_steps: Union[Unset, int] = UNSET
-    charging_time_price: Union[Unset, float] = UNSET
-    total_price: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    start_price: float | Unset = UNSET
+    energy_price: float | Unset = UNSET
+    total_parking_time_in_minutes: float | Unset = UNSET
+    total_parking_time_steps: int | Unset = UNSET
+    parking_time_price: float | Unset = UNSET
+    total_charging_time_in_minutes: float | Unset = UNSET
+    total_charging_time_steps: int | Unset = UNSET
+    charging_time_price: float | Unset = UNSET
+    total_price: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         start_price = self.start_price
 
         energy_price = self.energy_price
@@ -59,7 +56,7 @@ class PriceInfoDto:
 
         total_price = self.total_price
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if start_price is not UNSET:
@@ -84,8 +81,8 @@ class PriceInfoDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         start_price = d.pop("startPrice", UNSET)
 
         energy_price = d.pop("energyPrice", UNSET)
@@ -120,7 +117,7 @@ class PriceInfoDto:
         return price_info_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,48 +1,49 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response
 from ... import errors
-
-from ...models.tariff_distribution_get_dto import TariffDistributionGetDto
+from ...client import AuthenticatedClient, Client
 from ...models.longship_error import LongshipError
+from ...models.tariff_distribution_get_dto import TariffDistributionGetDto
+from ...types import Response
 
 
 def _get_kwargs(
     id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": "/v1/tariffdistributions/{id}".format(
-            id=id,
-        ),
+        "url": f"/v1/tariffdistributions/{id}",
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[LongshipError, TariffDistributionGetDto]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | TariffDistributionGetDto | None:
+    if response.status_code == 200:
         response_200 = TariffDistributionGetDto.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.NOT_FOUND:
+    if response.status_code == 404:
         response_404 = LongshipError.from_dict(response.json())
 
         return response_404
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -50,8 +51,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[LongshipError, TariffDistributionGetDto]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | TariffDistributionGetDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,8 +64,8 @@ def _build_response(
 def sync_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[LongshipError, TariffDistributionGetDto]]:
+    client: AuthenticatedClient | Client,
+) -> Response[LongshipError | TariffDistributionGetDto]:
     """Gets the tariffdistribution.
 
      Gets the tariffdistribution base on the id.
@@ -77,7 +78,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[LongshipError, TariffDistributionGetDto]]
+        Response[LongshipError | TariffDistributionGetDto]
     """
 
     kwargs = _get_kwargs(
@@ -94,8 +95,8 @@ def sync_detailed(
 def sync(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[LongshipError, TariffDistributionGetDto]]:
+    client: AuthenticatedClient | Client,
+) -> LongshipError | TariffDistributionGetDto | None:
     """Gets the tariffdistribution.
 
      Gets the tariffdistribution base on the id.
@@ -108,7 +109,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[LongshipError, TariffDistributionGetDto]
+        LongshipError | TariffDistributionGetDto
     """
 
     return sync_detailed(
@@ -120,8 +121,8 @@ def sync(
 async def asyncio_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[LongshipError, TariffDistributionGetDto]]:
+    client: AuthenticatedClient | Client,
+) -> Response[LongshipError | TariffDistributionGetDto]:
     """Gets the tariffdistribution.
 
      Gets the tariffdistribution base on the id.
@@ -134,7 +135,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[LongshipError, TariffDistributionGetDto]]
+        Response[LongshipError | TariffDistributionGetDto]
     """
 
     kwargs = _get_kwargs(
@@ -149,8 +150,8 @@ async def asyncio_detailed(
 async def asyncio(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[LongshipError, TariffDistributionGetDto]]:
+    client: AuthenticatedClient | Client,
+) -> LongshipError | TariffDistributionGetDto | None:
     """Gets the tariffdistribution.
 
      Gets the tariffdistribution base on the id.
@@ -163,7 +164,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[LongshipError, TariffDistributionGetDto]
+        LongshipError | TariffDistributionGetDto
     """
 
     return (

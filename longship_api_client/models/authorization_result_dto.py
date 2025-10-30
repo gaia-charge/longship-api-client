@@ -1,16 +1,14 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from ..models.authorization_result_dto_status import AuthorizationResultDtoStatus
-from typing import Union
 from ..models.authorization_result_dto_reason import AuthorizationResultDtoReason
+from ..models.authorization_result_dto_status import AuthorizationResultDtoStatus
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.authorization_assertion_dto import AuthorizationAssertionDto
@@ -23,41 +21,37 @@ T = TypeVar("T", bound="AuthorizationResultDto")
 class AuthorizationResultDto:
     """
     Attributes:
-        assertion (Union[Unset, List['AuthorizationAssertionDto']]):
-        status (Union[Unset, AuthorizationResultDtoStatus]):  Default: AuthorizationResultDtoStatus.ACCEPTED.
-        reason (Union[Unset, AuthorizationResultDtoReason]):  Default: AuthorizationResultDtoReason.APPROVEDBYREMOTE.
-        description (Union[Unset, str]):
+        assertion (list[AuthorizationAssertionDto] | Unset):
+        status (AuthorizationResultDtoStatus | Unset):  Default: AuthorizationResultDtoStatus.ACCEPTED.
+        reason (AuthorizationResultDtoReason | Unset):  Default: AuthorizationResultDtoReason.APPROVEDBYREMOTE.
+        description (str | Unset):
     """
 
-    assertion: Union[Unset, List["AuthorizationAssertionDto"]] = UNSET
-    status: Union[Unset, AuthorizationResultDtoStatus] = (
-        AuthorizationResultDtoStatus.ACCEPTED
-    )
-    reason: Union[Unset, AuthorizationResultDtoReason] = (
-        AuthorizationResultDtoReason.APPROVEDBYREMOTE
-    )
-    description: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    assertion: list[AuthorizationAssertionDto] | Unset = UNSET
+    status: AuthorizationResultDtoStatus | Unset = AuthorizationResultDtoStatus.ACCEPTED
+    reason: AuthorizationResultDtoReason | Unset = AuthorizationResultDtoReason.APPROVEDBYREMOTE
+    description: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        assertion: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        assertion: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.assertion, Unset):
             assertion = []
             for assertion_item_data in self.assertion:
                 assertion_item = assertion_item_data.to_dict()
                 assertion.append(assertion_item)
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason.value
 
         description = self.description
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if assertion is not UNSET:
@@ -72,10 +66,10 @@ class AuthorizationResultDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.authorization_assertion_dto import AuthorizationAssertionDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         assertion = []
         _assertion = d.pop("assertion", UNSET)
         for assertion_item_data in _assertion or []:
@@ -84,15 +78,15 @@ class AuthorizationResultDto:
             assertion.append(assertion_item)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, AuthorizationResultDtoStatus]
-        if isinstance(_status, Unset) or _status is None:
+        status: AuthorizationResultDtoStatus | Unset
+        if isinstance(_status, Unset):
             status = UNSET
         else:
             status = AuthorizationResultDtoStatus(_status)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, AuthorizationResultDtoReason]
-        if isinstance(_reason, Unset) or _reason is None:
+        reason: AuthorizationResultDtoReason | Unset
+        if isinstance(_reason, Unset):
             reason = UNSET
         else:
             reason = AuthorizationResultDtoReason(_reason)
@@ -110,7 +104,7 @@ class AuthorizationResultDto:
         return authorization_result_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

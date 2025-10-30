@@ -1,28 +1,24 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
+from ..models.location_evse_dto_capabilities_item import LocationEVSEDtoCapabilitiesItem
+from ..models.location_evse_dto_parking_restrictions_item import LocationEVSEDtoParkingRestrictionsItem
+from ..models.location_evse_dto_status import LocationEVSEDtoStatus
 from ..types import UNSET, Unset
 
-from dateutil.parser import isoparse
-from ..models.location_evse_dto_parking_restrictions_item import (
-    LocationEVSEDtoParkingRestrictionsItem,
-)
-from ..models.location_evse_dto_capabilities_item import LocationEVSEDtoCapabilitiesItem
-import datetime
-from typing import Union
-from ..models.location_evse_dto_status import LocationEVSEDtoStatus
-
 if TYPE_CHECKING:
-    from ..models.display_text_dto import DisplayTextDto
-    from ..models.image_dto import ImageDto
-    from ..models.geo_location_dto import GeoLocationDto
-    from ..models.status_schedule_dto import StatusScheduleDto
     from ..models.connector_dto import ConnectorDto
+    from ..models.display_text_dto import DisplayTextDto
+    from ..models.geo_location_dto import GeoLocationDto
+    from ..models.image_dto import ImageDto
+    from ..models.status_schedule_dto import StatusScheduleDto
 
 
 T = TypeVar("T", bound="LocationEVSEDto")
@@ -32,47 +28,45 @@ T = TypeVar("T", bound="LocationEVSEDto")
 class LocationEVSEDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        chargepointid (Union[Unset, str]):
-        latitude (Union[Unset, float]):
-        longitude (Union[Unset, float]):
-        uid (Union[Unset, str]):
-        evse_id (Union[Unset, str]):
-        status (Union[Unset, LocationEVSEDtoStatus]):  Default: LocationEVSEDtoStatus.AVAILABLE.
-        status_schedule (Union[Unset, List['StatusScheduleDto']]):
-        capabilities (Union[Unset, List[LocationEVSEDtoCapabilitiesItem]]):
-        connectors (Union[Unset, List['ConnectorDto']]):
-        floor_level (Union[Unset, str]):
-        coordinates (Union[Unset, GeoLocationDto]):
-        physical_reference (Union[Unset, str]):
-        directions (Union[Unset, List['DisplayTextDto']]):
-        parking_restrictions (Union[Unset, List[LocationEVSEDtoParkingRestrictionsItem]]):
-        images (Union[Unset, List['ImageDto']]):
-        last_updated (Union[Unset, datetime.datetime]):
+        id (str | Unset):
+        chargepointid (str | Unset):
+        latitude (float | Unset):
+        longitude (float | Unset):
+        uid (str | Unset):
+        evse_id (str | Unset):
+        status (LocationEVSEDtoStatus | Unset):  Default: LocationEVSEDtoStatus.AVAILABLE.
+        status_schedule (list[StatusScheduleDto] | Unset):
+        capabilities (list[LocationEVSEDtoCapabilitiesItem] | Unset):
+        connectors (list[ConnectorDto] | Unset):
+        floor_level (str | Unset):
+        coordinates (GeoLocationDto | Unset):
+        physical_reference (str | Unset):
+        directions (list[DisplayTextDto] | Unset):
+        parking_restrictions (list[LocationEVSEDtoParkingRestrictionsItem] | Unset):
+        images (list[ImageDto] | Unset):
+        last_updated (datetime.datetime | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    chargepointid: Union[Unset, str] = UNSET
-    latitude: Union[Unset, float] = UNSET
-    longitude: Union[Unset, float] = UNSET
-    uid: Union[Unset, str] = UNSET
-    evse_id: Union[Unset, str] = UNSET
-    status: Union[Unset, LocationEVSEDtoStatus] = LocationEVSEDtoStatus.AVAILABLE
-    status_schedule: Union[Unset, List["StatusScheduleDto"]] = UNSET
-    capabilities: Union[Unset, List[LocationEVSEDtoCapabilitiesItem]] = UNSET
-    connectors: Union[Unset, List["ConnectorDto"]] = UNSET
-    floor_level: Union[Unset, str] = UNSET
-    coordinates: Union[Unset, "GeoLocationDto"] = UNSET
-    physical_reference: Union[Unset, str] = UNSET
-    directions: Union[Unset, List["DisplayTextDto"]] = UNSET
-    parking_restrictions: Union[Unset, List[LocationEVSEDtoParkingRestrictionsItem]] = (
-        UNSET
-    )
-    images: Union[Unset, List["ImageDto"]] = UNSET
-    last_updated: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    chargepointid: str | Unset = UNSET
+    latitude: float | Unset = UNSET
+    longitude: float | Unset = UNSET
+    uid: str | Unset = UNSET
+    evse_id: str | Unset = UNSET
+    status: LocationEVSEDtoStatus | Unset = LocationEVSEDtoStatus.AVAILABLE
+    status_schedule: list[StatusScheduleDto] | Unset = UNSET
+    capabilities: list[LocationEVSEDtoCapabilitiesItem] | Unset = UNSET
+    connectors: list[ConnectorDto] | Unset = UNSET
+    floor_level: str | Unset = UNSET
+    coordinates: GeoLocationDto | Unset = UNSET
+    physical_reference: str | Unset = UNSET
+    directions: list[DisplayTextDto] | Unset = UNSET
+    parking_restrictions: list[LocationEVSEDtoParkingRestrictionsItem] | Unset = UNSET
+    images: list[ImageDto] | Unset = UNSET
+    last_updated: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         chargepointid = self.chargepointid
@@ -85,25 +79,25 @@ class LocationEVSEDto:
 
         evse_id = self.evse_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        status_schedule: Union[Unset, List[Dict[str, Any]]] = UNSET
+        status_schedule: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.status_schedule, Unset):
             status_schedule = []
             for status_schedule_item_data in self.status_schedule:
                 status_schedule_item = status_schedule_item_data.to_dict()
                 status_schedule.append(status_schedule_item)
 
-        capabilities: Union[Unset, List[str]] = UNSET
+        capabilities: list[str] | Unset = UNSET
         if not isinstance(self.capabilities, Unset):
             capabilities = []
             for capabilities_item_data in self.capabilities:
                 capabilities_item = capabilities_item_data.value
                 capabilities.append(capabilities_item)
 
-        connectors: Union[Unset, List[Dict[str, Any]]] = UNSET
+        connectors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.connectors, Unset):
             connectors = []
             for connectors_item_data in self.connectors:
@@ -112,38 +106,38 @@ class LocationEVSEDto:
 
         floor_level = self.floor_level
 
-        coordinates: Union[Unset, Dict[str, Any]] = UNSET
+        coordinates: dict[str, Any] | Unset = UNSET
         if not isinstance(self.coordinates, Unset):
             coordinates = self.coordinates.to_dict()
 
         physical_reference = self.physical_reference
 
-        directions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        directions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.directions, Unset):
             directions = []
             for directions_item_data in self.directions:
                 directions_item = directions_item_data.to_dict()
                 directions.append(directions_item)
 
-        parking_restrictions: Union[Unset, List[str]] = UNSET
+        parking_restrictions: list[str] | Unset = UNSET
         if not isinstance(self.parking_restrictions, Unset):
             parking_restrictions = []
             for parking_restrictions_item_data in self.parking_restrictions:
                 parking_restrictions_item = parking_restrictions_item_data.value
                 parking_restrictions.append(parking_restrictions_item)
 
-        images: Union[Unset, List[Dict[str, Any]]] = UNSET
+        images: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.images, Unset):
             images = []
             for images_item_data in self.images:
                 images_item = images_item_data.to_dict()
                 images.append(images_item)
 
-        last_updated: Union[Unset, str] = UNSET
+        last_updated: str | Unset = UNSET
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -184,14 +178,14 @@ class LocationEVSEDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        from ..models.display_text_dto import DisplayTextDto
-        from ..models.image_dto import ImageDto
-        from ..models.geo_location_dto import GeoLocationDto
-        from ..models.status_schedule_dto import StatusScheduleDto
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.connector_dto import ConnectorDto
+        from ..models.display_text_dto import DisplayTextDto
+        from ..models.geo_location_dto import GeoLocationDto
+        from ..models.image_dto import ImageDto
+        from ..models.status_schedule_dto import StatusScheduleDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         chargepointid = d.pop("chargepointid", UNSET)
@@ -205,8 +199,8 @@ class LocationEVSEDto:
         evse_id = d.pop("evse_id", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, LocationEVSEDtoStatus]
-        if isinstance(_status, Unset) or _status is None:
+        status: LocationEVSEDtoStatus | Unset
+        if isinstance(_status, Unset):
             status = UNSET
         else:
             status = LocationEVSEDtoStatus(_status)
@@ -214,9 +208,7 @@ class LocationEVSEDto:
         status_schedule = []
         _status_schedule = d.pop("status_schedule", UNSET)
         for status_schedule_item_data in _status_schedule or []:
-            status_schedule_item = StatusScheduleDto.from_dict(
-                status_schedule_item_data
-            )
+            status_schedule_item = StatusScheduleDto.from_dict(status_schedule_item_data)
 
             status_schedule.append(status_schedule_item)
 
@@ -237,8 +229,8 @@ class LocationEVSEDto:
         floor_level = d.pop("floor_level", UNSET)
 
         _coordinates = d.pop("coordinates", UNSET)
-        coordinates: Union[Unset, GeoLocationDto]
-        if isinstance(_coordinates, Unset) or _coordinates is None:
+        coordinates: GeoLocationDto | Unset
+        if isinstance(_coordinates, Unset):
             coordinates = UNSET
         else:
             coordinates = GeoLocationDto.from_dict(_coordinates)
@@ -255,9 +247,7 @@ class LocationEVSEDto:
         parking_restrictions = []
         _parking_restrictions = d.pop("parking_restrictions", UNSET)
         for parking_restrictions_item_data in _parking_restrictions or []:
-            parking_restrictions_item = LocationEVSEDtoParkingRestrictionsItem(
-                parking_restrictions_item_data
-            )
+            parking_restrictions_item = LocationEVSEDtoParkingRestrictionsItem(parking_restrictions_item_data)
 
             parking_restrictions.append(parking_restrictions_item)
 
@@ -269,8 +259,8 @@ class LocationEVSEDto:
             images.append(images_item)
 
         _last_updated = d.pop("last_updated", UNSET)
-        last_updated: Union[Unset, datetime.datetime]
-        if isinstance(_last_updated, Unset) or _last_updated is None:
+        last_updated: datetime.datetime | Unset
+        if isinstance(_last_updated, Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
@@ -299,7 +289,7 @@ class LocationEVSEDto:
         return location_evse_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

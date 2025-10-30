@@ -1,11 +1,10 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
 
 T = TypeVar("T", bound="RemoteStopTransactionRequest")
 
@@ -18,12 +17,12 @@ class RemoteStopTransactionRequest:
     """
 
     transaction_id: int
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         transaction_id = self.transaction_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -34,8 +33,8 @@ class RemoteStopTransactionRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         transaction_id = d.pop("transactionId")
 
         remote_stop_transaction_request = cls(
@@ -46,7 +45,7 @@ class RemoteStopTransactionRequest:
         return remote_stop_transaction_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,16 +1,18 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
+if TYPE_CHECKING:
+    from ..models.item_characteristics_dto import ItemCharacteristicsDto
+    from ..models.item_reference_dto import ItemReferenceDto
 
 
 T = TypeVar("T", bound="ChargepointConfigurationItemsDto")
@@ -20,42 +22,58 @@ T = TypeVar("T", bound="ChargepointConfigurationItemsDto")
 class ChargepointConfigurationItemsDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        read_only (Union[Unset, bool]):
-        value (Union[Unset, str]):
-        created (Union[Unset, datetime.datetime]):
-        modified (Union[Unset, datetime.datetime]):
-        deleted (Union[Unset, datetime.datetime]):
+        id (str | Unset):
+        read_only (bool | Unset):
+        value (str | Unset):
+        name (str | Unset):
+        item_reference (ItemReferenceDto | Unset):
+        item_characteristics (ItemCharacteristicsDto | Unset):
+        created (datetime.datetime | Unset):
+        modified (datetime.datetime | Unset):
+        deleted (datetime.datetime | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    read_only: Union[Unset, bool] = UNSET
-    value: Union[Unset, str] = UNSET
-    created: Union[Unset, datetime.datetime] = UNSET
-    modified: Union[Unset, datetime.datetime] = UNSET
-    deleted: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    read_only: bool | Unset = UNSET
+    value: str | Unset = UNSET
+    name: str | Unset = UNSET
+    item_reference: ItemReferenceDto | Unset = UNSET
+    item_characteristics: ItemCharacteristicsDto | Unset = UNSET
+    created: datetime.datetime | Unset = UNSET
+    modified: datetime.datetime | Unset = UNSET
+    deleted: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         read_only = self.read_only
 
         value = self.value
 
-        created: Union[Unset, str] = UNSET
+        name = self.name
+
+        item_reference: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.item_reference, Unset):
+            item_reference = self.item_reference.to_dict()
+
+        item_characteristics: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.item_characteristics, Unset):
+            item_characteristics = self.item_characteristics.to_dict()
+
+        created: str | Unset = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
 
-        modified: Union[Unset, str] = UNSET
+        modified: str | Unset = UNSET
         if not isinstance(self.modified, Unset):
             modified = self.modified.isoformat()
 
-        deleted: Union[Unset, str] = UNSET
+        deleted: str | Unset = UNSET
         if not isinstance(self.deleted, Unset):
             deleted = self.deleted.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -64,6 +82,12 @@ class ChargepointConfigurationItemsDto:
             field_dict["readOnly"] = read_only
         if value is not UNSET:
             field_dict["value"] = value
+        if name is not UNSET:
+            field_dict["name"] = name
+        if item_reference is not UNSET:
+            field_dict["itemReference"] = item_reference
+        if item_characteristics is not UNSET:
+            field_dict["itemCharacteristics"] = item_characteristics
         if created is not UNSET:
             field_dict["created"] = created
         if modified is not UNSET:
@@ -74,31 +98,50 @@ class ChargepointConfigurationItemsDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.item_characteristics_dto import ItemCharacteristicsDto
+        from ..models.item_reference_dto import ItemReferenceDto
+
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         read_only = d.pop("readOnly", UNSET)
 
         value = d.pop("value", UNSET)
 
+        name = d.pop("name", UNSET)
+
+        _item_reference = d.pop("itemReference", UNSET)
+        item_reference: ItemReferenceDto | Unset
+        if isinstance(_item_reference, Unset):
+            item_reference = UNSET
+        else:
+            item_reference = ItemReferenceDto.from_dict(_item_reference)
+
+        _item_characteristics = d.pop("itemCharacteristics", UNSET)
+        item_characteristics: ItemCharacteristicsDto | Unset
+        if isinstance(_item_characteristics, Unset):
+            item_characteristics = UNSET
+        else:
+            item_characteristics = ItemCharacteristicsDto.from_dict(_item_characteristics)
+
         _created = d.pop("created", UNSET)
-        created: Union[Unset, datetime.datetime]
-        if isinstance(_created, Unset) or _created is None:
+        created: datetime.datetime | Unset
+        if isinstance(_created, Unset):
             created = UNSET
         else:
             created = isoparse(_created)
 
         _modified = d.pop("modified", UNSET)
-        modified: Union[Unset, datetime.datetime]
-        if isinstance(_modified, Unset) or _modified is None:
+        modified: datetime.datetime | Unset
+        if isinstance(_modified, Unset):
             modified = UNSET
         else:
             modified = isoparse(_modified)
 
         _deleted = d.pop("deleted", UNSET)
-        deleted: Union[Unset, datetime.datetime]
-        if isinstance(_deleted, Unset) or _deleted is None:
+        deleted: datetime.datetime | Unset
+        if isinstance(_deleted, Unset):
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)
@@ -107,6 +150,9 @@ class ChargepointConfigurationItemsDto:
             id=id,
             read_only=read_only,
             value=value,
+            name=name,
+            item_reference=item_reference,
+            item_characteristics=item_characteristics,
             created=created,
             modified=modified,
             deleted=deleted,
@@ -116,7 +162,7 @@ class ChargepointConfigurationItemsDto:
         return chargepoint_configuration_items_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

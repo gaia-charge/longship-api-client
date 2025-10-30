@@ -1,17 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
-
 
 T = TypeVar("T", bound="UpdateFirmwareRequest")
 
@@ -22,17 +19,17 @@ class UpdateFirmwareRequest:
     Attributes:
         location (str):
         retrieve_date (datetime.datetime):
-        retries (Union[Unset, int]):
-        retry_interval (Union[Unset, int]):
+        retries (int | Unset):
+        retry_interval (int | Unset):
     """
 
     location: str
     retrieve_date: datetime.datetime
-    retries: Union[Unset, int] = UNSET
-    retry_interval: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    retries: int | Unset = UNSET
+    retry_interval: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         location = self.location
 
         retrieve_date = self.retrieve_date.isoformat()
@@ -41,7 +38,7 @@ class UpdateFirmwareRequest:
 
         retry_interval = self.retry_interval
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -57,8 +54,8 @@ class UpdateFirmwareRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         location = d.pop("location")
 
         retrieve_date = isoparse(d.pop("retrieveDate"))
@@ -78,7 +75,7 @@ class UpdateFirmwareRequest:
         return update_firmware_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

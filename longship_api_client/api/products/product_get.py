@@ -1,65 +1,54 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response
 from ... import errors
-
-from ...models.tariff_put_dto import TariffPutDto
+from ...client import AuthenticatedClient, Client
 from ...models.longship_error import LongshipError
+from ...models.product_dto import ProductDto
+from ...types import Response
 
 
 def _get_kwargs(
     id: str,
-    *,
-    body: TariffPutDto,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
-
-    _kwargs: Dict[str, Any] = {
-        "method": "patch",
-        "url": "/v1/location/{id}".format(
-            id=id,
-        ),
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": f"/v1/products/{id}",
     }
 
-    _body = body.to_dict()
-
-    _kwargs["json"] = _body
-    headers["Content-Type"] = "application/json"
-
-    _kwargs["headers"] = headers
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, LongshipError]]:
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | ProductDto | None:
+    if response.status_code == 200:
+        response_200 = ProductDto.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = LongshipError.from_dict(response.json())
 
-        return response_400
-    if response.status_code == HTTPStatus.CONFLICT:
-        response_409 = LongshipError.from_dict(response.json())
-
-        return response_409
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
-
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
-    if response.status_code == HTTPStatus.ACCEPTED:
-        response_202 = cast(Any, None)
-        return response_202
+
+    if response.status_code == 404:
+        response_404 = LongshipError.from_dict(response.json())
+
+        return response_404
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -67,8 +56,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | ProductDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,28 +69,25 @@ def _build_response(
 def sync_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: TariffPutDto,
-) -> Response[Union[Any, LongshipError]]:
-    """Patches the Location.
+    client: AuthenticatedClient | Client,
+) -> Response[LongshipError | ProductDto]:
+    """Gets the Product.
 
-     Patches the Location based on the id.
+     Gets the Product base on the id.
 
     Args:
         id (str):
-        body (TariffPutDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, LongshipError]]
+        Response[LongshipError | ProductDto]
     """
 
     kwargs = _get_kwargs(
         id=id,
-        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -114,57 +100,51 @@ def sync_detailed(
 def sync(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: TariffPutDto,
-) -> Optional[Union[Any, LongshipError]]:
-    """Patches the Location.
+    client: AuthenticatedClient | Client,
+) -> LongshipError | ProductDto | None:
+    """Gets the Product.
 
-     Patches the Location based on the id.
+     Gets the Product base on the id.
 
     Args:
         id (str):
-        body (TariffPutDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, LongshipError]
+        LongshipError | ProductDto
     """
 
     return sync_detailed(
         id=id,
         client=client,
-        body=body,
     ).parsed
 
 
 async def asyncio_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: TariffPutDto,
-) -> Response[Union[Any, LongshipError]]:
-    """Patches the Location.
+    client: AuthenticatedClient | Client,
+) -> Response[LongshipError | ProductDto]:
+    """Gets the Product.
 
-     Patches the Location based on the id.
+     Gets the Product base on the id.
 
     Args:
         id (str):
-        body (TariffPutDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, LongshipError]]
+        Response[LongshipError | ProductDto]
     """
 
     kwargs = _get_kwargs(
         id=id,
-        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -175,29 +155,26 @@ async def asyncio_detailed(
 async def asyncio(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: TariffPutDto,
-) -> Optional[Union[Any, LongshipError]]:
-    """Patches the Location.
+    client: AuthenticatedClient | Client,
+) -> LongshipError | ProductDto | None:
+    """Gets the Product.
 
-     Patches the Location based on the id.
+     Gets the Product base on the id.
 
     Args:
         id (str):
-        body (TariffPutDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, LongshipError]
+        LongshipError | ProductDto
     """
 
     return (
         await asyncio_detailed(
             id=id,
             client=client,
-            body=body,
         )
     ).parsed

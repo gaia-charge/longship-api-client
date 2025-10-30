@@ -1,18 +1,15 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from io import BytesIO
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
-
 from dateutil.parser import isoparse
-import datetime
-from typing import Union
-from ..types import File, FileJsonType
-from io import BytesIO
+
+from ..types import UNSET, File, FileTypes, Unset
 
 if TYPE_CHECKING:
     from ..models.entity_tag_header_value import EntityTagHeaderValue
@@ -25,24 +22,24 @@ T = TypeVar("T", bound="FileContentResult")
 class FileContentResult:
     """
     Attributes:
-        file_contents (Union[Unset, File]):
-        content_type (Union[Unset, str]):
-        file_download_name (Union[Unset, str]):
-        last_modified (Union[Unset, datetime.datetime]):
-        entity_tag (Union[Unset, EntityTagHeaderValue]):
-        enable_range_processing (Union[Unset, bool]):
+        file_contents (File | Unset):
+        content_type (str | Unset):
+        file_download_name (str | Unset):
+        last_modified (datetime.datetime | Unset):
+        entity_tag (EntityTagHeaderValue | Unset):
+        enable_range_processing (bool | Unset):
     """
 
-    file_contents: Union[Unset, File] = UNSET
-    content_type: Union[Unset, str] = UNSET
-    file_download_name: Union[Unset, str] = UNSET
-    last_modified: Union[Unset, datetime.datetime] = UNSET
-    entity_tag: Union[Unset, "EntityTagHeaderValue"] = UNSET
-    enable_range_processing: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    file_contents: File | Unset = UNSET
+    content_type: str | Unset = UNSET
+    file_download_name: str | Unset = UNSET
+    last_modified: datetime.datetime | Unset = UNSET
+    entity_tag: EntityTagHeaderValue | Unset = UNSET
+    enable_range_processing: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        file_contents: Union[Unset, FileJsonType] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        file_contents: FileTypes | Unset = UNSET
         if not isinstance(self.file_contents, Unset):
             file_contents = self.file_contents.to_tuple()
 
@@ -50,17 +47,17 @@ class FileContentResult:
 
         file_download_name = self.file_download_name
 
-        last_modified: Union[Unset, str] = UNSET
+        last_modified: str | Unset = UNSET
         if not isinstance(self.last_modified, Unset):
             last_modified = self.last_modified.isoformat()
 
-        entity_tag: Union[Unset, Dict[str, Any]] = UNSET
+        entity_tag: dict[str, Any] | Unset = UNSET
         if not isinstance(self.entity_tag, Unset):
             entity_tag = self.entity_tag.to_dict()
 
         enable_range_processing = self.enable_range_processing
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if file_contents is not UNSET:
@@ -79,13 +76,13 @@ class FileContentResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.entity_tag_header_value import EntityTagHeaderValue
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _file_contents = d.pop("fileContents", UNSET)
-        file_contents: Union[Unset, File]
-        if isinstance(_file_contents, Unset) or _file_contents is None:
+        file_contents: File | Unset
+        if isinstance(_file_contents, Unset):
             file_contents = UNSET
         else:
             file_contents = File(payload=BytesIO(_file_contents))
@@ -95,15 +92,15 @@ class FileContentResult:
         file_download_name = d.pop("fileDownloadName", UNSET)
 
         _last_modified = d.pop("lastModified", UNSET)
-        last_modified: Union[Unset, datetime.datetime]
-        if isinstance(_last_modified, Unset) or _last_modified is None:
+        last_modified: datetime.datetime | Unset
+        if isinstance(_last_modified, Unset):
             last_modified = UNSET
         else:
             last_modified = isoparse(_last_modified)
 
         _entity_tag = d.pop("entityTag", UNSET)
-        entity_tag: Union[Unset, EntityTagHeaderValue]
-        if isinstance(_entity_tag, Unset) or _entity_tag is None:
+        entity_tag: EntityTagHeaderValue | Unset
+        if isinstance(_entity_tag, Unset):
             entity_tag = UNSET
         else:
             entity_tag = EntityTagHeaderValue.from_dict(_entity_tag)
@@ -123,7 +120,7 @@ class FileContentResult:
         return file_content_result
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,28 +1,26 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 
 from ..models.session_dto_approval_status import SessionDtoApprovalStatus
-from dateutil.parser import isoparse
-from ..models.session_dto_status import SessionDtoStatus
-import datetime
-from typing import Union
 from ..models.session_dto_review_scenario_type import SessionDtoReviewScenarioType
+from ..models.session_dto_status import SessionDtoStatus
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.charging_meter_value_dto import ChargingMeterValueDto
-    from ..models.session_location_dto import SessionLocationDto
+    from ..models.charging_period_dto import ChargingPeriodDto
     from ..models.price_info_dto import PriceInfoDto
-    from ..models.tariff_info_dto import TariffInfoDto
+    from ..models.session_location_dto import SessionLocationDto
     from ..models.session_thresholds_dto import SessionThresholdsDto
     from ..models.started_by_info_dto import StartedByInfoDto
-    from ..models.charging_period_dto import ChargingPeriodDto
+    from ..models.tariff_info_dto import TariffInfoDto
 
 
 T = TypeVar("T", bound="SessionDto")
@@ -32,88 +30,87 @@ T = TypeVar("T", bound="SessionDto")
 class SessionDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        tenant_id (Union[Unset, str]):
-        charge_point_id (Union[Unset, str]):
-        transaction_id (Union[Unset, int]):
-        ocpp_transaction_id (Union[Unset, str]):
-        connector_id (Union[Unset, int]):
-        session_location (Union[Unset, SessionLocationDto]):
-        id_tag (Union[Unset, str]):
-        started_by_info (Union[Unset, StartedByInfoDto]):
-        meter_start_in_wh (Union[Unset, int]):
-        session_start (Union[Unset, datetime.datetime]):
-        charging_periods (Union[Unset, List['ChargingPeriodDto']]):
-        charging_meter_values (Union[Unset, List['ChargingMeterValueDto']]):
-        meter_stop_in_wh (Union[Unset, int]):
-        session_stop (Union[Unset, datetime.datetime]):
-        status (Union[Unset, SessionDtoStatus]):  Default: SessionDtoStatus.ACTIVE.
-        approval_status (Union[Unset, SessionDtoApprovalStatus]):  Default: SessionDtoApprovalStatus.VALUE_0.
-        review_scenario_type (Union[Unset, SessionDtoReviewScenarioType]):  Default:
-            SessionDtoReviewScenarioType.VALUE_0.
-        total_energy_in_kwh (Union[Unset, float]):
-        total_price (Union[Unset, float]):
-        created (Union[Unset, datetime.datetime]):
-        last_updated (Union[Unset, datetime.datetime]):
-        ou (Union[Unset, str]):
-        ou_id (Union[Unset, str]):
-        ou_name (Union[Unset, str]):
-        tariff_info (Union[Unset, TariffInfoDto]):
-        price_info (Union[Unset, PriceInfoDto]):
-        tariff_id (Union[Unset, str]):
-        tariff_name (Union[Unset, str]):
-        start_tariff (Union[Unset, float]):
-        tariff_price (Union[Unset, float]):
-        parking_tariff (Union[Unset, float]):
-        thresholds (Union[Unset, SessionThresholdsDto]):
-        parking_step_size (Union[Unset, int]):
-        delay_in_minutes (Union[Unset, int]):
-        parking_time_start (Union[Unset, datetime.datetime]):
+        id (str | Unset):
+        tenant_id (str | Unset):
+        charge_point_id (str | Unset):
+        transaction_id (int | Unset):
+        ocpp_transaction_id (str | Unset):
+        connector_id (int | Unset):
+        evse_id (int | Unset):
+        session_location (SessionLocationDto | Unset):
+        id_tag (str | Unset):
+        started_by_info (StartedByInfoDto | Unset):
+        meter_start_in_wh (int | Unset):
+        session_start (datetime.datetime | Unset):
+        charging_periods (list[ChargingPeriodDto] | Unset):
+        charging_meter_values (list[ChargingMeterValueDto] | Unset):
+        meter_stop_in_wh (int | Unset):
+        session_stop (datetime.datetime | Unset):
+        status (SessionDtoStatus | Unset):  Default: SessionDtoStatus.ACTIVE.
+        approval_status (SessionDtoApprovalStatus | Unset):  Default: SessionDtoApprovalStatus.VALUE_0.
+        review_scenario_type (SessionDtoReviewScenarioType | Unset):  Default: SessionDtoReviewScenarioType.VALUE_0.
+        total_energy_in_kwh (float | Unset):
+        total_price (float | Unset):
+        created (datetime.datetime | Unset):
+        last_updated (datetime.datetime | Unset):
+        ou (str | Unset):
+        ou_id (str | Unset):
+        ou_name (str | Unset):
+        tariff_info (TariffInfoDto | Unset):
+        price_info (PriceInfoDto | Unset):
+        tariff_id (str | Unset):
+        tariff_name (str | Unset):
+        start_tariff (float | Unset):
+        tariff_price (float | Unset):
+        parking_tariff (float | Unset):
+        thresholds (SessionThresholdsDto | Unset):
+        parking_step_size (int | Unset):
+        delay_in_minutes (int | Unset):
+        parking_time_start (datetime.datetime | Unset):
+        parking_time_always_active_start (datetime.datetime | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    tenant_id: Union[Unset, str] = UNSET
-    charge_point_id: Union[Unset, str] = UNSET
-    transaction_id: Union[Unset, int] = UNSET
-    ocpp_transaction_id: Union[Unset, str] = UNSET
-    connector_id: Union[Unset, int] = UNSET
-    session_location: Union[Unset, "SessionLocationDto"] = UNSET
-    id_tag: Union[Unset, str] = UNSET
-    started_by_info: Union[Unset, "StartedByInfoDto"] = UNSET
-    meter_start_in_wh: Union[Unset, int] = UNSET
-    session_start: Union[Unset, datetime.datetime] = UNSET
-    charging_periods: Union[Unset, List["ChargingPeriodDto"]] = UNSET
-    charging_meter_values: Union[Unset, List["ChargingMeterValueDto"]] = UNSET
-    meter_stop_in_wh: Union[Unset, int] = UNSET
-    session_stop: Union[Unset, datetime.datetime] = UNSET
-    status: Union[Unset, SessionDtoStatus] = SessionDtoStatus.ACTIVE
-    approval_status: Union[Unset, SessionDtoApprovalStatus] = (
-        SessionDtoApprovalStatus.VALUE_0
-    )
-    review_scenario_type: Union[Unset, SessionDtoReviewScenarioType] = (
-        SessionDtoReviewScenarioType.VALUE_0
-    )
-    total_energy_in_kwh: Union[Unset, float] = UNSET
-    total_price: Union[Unset, float] = UNSET
-    created: Union[Unset, datetime.datetime] = UNSET
-    last_updated: Union[Unset, datetime.datetime] = UNSET
-    ou: Union[Unset, str] = UNSET
-    ou_id: Union[Unset, str] = UNSET
-    ou_name: Union[Unset, str] = UNSET
-    tariff_info: Union[Unset, "TariffInfoDto"] = UNSET
-    price_info: Union[Unset, "PriceInfoDto"] = UNSET
-    tariff_id: Union[Unset, str] = UNSET
-    tariff_name: Union[Unset, str] = UNSET
-    start_tariff: Union[Unset, float] = UNSET
-    tariff_price: Union[Unset, float] = UNSET
-    parking_tariff: Union[Unset, float] = UNSET
-    thresholds: Union[Unset, "SessionThresholdsDto"] = UNSET
-    parking_step_size: Union[Unset, int] = UNSET
-    delay_in_minutes: Union[Unset, int] = UNSET
-    parking_time_start: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    tenant_id: str | Unset = UNSET
+    charge_point_id: str | Unset = UNSET
+    transaction_id: int | Unset = UNSET
+    ocpp_transaction_id: str | Unset = UNSET
+    connector_id: int | Unset = UNSET
+    evse_id: int | Unset = UNSET
+    session_location: SessionLocationDto | Unset = UNSET
+    id_tag: str | Unset = UNSET
+    started_by_info: StartedByInfoDto | Unset = UNSET
+    meter_start_in_wh: int | Unset = UNSET
+    session_start: datetime.datetime | Unset = UNSET
+    charging_periods: list[ChargingPeriodDto] | Unset = UNSET
+    charging_meter_values: list[ChargingMeterValueDto] | Unset = UNSET
+    meter_stop_in_wh: int | Unset = UNSET
+    session_stop: datetime.datetime | Unset = UNSET
+    status: SessionDtoStatus | Unset = SessionDtoStatus.ACTIVE
+    approval_status: SessionDtoApprovalStatus | Unset = SessionDtoApprovalStatus.VALUE_0
+    review_scenario_type: SessionDtoReviewScenarioType | Unset = SessionDtoReviewScenarioType.VALUE_0
+    total_energy_in_kwh: float | Unset = UNSET
+    total_price: float | Unset = UNSET
+    created: datetime.datetime | Unset = UNSET
+    last_updated: datetime.datetime | Unset = UNSET
+    ou: str | Unset = UNSET
+    ou_id: str | Unset = UNSET
+    ou_name: str | Unset = UNSET
+    tariff_info: TariffInfoDto | Unset = UNSET
+    price_info: PriceInfoDto | Unset = UNSET
+    tariff_id: str | Unset = UNSET
+    tariff_name: str | Unset = UNSET
+    start_tariff: float | Unset = UNSET
+    tariff_price: float | Unset = UNSET
+    parking_tariff: float | Unset = UNSET
+    thresholds: SessionThresholdsDto | Unset = UNSET
+    parking_step_size: int | Unset = UNSET
+    delay_in_minutes: int | Unset = UNSET
+    parking_time_start: datetime.datetime | Unset = UNSET
+    parking_time_always_active_start: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         tenant_id = self.tenant_id
@@ -126,30 +123,32 @@ class SessionDto:
 
         connector_id = self.connector_id
 
-        session_location: Union[Unset, Dict[str, Any]] = UNSET
+        evse_id = self.evse_id
+
+        session_location: dict[str, Any] | Unset = UNSET
         if not isinstance(self.session_location, Unset):
             session_location = self.session_location.to_dict()
 
         id_tag = self.id_tag
 
-        started_by_info: Union[Unset, Dict[str, Any]] = UNSET
+        started_by_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.started_by_info, Unset):
             started_by_info = self.started_by_info.to_dict()
 
         meter_start_in_wh = self.meter_start_in_wh
 
-        session_start: Union[Unset, str] = UNSET
+        session_start: str | Unset = UNSET
         if not isinstance(self.session_start, Unset):
             session_start = self.session_start.isoformat()
 
-        charging_periods: Union[Unset, List[Dict[str, Any]]] = UNSET
+        charging_periods: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.charging_periods, Unset):
             charging_periods = []
             for charging_periods_item_data in self.charging_periods:
                 charging_periods_item = charging_periods_item_data.to_dict()
                 charging_periods.append(charging_periods_item)
 
-        charging_meter_values: Union[Unset, List[Dict[str, Any]]] = UNSET
+        charging_meter_values: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.charging_meter_values, Unset):
             charging_meter_values = []
             for charging_meter_values_item_data in self.charging_meter_values:
@@ -158,19 +157,19 @@ class SessionDto:
 
         meter_stop_in_wh = self.meter_stop_in_wh
 
-        session_stop: Union[Unset, str] = UNSET
+        session_stop: str | Unset = UNSET
         if not isinstance(self.session_stop, Unset):
             session_stop = self.session_stop.isoformat()
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        approval_status: Union[Unset, int] = UNSET
+        approval_status: int | Unset = UNSET
         if not isinstance(self.approval_status, Unset):
             approval_status = self.approval_status.value
 
-        review_scenario_type: Union[Unset, int] = UNSET
+        review_scenario_type: int | Unset = UNSET
         if not isinstance(self.review_scenario_type, Unset):
             review_scenario_type = self.review_scenario_type.value
 
@@ -178,11 +177,11 @@ class SessionDto:
 
         total_price = self.total_price
 
-        created: Union[Unset, str] = UNSET
+        created: str | Unset = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
 
-        last_updated: Union[Unset, str] = UNSET
+        last_updated: str | Unset = UNSET
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
@@ -192,11 +191,11 @@ class SessionDto:
 
         ou_name = self.ou_name
 
-        tariff_info: Union[Unset, Dict[str, Any]] = UNSET
+        tariff_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tariff_info, Unset):
             tariff_info = self.tariff_info.to_dict()
 
-        price_info: Union[Unset, Dict[str, Any]] = UNSET
+        price_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.price_info, Unset):
             price_info = self.price_info.to_dict()
 
@@ -210,7 +209,7 @@ class SessionDto:
 
         parking_tariff = self.parking_tariff
 
-        thresholds: Union[Unset, Dict[str, Any]] = UNSET
+        thresholds: dict[str, Any] | Unset = UNSET
         if not isinstance(self.thresholds, Unset):
             thresholds = self.thresholds.to_dict()
 
@@ -218,11 +217,15 @@ class SessionDto:
 
         delay_in_minutes = self.delay_in_minutes
 
-        parking_time_start: Union[Unset, str] = UNSET
+        parking_time_start: str | Unset = UNSET
         if not isinstance(self.parking_time_start, Unset):
             parking_time_start = self.parking_time_start.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        parking_time_always_active_start: str | Unset = UNSET
+        if not isinstance(self.parking_time_always_active_start, Unset):
+            parking_time_always_active_start = self.parking_time_always_active_start.isoformat()
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -237,6 +240,8 @@ class SessionDto:
             field_dict["ocppTransactionId"] = ocpp_transaction_id
         if connector_id is not UNSET:
             field_dict["connectorId"] = connector_id
+        if evse_id is not UNSET:
+            field_dict["evseId"] = evse_id
         if session_location is not UNSET:
             field_dict["sessionLocation"] = session_location
         if id_tag is not UNSET:
@@ -297,20 +302,22 @@ class SessionDto:
             field_dict["delayInMinutes"] = delay_in_minutes
         if parking_time_start is not UNSET:
             field_dict["parkingTimeStart"] = parking_time_start
+        if parking_time_always_active_start is not UNSET:
+            field_dict["parkingTimeAlwaysActiveStart"] = parking_time_always_active_start
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.charging_meter_value_dto import ChargingMeterValueDto
-        from ..models.session_location_dto import SessionLocationDto
+        from ..models.charging_period_dto import ChargingPeriodDto
         from ..models.price_info_dto import PriceInfoDto
-        from ..models.tariff_info_dto import TariffInfoDto
+        from ..models.session_location_dto import SessionLocationDto
         from ..models.session_thresholds_dto import SessionThresholdsDto
         from ..models.started_by_info_dto import StartedByInfoDto
-        from ..models.charging_period_dto import ChargingPeriodDto
+        from ..models.tariff_info_dto import TariffInfoDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         tenant_id = d.pop("tenantId", UNSET)
@@ -323,9 +330,11 @@ class SessionDto:
 
         connector_id = d.pop("connectorId", UNSET)
 
+        evse_id = d.pop("evseId", UNSET)
+
         _session_location = d.pop("sessionLocation", UNSET)
-        session_location: Union[Unset, SessionLocationDto]
-        if isinstance(_session_location, Unset) or _session_location is None:
+        session_location: SessionLocationDto | Unset
+        if isinstance(_session_location, Unset):
             session_location = UNSET
         else:
             session_location = SessionLocationDto.from_dict(_session_location)
@@ -333,8 +342,8 @@ class SessionDto:
         id_tag = d.pop("idTag", UNSET)
 
         _started_by_info = d.pop("startedByInfo", UNSET)
-        started_by_info: Union[Unset, StartedByInfoDto]
-        if isinstance(_started_by_info, Unset) or _started_by_info is None:
+        started_by_info: StartedByInfoDto | Unset
+        if isinstance(_started_by_info, Unset):
             started_by_info = UNSET
         else:
             started_by_info = StartedByInfoDto.from_dict(_started_by_info)
@@ -342,8 +351,8 @@ class SessionDto:
         meter_start_in_wh = d.pop("meterStartInWh", UNSET)
 
         _session_start = d.pop("sessionStart", UNSET)
-        session_start: Union[Unset, datetime.datetime]
-        if isinstance(_session_start, Unset) or _session_start is None:
+        session_start: datetime.datetime | Unset
+        if isinstance(_session_start, Unset):
             session_start = UNSET
         else:
             session_start = isoparse(_session_start)
@@ -351,47 +360,43 @@ class SessionDto:
         charging_periods = []
         _charging_periods = d.pop("chargingPeriods", UNSET)
         for charging_periods_item_data in _charging_periods or []:
-            charging_periods_item = ChargingPeriodDto.from_dict(
-                charging_periods_item_data
-            )
+            charging_periods_item = ChargingPeriodDto.from_dict(charging_periods_item_data)
 
             charging_periods.append(charging_periods_item)
 
         charging_meter_values = []
         _charging_meter_values = d.pop("chargingMeterValues", UNSET)
         for charging_meter_values_item_data in _charging_meter_values or []:
-            charging_meter_values_item = ChargingMeterValueDto.from_dict(
-                charging_meter_values_item_data
-            )
+            charging_meter_values_item = ChargingMeterValueDto.from_dict(charging_meter_values_item_data)
 
             charging_meter_values.append(charging_meter_values_item)
 
         meter_stop_in_wh = d.pop("meterStopInWh", UNSET)
 
         _session_stop = d.pop("sessionStop", UNSET)
-        session_stop: Union[Unset, datetime.datetime]
-        if isinstance(_session_stop, Unset) or _session_stop is None:
+        session_stop: datetime.datetime | Unset
+        if isinstance(_session_stop, Unset):
             session_stop = UNSET
         else:
             session_stop = isoparse(_session_stop)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SessionDtoStatus]
-        if isinstance(_status, Unset) or _status is None:
+        status: SessionDtoStatus | Unset
+        if isinstance(_status, Unset):
             status = UNSET
         else:
             status = SessionDtoStatus(_status)
 
         _approval_status = d.pop("approvalStatus", UNSET)
-        approval_status: Union[Unset, SessionDtoApprovalStatus]
-        if isinstance(_approval_status, Unset) or _approval_status is None:
+        approval_status: SessionDtoApprovalStatus | Unset
+        if isinstance(_approval_status, Unset):
             approval_status = UNSET
         else:
             approval_status = SessionDtoApprovalStatus(_approval_status)
 
         _review_scenario_type = d.pop("reviewScenarioType", UNSET)
-        review_scenario_type: Union[Unset, SessionDtoReviewScenarioType]
-        if isinstance(_review_scenario_type, Unset) or _review_scenario_type is None:
+        review_scenario_type: SessionDtoReviewScenarioType | Unset
+        if isinstance(_review_scenario_type, Unset):
             review_scenario_type = UNSET
         else:
             review_scenario_type = SessionDtoReviewScenarioType(_review_scenario_type)
@@ -401,15 +406,15 @@ class SessionDto:
         total_price = d.pop("totalPrice", UNSET)
 
         _created = d.pop("created", UNSET)
-        created: Union[Unset, datetime.datetime]
-        if isinstance(_created, Unset) or _created is None:
+        created: datetime.datetime | Unset
+        if isinstance(_created, Unset):
             created = UNSET
         else:
             created = isoparse(_created)
 
         _last_updated = d.pop("lastUpdated", UNSET)
-        last_updated: Union[Unset, datetime.datetime]
-        if isinstance(_last_updated, Unset) or _last_updated is None:
+        last_updated: datetime.datetime | Unset
+        if isinstance(_last_updated, Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
@@ -421,15 +426,15 @@ class SessionDto:
         ou_name = d.pop("ouName", UNSET)
 
         _tariff_info = d.pop("tariffInfo", UNSET)
-        tariff_info: Union[Unset, TariffInfoDto]
-        if isinstance(_tariff_info, Unset) or _tariff_info is None:
+        tariff_info: TariffInfoDto | Unset
+        if isinstance(_tariff_info, Unset):
             tariff_info = UNSET
         else:
             tariff_info = TariffInfoDto.from_dict(_tariff_info)
 
         _price_info = d.pop("priceInfo", UNSET)
-        price_info: Union[Unset, PriceInfoDto]
-        if isinstance(_price_info, Unset) or _price_info is None:
+        price_info: PriceInfoDto | Unset
+        if isinstance(_price_info, Unset):
             price_info = UNSET
         else:
             price_info = PriceInfoDto.from_dict(_price_info)
@@ -445,8 +450,8 @@ class SessionDto:
         parking_tariff = d.pop("parkingTariff", UNSET)
 
         _thresholds = d.pop("thresholds", UNSET)
-        thresholds: Union[Unset, SessionThresholdsDto]
-        if isinstance(_thresholds, Unset) or _thresholds is None:
+        thresholds: SessionThresholdsDto | Unset
+        if isinstance(_thresholds, Unset):
             thresholds = UNSET
         else:
             thresholds = SessionThresholdsDto.from_dict(_thresholds)
@@ -456,11 +461,18 @@ class SessionDto:
         delay_in_minutes = d.pop("delayInMinutes", UNSET)
 
         _parking_time_start = d.pop("parkingTimeStart", UNSET)
-        parking_time_start: Union[Unset, datetime.datetime]
-        if isinstance(_parking_time_start, Unset) or _parking_time_start is None:
+        parking_time_start: datetime.datetime | Unset
+        if isinstance(_parking_time_start, Unset):
             parking_time_start = UNSET
         else:
             parking_time_start = isoparse(_parking_time_start)
+
+        _parking_time_always_active_start = d.pop("parkingTimeAlwaysActiveStart", UNSET)
+        parking_time_always_active_start: datetime.datetime | Unset
+        if isinstance(_parking_time_always_active_start, Unset):
+            parking_time_always_active_start = UNSET
+        else:
+            parking_time_always_active_start = isoparse(_parking_time_always_active_start)
 
         session_dto = cls(
             id=id,
@@ -469,6 +481,7 @@ class SessionDto:
             transaction_id=transaction_id,
             ocpp_transaction_id=ocpp_transaction_id,
             connector_id=connector_id,
+            evse_id=evse_id,
             session_location=session_location,
             id_tag=id_tag,
             started_by_info=started_by_info,
@@ -499,13 +512,14 @@ class SessionDto:
             parking_step_size=parking_step_size,
             delay_in_minutes=delay_in_minutes,
             parking_time_start=parking_time_start,
+            parking_time_always_active_start=parking_time_always_active_start,
         )
 
         session_dto.additional_properties = d
         return session_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
 from ..models.environmental_impact_dto_category import EnvironmentalImpactDtoCategory
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="EnvironmentalImpactDto")
 
@@ -19,24 +16,22 @@ T = TypeVar("T", bound="EnvironmentalImpactDto")
 class EnvironmentalImpactDto:
     """
     Attributes:
-        category (Union[Unset, EnvironmentalImpactDtoCategory]):  Default: EnvironmentalImpactDtoCategory.NUCLEAR_WASTE.
-        amount (Union[Unset, int]):
+        category (EnvironmentalImpactDtoCategory | Unset):  Default: EnvironmentalImpactDtoCategory.NUCLEAR_WASTE.
+        amount (int | Unset):
     """
 
-    category: Union[Unset, EnvironmentalImpactDtoCategory] = (
-        EnvironmentalImpactDtoCategory.NUCLEAR_WASTE
-    )
-    amount: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    category: EnvironmentalImpactDtoCategory | Unset = EnvironmentalImpactDtoCategory.NUCLEAR_WASTE
+    amount: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        category: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
             category = self.category.value
 
         amount = self.amount
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if category is not UNSET:
@@ -47,11 +42,11 @@ class EnvironmentalImpactDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _category = d.pop("category", UNSET)
-        category: Union[Unset, EnvironmentalImpactDtoCategory]
-        if isinstance(_category, Unset) or _category is None:
+        category: EnvironmentalImpactDtoCategory | Unset
+        if isinstance(_category, Unset):
             category = UNSET
         else:
             category = EnvironmentalImpactDtoCategory(_category)
@@ -67,7 +62,7 @@ class EnvironmentalImpactDto:
         return environmental_impact_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,17 +1,15 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
-
 from dateutil.parser import isoparse
+
 from ..models.webhook_get_dto_event_types_item import WebhookGetDtoEventTypesItem
-import datetime
-from typing import Union
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.webhook_header_dto import WebhookHeaderDto
@@ -24,29 +22,29 @@ T = TypeVar("T", bound="WebhookGetDto")
 class WebhookGetDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        name (Union[Unset, str]):
-        ou_code (Union[Unset, str]):
-        enabled (Union[Unset, bool]):
-        event_types (Union[Unset, List[WebhookGetDtoEventTypesItem]]):
-        headers (Union[Unset, List['WebhookHeaderDto']]):
-        url (Union[Unset, str]):
-        created (Union[Unset, datetime.datetime]):
-        updated (Union[Unset, datetime.datetime]):
+        id (str | Unset):
+        name (str | Unset):
+        ou_code (str | Unset):
+        enabled (bool | Unset):
+        event_types (list[WebhookGetDtoEventTypesItem] | Unset):
+        headers (list[WebhookHeaderDto] | Unset):
+        url (str | Unset):
+        created (datetime.datetime | Unset):
+        updated (datetime.datetime | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    ou_code: Union[Unset, str] = UNSET
-    enabled: Union[Unset, bool] = UNSET
-    event_types: Union[Unset, List[WebhookGetDtoEventTypesItem]] = UNSET
-    headers: Union[Unset, List["WebhookHeaderDto"]] = UNSET
-    url: Union[Unset, str] = UNSET
-    created: Union[Unset, datetime.datetime] = UNSET
-    updated: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    ou_code: str | Unset = UNSET
+    enabled: bool | Unset = UNSET
+    event_types: list[WebhookGetDtoEventTypesItem] | Unset = UNSET
+    headers: list[WebhookHeaderDto] | Unset = UNSET
+    url: str | Unset = UNSET
+    created: datetime.datetime | Unset = UNSET
+    updated: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         name = self.name
@@ -55,14 +53,14 @@ class WebhookGetDto:
 
         enabled = self.enabled
 
-        event_types: Union[Unset, List[str]] = UNSET
+        event_types: list[str] | Unset = UNSET
         if not isinstance(self.event_types, Unset):
             event_types = []
             for event_types_item_data in self.event_types:
                 event_types_item = event_types_item_data.value
                 event_types.append(event_types_item)
 
-        headers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        headers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.headers, Unset):
             headers = []
             for headers_item_data in self.headers:
@@ -71,15 +69,15 @@ class WebhookGetDto:
 
         url = self.url
 
-        created: Union[Unset, str] = UNSET
+        created: str | Unset = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
 
-        updated: Union[Unset, str] = UNSET
+        updated: str | Unset = UNSET
         if not isinstance(self.updated, Unset):
             updated = self.updated.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -104,10 +102,10 @@ class WebhookGetDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.webhook_header_dto import WebhookHeaderDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         name = d.pop("name", UNSET)
@@ -133,15 +131,15 @@ class WebhookGetDto:
         url = d.pop("url", UNSET)
 
         _created = d.pop("created", UNSET)
-        created: Union[Unset, datetime.datetime]
-        if isinstance(_created, Unset) or _created is None:
+        created: datetime.datetime | Unset
+        if isinstance(_created, Unset):
             created = UNSET
         else:
             created = isoparse(_created)
 
         _updated = d.pop("updated", UNSET)
-        updated: Union[Unset, datetime.datetime]
-        if isinstance(_updated, Unset) or _updated is None:
+        updated: datetime.datetime | Unset
+        if isinstance(_updated, Unset):
             updated = UNSET
         else:
             updated = isoparse(_updated)
@@ -162,7 +160,7 @@ class WebhookGetDto:
         return webhook_get_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

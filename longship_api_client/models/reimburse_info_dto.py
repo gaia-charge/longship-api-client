@@ -1,20 +1,18 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
 from ..models.reimburse_info_dto_type import ReimburseInfoDtoType
-from typing import Union
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.location_tariff_distribution_dto import LocationTariffDistributionDto
-    from ..models.reimbursement_tariff_dto import ReimbursementTariffDto
     from ..models.reimbursement_bank_details_dto import ReimbursementBankDetailsDto
+    from ..models.reimbursement_tariff_dto import ReimbursementTariffDto
 
 
 T = TypeVar("T", bound="ReimburseInfoDto")
@@ -24,54 +22,52 @@ T = TypeVar("T", bound="ReimburseInfoDto")
 class ReimburseInfoDto:
     """
     Attributes:
-        type (Union[Unset, ReimburseInfoDtoType]):  Default: ReimburseInfoDtoType.ORGANIZATIONUNIT.
-        has_guest_usage (Union[Unset, bool]):
-        has_guest_charging_reimbursement_fee (Union[Unset, bool]):
-        country_code (Union[Unset, str]):
-        party_id (Union[Unset, str]):
-        external_organization_unit_id (Union[Unset, str]):
-        external_organization_unit_name (Union[Unset, str]):
-        external_organization_unit_reference (Union[Unset, str]):
-        external_organization_unit_code (Union[Unset, str]):
-        charge_card_emaid (Union[Unset, str]):
-        charge_card_uid (Union[Unset, str]):
-        charge_card_issuer (Union[Unset, str]):
-        tariffs (Union[Unset, List['ReimbursementTariffDto']]):
-        bank_details (Union[Unset, List['ReimbursementBankDetailsDto']]):
-        tariff_distribution_id (Union[Unset, str]):
-        tariff_distribution_history (Union[Unset, List['LocationTariffDistributionDto']]):
-        ou (Union[Unset, str]):
-        ou_id (Union[Unset, str]):
-        ou_name (Union[Unset, str]):
+        type_ (ReimburseInfoDtoType | Unset):  Default: ReimburseInfoDtoType.ORGANIZATIONUNIT.
+        has_guest_usage (bool | Unset):
+        has_guest_charging_reimbursement_fee (bool | Unset):
+        country_code (str | Unset):
+        party_id (str | Unset):
+        external_organization_unit_id (str | Unset):
+        external_organization_unit_name (str | Unset):
+        external_organization_unit_reference (str | Unset):
+        external_organization_unit_code (str | Unset):
+        charge_card_emaid (str | Unset):
+        charge_card_uid (str | Unset):
+        charge_card_issuer (str | Unset):
+        tariffs (list[ReimbursementTariffDto] | Unset):
+        bank_details (list[ReimbursementBankDetailsDto] | Unset):
+        tariff_distribution_id (str | Unset):
+        tariff_distribution_history (list[LocationTariffDistributionDto] | Unset):
+        ou (str | Unset):
+        ou_id (str | Unset):
+        ou_name (str | Unset):
     """
 
-    type: Union[Unset, ReimburseInfoDtoType] = ReimburseInfoDtoType.ORGANIZATIONUNIT
-    has_guest_usage: Union[Unset, bool] = UNSET
-    has_guest_charging_reimbursement_fee: Union[Unset, bool] = UNSET
-    country_code: Union[Unset, str] = UNSET
-    party_id: Union[Unset, str] = UNSET
-    external_organization_unit_id: Union[Unset, str] = UNSET
-    external_organization_unit_name: Union[Unset, str] = UNSET
-    external_organization_unit_reference: Union[Unset, str] = UNSET
-    external_organization_unit_code: Union[Unset, str] = UNSET
-    charge_card_emaid: Union[Unset, str] = UNSET
-    charge_card_uid: Union[Unset, str] = UNSET
-    charge_card_issuer: Union[Unset, str] = UNSET
-    tariffs: Union[Unset, List["ReimbursementTariffDto"]] = UNSET
-    bank_details: Union[Unset, List["ReimbursementBankDetailsDto"]] = UNSET
-    tariff_distribution_id: Union[Unset, str] = UNSET
-    tariff_distribution_history: Union[Unset, List["LocationTariffDistributionDto"]] = (
-        UNSET
-    )
-    ou: Union[Unset, str] = UNSET
-    ou_id: Union[Unset, str] = UNSET
-    ou_name: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: ReimburseInfoDtoType | Unset = ReimburseInfoDtoType.ORGANIZATIONUNIT
+    has_guest_usage: bool | Unset = UNSET
+    has_guest_charging_reimbursement_fee: bool | Unset = UNSET
+    country_code: str | Unset = UNSET
+    party_id: str | Unset = UNSET
+    external_organization_unit_id: str | Unset = UNSET
+    external_organization_unit_name: str | Unset = UNSET
+    external_organization_unit_reference: str | Unset = UNSET
+    external_organization_unit_code: str | Unset = UNSET
+    charge_card_emaid: str | Unset = UNSET
+    charge_card_uid: str | Unset = UNSET
+    charge_card_issuer: str | Unset = UNSET
+    tariffs: list[ReimbursementTariffDto] | Unset = UNSET
+    bank_details: list[ReimbursementBankDetailsDto] | Unset = UNSET
+    tariff_distribution_id: str | Unset = UNSET
+    tariff_distribution_history: list[LocationTariffDistributionDto] | Unset = UNSET
+    ou: str | Unset = UNSET
+    ou_id: str | Unset = UNSET
+    ou_name: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type.value
+    def to_dict(self) -> dict[str, Any]:
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_.value
 
         has_guest_usage = self.has_guest_usage
 
@@ -95,14 +91,14 @@ class ReimburseInfoDto:
 
         charge_card_issuer = self.charge_card_issuer
 
-        tariffs: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tariffs: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tariffs, Unset):
             tariffs = []
             for tariffs_item_data in self.tariffs:
                 tariffs_item = tariffs_item_data.to_dict()
                 tariffs.append(tariffs_item)
 
-        bank_details: Union[Unset, List[Dict[str, Any]]] = UNSET
+        bank_details: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.bank_details, Unset):
             bank_details = []
             for bank_details_item_data in self.bank_details:
@@ -111,15 +107,11 @@ class ReimburseInfoDto:
 
         tariff_distribution_id = self.tariff_distribution_id
 
-        tariff_distribution_history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        tariff_distribution_history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tariff_distribution_history, Unset):
             tariff_distribution_history = []
-            for (
-                tariff_distribution_history_item_data
-            ) in self.tariff_distribution_history:
-                tariff_distribution_history_item = (
-                    tariff_distribution_history_item_data.to_dict()
-                )
+            for tariff_distribution_history_item_data in self.tariff_distribution_history:
+                tariff_distribution_history_item = tariff_distribution_history_item_data.to_dict()
                 tariff_distribution_history.append(tariff_distribution_history_item)
 
         ou = self.ou
@@ -128,17 +120,15 @@ class ReimburseInfoDto:
 
         ou_name = self.ou_name
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if has_guest_usage is not UNSET:
             field_dict["hasGuestUsage"] = has_guest_usage
         if has_guest_charging_reimbursement_fee is not UNSET:
-            field_dict["hasGuestChargingReimbursementFee"] = (
-                has_guest_charging_reimbursement_fee
-            )
+            field_dict["hasGuestChargingReimbursementFee"] = has_guest_charging_reimbursement_fee
         if country_code is not UNSET:
             field_dict["countryCode"] = country_code
         if party_id is not UNSET:
@@ -148,9 +138,7 @@ class ReimburseInfoDto:
         if external_organization_unit_name is not UNSET:
             field_dict["externalOrganizationUnitName"] = external_organization_unit_name
         if external_organization_unit_reference is not UNSET:
-            field_dict["externalOrganizationUnitReference"] = (
-                external_organization_unit_reference
-            )
+            field_dict["externalOrganizationUnitReference"] = external_organization_unit_reference
         if external_organization_unit_code is not UNSET:
             field_dict["externalOrganizationUnitCode"] = external_organization_unit_code
         if charge_card_emaid is not UNSET:
@@ -177,26 +165,22 @@ class ReimburseInfoDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        from ..models.location_tariff_distribution_dto import (
-            LocationTariffDistributionDto,
-        )
-        from ..models.reimbursement_tariff_dto import ReimbursementTariffDto
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.location_tariff_distribution_dto import LocationTariffDistributionDto
         from ..models.reimbursement_bank_details_dto import ReimbursementBankDetailsDto
+        from ..models.reimbursement_tariff_dto import ReimbursementTariffDto
 
-        d = src_dict.copy()
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, ReimburseInfoDtoType]
-        if isinstance(_type, Unset) or _type is None:
-            type = UNSET
+        d = dict(src_dict)
+        _type_ = d.pop("type", UNSET)
+        type_: ReimburseInfoDtoType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = ReimburseInfoDtoType(_type)
+            type_ = ReimburseInfoDtoType(_type_)
 
         has_guest_usage = d.pop("hasGuestUsage", UNSET)
 
-        has_guest_charging_reimbursement_fee = d.pop(
-            "hasGuestChargingReimbursementFee", UNSET
-        )
+        has_guest_charging_reimbursement_fee = d.pop("hasGuestChargingReimbursementFee", UNSET)
 
         country_code = d.pop("countryCode", UNSET)
 
@@ -206,9 +190,7 @@ class ReimburseInfoDto:
 
         external_organization_unit_name = d.pop("externalOrganizationUnitName", UNSET)
 
-        external_organization_unit_reference = d.pop(
-            "externalOrganizationUnitReference", UNSET
-        )
+        external_organization_unit_reference = d.pop("externalOrganizationUnitReference", UNSET)
 
         external_organization_unit_code = d.pop("externalOrganizationUnitCode", UNSET)
 
@@ -228,9 +210,7 @@ class ReimburseInfoDto:
         bank_details = []
         _bank_details = d.pop("bankDetails", UNSET)
         for bank_details_item_data in _bank_details or []:
-            bank_details_item = ReimbursementBankDetailsDto.from_dict(
-                bank_details_item_data
-            )
+            bank_details_item = ReimbursementBankDetailsDto.from_dict(bank_details_item_data)
 
             bank_details.append(bank_details_item)
 
@@ -252,7 +232,7 @@ class ReimburseInfoDto:
         ou_name = d.pop("ouName", UNSET)
 
         reimburse_info_dto = cls(
-            type=type,
+            type_=type_,
             has_guest_usage=has_guest_usage,
             has_guest_charging_reimbursement_fee=has_guest_charging_reimbursement_fee,
             country_code=country_code,
@@ -277,7 +257,7 @@ class ReimburseInfoDto:
         return reimburse_info_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

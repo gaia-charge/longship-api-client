@@ -3,6 +3,7 @@ from enum import Enum
 
 class GetAllLocationsOrderBy(str, Enum):
     ADDRESS = "address"
+    LASTUPDATED = "lastupdated"
     NAME = "name"
     OUNAME = "ouname"
 

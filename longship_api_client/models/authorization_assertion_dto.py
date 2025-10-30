@@ -1,19 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
+from ..models.authorization_assertion_dto_auth_scenario_type import AuthorizationAssertionDtoAuthScenarioType
 from ..models.authorization_assertion_dto_status import AuthorizationAssertionDtoStatus
-from ..models.authorization_assertion_dto_auth_scenario_type import (
-    AuthorizationAssertionDtoAuthScenarioType,
-)
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="AuthorizationAssertionDto")
 
@@ -22,33 +17,31 @@ T = TypeVar("T", bound="AuthorizationAssertionDto")
 class AuthorizationAssertionDto:
     """
     Attributes:
-        auth_scenario_type (Union[Unset, AuthorizationAssertionDtoAuthScenarioType]):  Default:
+        auth_scenario_type (AuthorizationAssertionDtoAuthScenarioType | Unset):  Default:
             AuthorizationAssertionDtoAuthScenarioType.NONE.
-        auth_result (Union[Unset, str]):
-        status (Union[Unset, AuthorizationAssertionDtoStatus]):  Default: AuthorizationAssertionDtoStatus.PENDING.
+        auth_result (str | Unset):
+        status (AuthorizationAssertionDtoStatus | Unset):  Default: AuthorizationAssertionDtoStatus.PENDING.
     """
 
-    auth_scenario_type: Union[Unset, AuthorizationAssertionDtoAuthScenarioType] = (
+    auth_scenario_type: AuthorizationAssertionDtoAuthScenarioType | Unset = (
         AuthorizationAssertionDtoAuthScenarioType.NONE
     )
-    auth_result: Union[Unset, str] = UNSET
-    status: Union[Unset, AuthorizationAssertionDtoStatus] = (
-        AuthorizationAssertionDtoStatus.PENDING
-    )
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    auth_result: str | Unset = UNSET
+    status: AuthorizationAssertionDtoStatus | Unset = AuthorizationAssertionDtoStatus.PENDING
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        auth_scenario_type: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        auth_scenario_type: str | Unset = UNSET
         if not isinstance(self.auth_scenario_type, Unset):
             auth_scenario_type = self.auth_scenario_type.value
 
         auth_result = self.auth_result
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if auth_scenario_type is not UNSET:
@@ -61,22 +54,20 @@ class AuthorizationAssertionDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _auth_scenario_type = d.pop("authScenarioType", UNSET)
-        auth_scenario_type: Union[Unset, AuthorizationAssertionDtoAuthScenarioType]
-        if isinstance(_auth_scenario_type, Unset) or _auth_scenario_type is None:
+        auth_scenario_type: AuthorizationAssertionDtoAuthScenarioType | Unset
+        if isinstance(_auth_scenario_type, Unset):
             auth_scenario_type = UNSET
         else:
-            auth_scenario_type = AuthorizationAssertionDtoAuthScenarioType(
-                _auth_scenario_type
-            )
+            auth_scenario_type = AuthorizationAssertionDtoAuthScenarioType(_auth_scenario_type)
 
         auth_result = d.pop("authResult", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, AuthorizationAssertionDtoStatus]
-        if isinstance(_status, Unset) or _status is None:
+        status: AuthorizationAssertionDtoStatus | Unset
+        if isinstance(_status, Unset):
             status = UNSET
         else:
             status = AuthorizationAssertionDtoStatus(_status)
@@ -91,7 +82,7 @@ class AuthorizationAssertionDto:
         return authorization_assertion_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

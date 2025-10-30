@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
 from ..models.energy_source_dto_source import EnergySourceDtoSource
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="EnergySourceDto")
 
@@ -19,22 +16,22 @@ T = TypeVar("T", bound="EnergySourceDto")
 class EnergySourceDto:
     """
     Attributes:
-        source (Union[Unset, EnergySourceDtoSource]):  Default: EnergySourceDtoSource.NUCLEAR.
-        percentage (Union[Unset, int]):
+        source (EnergySourceDtoSource | Unset):  Default: EnergySourceDtoSource.NUCLEAR.
+        percentage (int | Unset):
     """
 
-    source: Union[Unset, EnergySourceDtoSource] = EnergySourceDtoSource.NUCLEAR
-    percentage: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    source: EnergySourceDtoSource | Unset = EnergySourceDtoSource.NUCLEAR
+    percentage: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        source: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
             source = self.source.value
 
         percentage = self.percentage
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if source is not UNSET:
@@ -45,11 +42,11 @@ class EnergySourceDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _source = d.pop("source", UNSET)
-        source: Union[Unset, EnergySourceDtoSource]
-        if isinstance(_source, Unset) or _source is None:
+        source: EnergySourceDtoSource | Unset
+        if isinstance(_source, Unset):
             source = UNSET
         else:
             source = EnergySourceDtoSource(_source)
@@ -65,7 +62,7 @@ class EnergySourceDto:
         return energy_source_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

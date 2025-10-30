@@ -1,61 +1,58 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any, cast
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response
 from ... import errors
-
+from ...client import AuthenticatedClient, Client
 from ...models.longship_error import LongshipError
+from ...types import Response
 
 
 def _get_kwargs(
     id: str,
     charge_point_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
         "method": "delete",
-        "url": "/v1/locations/{id}/chargepoints/{charge_point_id}".format(
-            id=id,
-            charge_point_id=charge_point_id,
-        ),
+        "url": f"/v1/locations/{id}/chargepoints/{charge_point_id}",
     }
 
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, LongshipError]]:
-    if response.status_code == HTTPStatus.NOT_FOUND:
-        response_404 = LongshipError.from_dict(response.json())
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | LongshipError | None:
+    if response.status_code == 202:
+        response_202 = cast(Any, None)
+        return response_202
 
-        return response_404
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
-    if response.status_code == HTTPStatus.ACCEPTED:
-        response_202 = cast(Any, None)
-        return response_202
+
+    if response.status_code == 404:
+        response_404 = LongshipError.from_dict(response.json())
+
+        return response_404
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, LongshipError]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | LongshipError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,8 +65,8 @@ def sync_detailed(
     id: str,
     charge_point_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, LongshipError]]:
+    client: AuthenticatedClient | Client,
+) -> Response[Any | LongshipError]:
     """Deletes a relation between location and charge point.
 
      Deletes a relation between location and charge point.
@@ -83,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, LongshipError]]
+        Response[Any | LongshipError]
     """
 
     kwargs = _get_kwargs(
@@ -102,8 +99,8 @@ def sync(
     id: str,
     charge_point_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, LongshipError]]:
+    client: AuthenticatedClient | Client,
+) -> Any | LongshipError | None:
     """Deletes a relation between location and charge point.
 
      Deletes a relation between location and charge point.
@@ -117,7 +114,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, LongshipError]
+        Any | LongshipError
     """
 
     return sync_detailed(
@@ -131,8 +128,8 @@ async def asyncio_detailed(
     id: str,
     charge_point_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, LongshipError]]:
+    client: AuthenticatedClient | Client,
+) -> Response[Any | LongshipError]:
     """Deletes a relation between location and charge point.
 
      Deletes a relation between location and charge point.
@@ -146,7 +143,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, LongshipError]]
+        Response[Any | LongshipError]
     """
 
     kwargs = _get_kwargs(
@@ -163,8 +160,8 @@ async def asyncio(
     id: str,
     charge_point_id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, LongshipError]]:
+    client: AuthenticatedClient | Client,
+) -> Any | LongshipError | None:
     """Deletes a relation between location and charge point.
 
      Deletes a relation between location and charge point.
@@ -178,7 +175,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, LongshipError]
+        Any | LongshipError
     """
 
     return (

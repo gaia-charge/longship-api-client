@@ -1,19 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from ..models.session_threshold_check_dto_threshold_hit_outcome import (
-    SessionThresholdCheckDtoThresholdHitOutcome,
-)
 from ..models.session_threshold_check_dto_status import SessionThresholdCheckDtoStatus
-from typing import Union
-
+from ..models.session_threshold_check_dto_threshold_hit_outcome import SessionThresholdCheckDtoThresholdHitOutcome
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SessionThresholdCheckDto")
 
@@ -22,29 +17,27 @@ T = TypeVar("T", bound="SessionThresholdCheckDto")
 class SessionThresholdCheckDto:
     """
     Attributes:
-        threshold_hit_outcome (Union[Unset, SessionThresholdCheckDtoThresholdHitOutcome]):  Default:
+        threshold_hit_outcome (SessionThresholdCheckDtoThresholdHitOutcome | Unset):  Default:
             SessionThresholdCheckDtoThresholdHitOutcome.SUSPICIOUS.
-        status (Union[Unset, SessionThresholdCheckDtoStatus]):  Default: SessionThresholdCheckDtoStatus.PENDING.
-        result (Union[Unset, str]):
-        is_enabled (Union[Unset, bool]):
+        status (SessionThresholdCheckDtoStatus | Unset):  Default: SessionThresholdCheckDtoStatus.PENDING.
+        result (str | Unset):
+        is_enabled (bool | Unset):
     """
 
-    threshold_hit_outcome: Union[Unset, SessionThresholdCheckDtoThresholdHitOutcome] = (
+    threshold_hit_outcome: SessionThresholdCheckDtoThresholdHitOutcome | Unset = (
         SessionThresholdCheckDtoThresholdHitOutcome.SUSPICIOUS
     )
-    status: Union[Unset, SessionThresholdCheckDtoStatus] = (
-        SessionThresholdCheckDtoStatus.PENDING
-    )
-    result: Union[Unset, str] = UNSET
-    is_enabled: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: SessionThresholdCheckDtoStatus | Unset = SessionThresholdCheckDtoStatus.PENDING
+    result: str | Unset = UNSET
+    is_enabled: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        threshold_hit_outcome: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        threshold_hit_outcome: str | Unset = UNSET
         if not isinstance(self.threshold_hit_outcome, Unset):
             threshold_hit_outcome = self.threshold_hit_outcome.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -52,7 +45,7 @@ class SessionThresholdCheckDto:
 
         is_enabled = self.is_enabled
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if threshold_hit_outcome is not UNSET:
@@ -67,20 +60,18 @@ class SessionThresholdCheckDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _threshold_hit_outcome = d.pop("thresholdHitOutcome", UNSET)
-        threshold_hit_outcome: Union[Unset, SessionThresholdCheckDtoThresholdHitOutcome]
-        if isinstance(_threshold_hit_outcome, Unset) or _threshold_hit_outcome is None:
+        threshold_hit_outcome: SessionThresholdCheckDtoThresholdHitOutcome | Unset
+        if isinstance(_threshold_hit_outcome, Unset):
             threshold_hit_outcome = UNSET
         else:
-            threshold_hit_outcome = SessionThresholdCheckDtoThresholdHitOutcome(
-                _threshold_hit_outcome
-            )
+            threshold_hit_outcome = SessionThresholdCheckDtoThresholdHitOutcome(_threshold_hit_outcome)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SessionThresholdCheckDtoStatus]
-        if isinstance(_status, Unset) or _status is None:
+        status: SessionThresholdCheckDtoStatus | Unset
+        if isinstance(_status, Unset):
             status = UNSET
         else:
             status = SessionThresholdCheckDtoStatus(_status)
@@ -100,7 +91,7 @@ class SessionThresholdCheckDto:
         return session_threshold_check_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,22 +1,16 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.reimbursement_cdr_location_dto_power_type import ReimbursementCdrLocationDtoPowerType
 from ..types import UNSET, Unset
 
-from ..models.reimbursement_cdr_location_dto_power_type import (
-    ReimbursementCdrLocationDtoPowerType,
-)
-from typing import Union
-
 if TYPE_CHECKING:
-    from ..models.reimbursement_cdr_geo_location_dto import (
-        ReimbursementCdrGeoLocationDto,
-    )
+    from ..models.reimbursement_cdr_geo_location_dto import ReimbursementCdrGeoLocationDto
 
 
 T = TypeVar("T", bound="ReimbursementCdrLocationDto")
@@ -26,51 +20,49 @@ T = TypeVar("T", bound="ReimbursementCdrLocationDto")
 class ReimbursementCdrLocationDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        evse_id (Union[Unset, str]):
-        power_type (Union[Unset, ReimbursementCdrLocationDtoPowerType]):  Default:
+        id (str | Unset):
+        evse_id (str | Unset):
+        power_type (ReimbursementCdrLocationDtoPowerType | Unset):  Default:
             ReimbursementCdrLocationDtoPowerType.AC_1_PHASE.
-        country_code (Union[Unset, str]):
-        party_id (Union[Unset, str]):
-        name (Union[Unset, str]):
-        house_number (Union[Unset, str]):
-        street (Union[Unset, str]):
-        city (Union[Unset, str]):
-        postal_code (Union[Unset, str]):
-        state (Union[Unset, str]):
-        country (Union[Unset, str]):
-        hotline_phonenumber (Union[Unset, str]):
-        coordinates (Union[Unset, ReimbursementCdrGeoLocationDto]):
-        time_zone (Union[Unset, str]):
-        has_reimbursement (Union[Unset, bool]):
+        country_code (str | Unset):
+        party_id (str | Unset):
+        name (str | Unset):
+        house_number (str | Unset):
+        street (str | Unset):
+        city (str | Unset):
+        postal_code (str | Unset):
+        state (str | Unset):
+        country (str | Unset):
+        hotline_phonenumber (str | Unset):
+        coordinates (ReimbursementCdrGeoLocationDto | Unset):
+        time_zone (str | Unset):
+        has_reimbursement (bool | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    evse_id: Union[Unset, str] = UNSET
-    power_type: Union[Unset, ReimbursementCdrLocationDtoPowerType] = (
-        ReimbursementCdrLocationDtoPowerType.AC_1_PHASE
-    )
-    country_code: Union[Unset, str] = UNSET
-    party_id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    house_number: Union[Unset, str] = UNSET
-    street: Union[Unset, str] = UNSET
-    city: Union[Unset, str] = UNSET
-    postal_code: Union[Unset, str] = UNSET
-    state: Union[Unset, str] = UNSET
-    country: Union[Unset, str] = UNSET
-    hotline_phonenumber: Union[Unset, str] = UNSET
-    coordinates: Union[Unset, "ReimbursementCdrGeoLocationDto"] = UNSET
-    time_zone: Union[Unset, str] = UNSET
-    has_reimbursement: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    evse_id: str | Unset = UNSET
+    power_type: ReimbursementCdrLocationDtoPowerType | Unset = ReimbursementCdrLocationDtoPowerType.AC_1_PHASE
+    country_code: str | Unset = UNSET
+    party_id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    house_number: str | Unset = UNSET
+    street: str | Unset = UNSET
+    city: str | Unset = UNSET
+    postal_code: str | Unset = UNSET
+    state: str | Unset = UNSET
+    country: str | Unset = UNSET
+    hotline_phonenumber: str | Unset = UNSET
+    coordinates: ReimbursementCdrGeoLocationDto | Unset = UNSET
+    time_zone: str | Unset = UNSET
+    has_reimbursement: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         evse_id = self.evse_id
 
-        power_type: Union[Unset, str] = UNSET
+        power_type: str | Unset = UNSET
         if not isinstance(self.power_type, Unset):
             power_type = self.power_type.value
 
@@ -94,7 +86,7 @@ class ReimbursementCdrLocationDto:
 
         hotline_phonenumber = self.hotline_phonenumber
 
-        coordinates: Union[Unset, Dict[str, Any]] = UNSET
+        coordinates: dict[str, Any] | Unset = UNSET
         if not isinstance(self.coordinates, Unset):
             coordinates = self.coordinates.to_dict()
 
@@ -102,7 +94,7 @@ class ReimbursementCdrLocationDto:
 
         has_reimbursement = self.has_reimbursement
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -141,19 +133,17 @@ class ReimbursementCdrLocationDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        from ..models.reimbursement_cdr_geo_location_dto import (
-            ReimbursementCdrGeoLocationDto,
-        )
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.reimbursement_cdr_geo_location_dto import ReimbursementCdrGeoLocationDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         evse_id = d.pop("evseId", UNSET)
 
         _power_type = d.pop("powerType", UNSET)
-        power_type: Union[Unset, ReimbursementCdrLocationDtoPowerType]
-        if isinstance(_power_type, Unset) or _power_type is None:
+        power_type: ReimbursementCdrLocationDtoPowerType | Unset
+        if isinstance(_power_type, Unset):
             power_type = UNSET
         else:
             power_type = ReimbursementCdrLocationDtoPowerType(_power_type)
@@ -179,8 +169,8 @@ class ReimbursementCdrLocationDto:
         hotline_phonenumber = d.pop("hotline_phonenumber", UNSET)
 
         _coordinates = d.pop("coordinates", UNSET)
-        coordinates: Union[Unset, ReimbursementCdrGeoLocationDto]
-        if isinstance(_coordinates, Unset) or _coordinates is None:
+        coordinates: ReimbursementCdrGeoLocationDto | Unset
+        if isinstance(_coordinates, Unset):
             coordinates = UNSET
         else:
             coordinates = ReimbursementCdrGeoLocationDto.from_dict(_coordinates)
@@ -212,7 +202,7 @@ class ReimbursementCdrLocationDto:
         return reimbursement_cdr_location_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

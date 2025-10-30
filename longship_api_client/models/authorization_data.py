@@ -1,14 +1,12 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
 
 if TYPE_CHECKING:
     from ..models.id_tag_info import IdTagInfo
@@ -22,21 +20,21 @@ class AuthorizationData:
     """
     Attributes:
         id_tag (str):
-        id_tag_info (Union[Unset, IdTagInfo]):
+        id_tag_info (IdTagInfo | Unset):
     """
 
     id_tag: str
-    id_tag_info: Union[Unset, "IdTagInfo"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id_tag_info: IdTagInfo | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id_tag = self.id_tag
 
-        id_tag_info: Union[Unset, Dict[str, Any]] = UNSET
+        id_tag_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.id_tag_info, Unset):
             id_tag_info = self.id_tag_info.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -49,15 +47,15 @@ class AuthorizationData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.id_tag_info import IdTagInfo
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id_tag = d.pop("idTag")
 
         _id_tag_info = d.pop("idTagInfo", UNSET)
-        id_tag_info: Union[Unset, IdTagInfo]
-        if isinstance(_id_tag_info, Unset) or _id_tag_info is None:
+        id_tag_info: IdTagInfo | Unset
+        if isinstance(_id_tag_info, Unset):
             id_tag_info = UNSET
         else:
             id_tag_info = IdTagInfo.from_dict(_id_tag_info)
@@ -71,7 +69,7 @@ class AuthorizationData:
         return authorization_data
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

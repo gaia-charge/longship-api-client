@@ -3,6 +3,7 @@ from enum import Enum
 
 class TariffAssertionDtoTariffType(str, Enum):
     DEFAULTTARIFF = "DefaultTariff"
+    DYNAMICTARIFF = "DynamicTariff"
     PRIVATETARIFF = "PrivateTariff"
     REIMBURSEMENTTARIFF = "ReimbursementTariff"
     SELLTARIFF = "SellTariff"

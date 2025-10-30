@@ -1,46 +1,46 @@
+import datetime
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response, UNSET
 from ... import errors
-
+from ...client import AuthenticatedClient, Client
 from ...models.cdr_dto import CdrDto
 from ...models.get_all_cdrs_order_by import GetAllCdrsOrderBy
-from ...types import Unset
-import datetime
 from ...models.longship_error import LongshipError
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    idtag: Union[Unset, str] = UNSET,
-    authorizationreferenceid: Union[Unset, str] = UNSET,
-    providerid: Union[Unset, str] = UNSET,
-    pricegreaterthen: Union[Unset, float] = UNSET,
-    pricelessthen: Union[Unset, float] = UNSET,
-    kwhgreaterthen: Union[Unset, float] = UNSET,
-    kwhlessthen: Union[Unset, float] = UNSET,
-    durationinhoursgreaterthen: Union[Unset, float] = UNSET,
-    durationinhourslessthen: Union[Unset, float] = UNSET,
-    chargepoint_id: Union[Unset, str] = UNSET,
-    connector_number: Union[Unset, int] = UNSET,
-    roamingconnectionid: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    local_only: Union[Unset, bool] = UNSET,
-    order_by: Union[Unset, GetAllCdrsOrderBy] = GetAllCdrsOrderBy.STARTDATETIME,
-    descending: Union[Unset, bool] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    idtag: str | Unset = UNSET,
+    authorizationreferenceid: str | Unset = UNSET,
+    providerid: str | Unset = UNSET,
+    pricegreaterthen: float | Unset = UNSET,
+    pricelessthen: float | Unset = UNSET,
+    kwhgreaterthen: float | Unset = UNSET,
+    kwhlessthen: float | Unset = UNSET,
+    durationinhoursgreaterthen: float | Unset = UNSET,
+    durationinhourslessthen: float | Unset = UNSET,
+    chargepoint_id: str | Unset = UNSET,
+    connector_number: int | Unset = UNSET,
+    roamingconnectionid: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    local_only: bool | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    from_last_updated: datetime.datetime | Unset = UNSET,
+    to_last_updated: datetime.datetime | Unset = UNSET,
+    order_by: GetAllCdrsOrderBy | Unset = GetAllCdrsOrderBy.STARTDATETIME,
+    descending: bool | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["skip"] = skip
 
@@ -80,7 +80,27 @@ def _get_kwargs(
 
     params["localOnly"] = local_only
 
-    json_order_by: Union[Unset, str] = UNSET
+    json_from_: str | Unset = UNSET
+    if not isinstance(from_, Unset):
+        json_from_ = from_.isoformat()
+    params["from"] = json_from_
+
+    json_to: str | Unset = UNSET
+    if not isinstance(to, Unset):
+        json_to = to.isoformat()
+    params["to"] = json_to
+
+    json_from_last_updated: str | Unset = UNSET
+    if not isinstance(from_last_updated, Unset):
+        json_from_last_updated = from_last_updated.isoformat()
+    params["fromLastUpdated"] = json_from_last_updated
+
+    json_to_last_updated: str | Unset = UNSET
+    if not isinstance(to_last_updated, Unset):
+        json_to_last_updated = to_last_updated.isoformat()
+    params["toLastUpdated"] = json_to_last_updated
+
+    json_order_by: str | Unset = UNSET
     if not isinstance(order_by, Unset):
         json_order_by = order_by.value
 
@@ -88,19 +108,9 @@ def _get_kwargs(
 
     params["descending"] = descending
 
-    json_from_: Union[Unset, str] = UNSET
-    if not isinstance(from_, Unset):
-        json_from_ = from_.isoformat()
-    params["from"] = json_from_
-
-    json_to: Union[Unset, str] = UNSET
-    if not isinstance(to, Unset):
-        json_to = to.isoformat()
-    params["to"] = json_to
-
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/cdrs",
         "params": params,
@@ -110,31 +120,33 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[List["CdrDto"], LongshipError]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | list[CdrDto] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for componentsschemascdr_dto_array_item_data in _response_200:
-            componentsschemascdr_dto_array_item = CdrDto.from_dict(
-                componentsschemascdr_dto_array_item_data
-            )
+            componentsschemascdr_dto_array_item = CdrDto.from_dict(componentsschemascdr_dto_array_item_data)
 
             response_200.append(componentsschemascdr_dto_array_item)
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -142,8 +154,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[List["CdrDto"], LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | list[CdrDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -154,66 +166,70 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    idtag: Union[Unset, str] = UNSET,
-    authorizationreferenceid: Union[Unset, str] = UNSET,
-    providerid: Union[Unset, str] = UNSET,
-    pricegreaterthen: Union[Unset, float] = UNSET,
-    pricelessthen: Union[Unset, float] = UNSET,
-    kwhgreaterthen: Union[Unset, float] = UNSET,
-    kwhlessthen: Union[Unset, float] = UNSET,
-    durationinhoursgreaterthen: Union[Unset, float] = UNSET,
-    durationinhourslessthen: Union[Unset, float] = UNSET,
-    chargepoint_id: Union[Unset, str] = UNSET,
-    connector_number: Union[Unset, int] = UNSET,
-    roamingconnectionid: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    local_only: Union[Unset, bool] = UNSET,
-    order_by: Union[Unset, GetAllCdrsOrderBy] = GetAllCdrsOrderBy.STARTDATETIME,
-    descending: Union[Unset, bool] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Response[Union[List["CdrDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    idtag: str | Unset = UNSET,
+    authorizationreferenceid: str | Unset = UNSET,
+    providerid: str | Unset = UNSET,
+    pricegreaterthen: float | Unset = UNSET,
+    pricelessthen: float | Unset = UNSET,
+    kwhgreaterthen: float | Unset = UNSET,
+    kwhlessthen: float | Unset = UNSET,
+    durationinhoursgreaterthen: float | Unset = UNSET,
+    durationinhourslessthen: float | Unset = UNSET,
+    chargepoint_id: str | Unset = UNSET,
+    connector_number: int | Unset = UNSET,
+    roamingconnectionid: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    local_only: bool | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    from_last_updated: datetime.datetime | Unset = UNSET,
+    to_last_updated: datetime.datetime | Unset = UNSET,
+    order_by: GetAllCdrsOrderBy | Unset = GetAllCdrsOrderBy.STARTDATETIME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[CdrDto]]:
     """Get a list of cdrs.
 
-     Get a paged list of cdrs, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        providerexclude (Union[Unset, str]):
-        tariff_id (Union[Unset, str]):
-        idtag (Union[Unset, str]):
-        authorizationreferenceid (Union[Unset, str]):
-        providerid (Union[Unset, str]):
-        pricegreaterthen (Union[Unset, float]):
-        pricelessthen (Union[Unset, float]):
-        kwhgreaterthen (Union[Unset, float]):
-        kwhlessthen (Union[Unset, float]):
-        durationinhoursgreaterthen (Union[Unset, float]):
-        durationinhourslessthen (Union[Unset, float]):
-        chargepoint_id (Union[Unset, str]):
-        connector_number (Union[Unset, int]):
-        roamingconnectionid (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        local_only (Union[Unset, bool]):
-        order_by (Union[Unset, GetAllCdrsOrderBy]):  Default: GetAllCdrsOrderBy.STARTDATETIME.
-        descending (Union[Unset, bool]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        providerexclude (str | Unset):
+        tariff_id (str | Unset):
+        idtag (str | Unset):
+        authorizationreferenceid (str | Unset):
+        providerid (str | Unset):
+        pricegreaterthen (float | Unset):
+        pricelessthen (float | Unset):
+        kwhgreaterthen (float | Unset):
+        kwhlessthen (float | Unset):
+        durationinhoursgreaterthen (float | Unset):
+        durationinhourslessthen (float | Unset):
+        chargepoint_id (str | Unset):
+        connector_number (int | Unset):
+        roamingconnectionid (str | Unset):
+        organizationunitcode (str | Unset):
+        local_only (bool | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        from_last_updated (datetime.datetime | Unset):
+        to_last_updated (datetime.datetime | Unset):
+        order_by (GetAllCdrsOrderBy | Unset):  Default: GetAllCdrsOrderBy.STARTDATETIME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['CdrDto'], LongshipError]]
+        Response[LongshipError | list[CdrDto]]
     """
 
     kwargs = _get_kwargs(
@@ -236,10 +252,12 @@ def sync_detailed(
         roamingconnectionid=roamingconnectionid,
         organizationunitcode=organizationunitcode,
         local_only=local_only,
-        order_by=order_by,
-        descending=descending,
         from_=from_,
         to=to,
+        from_last_updated=from_last_updated,
+        to_last_updated=to_last_updated,
+        order_by=order_by,
+        descending=descending,
     )
 
     response = client.get_httpx_client().request(
@@ -251,66 +269,70 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    idtag: Union[Unset, str] = UNSET,
-    authorizationreferenceid: Union[Unset, str] = UNSET,
-    providerid: Union[Unset, str] = UNSET,
-    pricegreaterthen: Union[Unset, float] = UNSET,
-    pricelessthen: Union[Unset, float] = UNSET,
-    kwhgreaterthen: Union[Unset, float] = UNSET,
-    kwhlessthen: Union[Unset, float] = UNSET,
-    durationinhoursgreaterthen: Union[Unset, float] = UNSET,
-    durationinhourslessthen: Union[Unset, float] = UNSET,
-    chargepoint_id: Union[Unset, str] = UNSET,
-    connector_number: Union[Unset, int] = UNSET,
-    roamingconnectionid: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    local_only: Union[Unset, bool] = UNSET,
-    order_by: Union[Unset, GetAllCdrsOrderBy] = GetAllCdrsOrderBy.STARTDATETIME,
-    descending: Union[Unset, bool] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Optional[Union[List["CdrDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    idtag: str | Unset = UNSET,
+    authorizationreferenceid: str | Unset = UNSET,
+    providerid: str | Unset = UNSET,
+    pricegreaterthen: float | Unset = UNSET,
+    pricelessthen: float | Unset = UNSET,
+    kwhgreaterthen: float | Unset = UNSET,
+    kwhlessthen: float | Unset = UNSET,
+    durationinhoursgreaterthen: float | Unset = UNSET,
+    durationinhourslessthen: float | Unset = UNSET,
+    chargepoint_id: str | Unset = UNSET,
+    connector_number: int | Unset = UNSET,
+    roamingconnectionid: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    local_only: bool | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    from_last_updated: datetime.datetime | Unset = UNSET,
+    to_last_updated: datetime.datetime | Unset = UNSET,
+    order_by: GetAllCdrsOrderBy | Unset = GetAllCdrsOrderBy.STARTDATETIME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[CdrDto] | None:
     """Get a list of cdrs.
 
-     Get a paged list of cdrs, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        providerexclude (Union[Unset, str]):
-        tariff_id (Union[Unset, str]):
-        idtag (Union[Unset, str]):
-        authorizationreferenceid (Union[Unset, str]):
-        providerid (Union[Unset, str]):
-        pricegreaterthen (Union[Unset, float]):
-        pricelessthen (Union[Unset, float]):
-        kwhgreaterthen (Union[Unset, float]):
-        kwhlessthen (Union[Unset, float]):
-        durationinhoursgreaterthen (Union[Unset, float]):
-        durationinhourslessthen (Union[Unset, float]):
-        chargepoint_id (Union[Unset, str]):
-        connector_number (Union[Unset, int]):
-        roamingconnectionid (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        local_only (Union[Unset, bool]):
-        order_by (Union[Unset, GetAllCdrsOrderBy]):  Default: GetAllCdrsOrderBy.STARTDATETIME.
-        descending (Union[Unset, bool]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        providerexclude (str | Unset):
+        tariff_id (str | Unset):
+        idtag (str | Unset):
+        authorizationreferenceid (str | Unset):
+        providerid (str | Unset):
+        pricegreaterthen (float | Unset):
+        pricelessthen (float | Unset):
+        kwhgreaterthen (float | Unset):
+        kwhlessthen (float | Unset):
+        durationinhoursgreaterthen (float | Unset):
+        durationinhourslessthen (float | Unset):
+        chargepoint_id (str | Unset):
+        connector_number (int | Unset):
+        roamingconnectionid (str | Unset):
+        organizationunitcode (str | Unset):
+        local_only (bool | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        from_last_updated (datetime.datetime | Unset):
+        to_last_updated (datetime.datetime | Unset):
+        order_by (GetAllCdrsOrderBy | Unset):  Default: GetAllCdrsOrderBy.STARTDATETIME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['CdrDto'], LongshipError]
+        LongshipError | list[CdrDto]
     """
 
     return sync_detailed(
@@ -334,75 +356,81 @@ def sync(
         roamingconnectionid=roamingconnectionid,
         organizationunitcode=organizationunitcode,
         local_only=local_only,
-        order_by=order_by,
-        descending=descending,
         from_=from_,
         to=to,
+        from_last_updated=from_last_updated,
+        to_last_updated=to_last_updated,
+        order_by=order_by,
+        descending=descending,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    idtag: Union[Unset, str] = UNSET,
-    authorizationreferenceid: Union[Unset, str] = UNSET,
-    providerid: Union[Unset, str] = UNSET,
-    pricegreaterthen: Union[Unset, float] = UNSET,
-    pricelessthen: Union[Unset, float] = UNSET,
-    kwhgreaterthen: Union[Unset, float] = UNSET,
-    kwhlessthen: Union[Unset, float] = UNSET,
-    durationinhoursgreaterthen: Union[Unset, float] = UNSET,
-    durationinhourslessthen: Union[Unset, float] = UNSET,
-    chargepoint_id: Union[Unset, str] = UNSET,
-    connector_number: Union[Unset, int] = UNSET,
-    roamingconnectionid: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    local_only: Union[Unset, bool] = UNSET,
-    order_by: Union[Unset, GetAllCdrsOrderBy] = GetAllCdrsOrderBy.STARTDATETIME,
-    descending: Union[Unset, bool] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Response[Union[List["CdrDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    idtag: str | Unset = UNSET,
+    authorizationreferenceid: str | Unset = UNSET,
+    providerid: str | Unset = UNSET,
+    pricegreaterthen: float | Unset = UNSET,
+    pricelessthen: float | Unset = UNSET,
+    kwhgreaterthen: float | Unset = UNSET,
+    kwhlessthen: float | Unset = UNSET,
+    durationinhoursgreaterthen: float | Unset = UNSET,
+    durationinhourslessthen: float | Unset = UNSET,
+    chargepoint_id: str | Unset = UNSET,
+    connector_number: int | Unset = UNSET,
+    roamingconnectionid: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    local_only: bool | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    from_last_updated: datetime.datetime | Unset = UNSET,
+    to_last_updated: datetime.datetime | Unset = UNSET,
+    order_by: GetAllCdrsOrderBy | Unset = GetAllCdrsOrderBy.STARTDATETIME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[CdrDto]]:
     """Get a list of cdrs.
 
-     Get a paged list of cdrs, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        providerexclude (Union[Unset, str]):
-        tariff_id (Union[Unset, str]):
-        idtag (Union[Unset, str]):
-        authorizationreferenceid (Union[Unset, str]):
-        providerid (Union[Unset, str]):
-        pricegreaterthen (Union[Unset, float]):
-        pricelessthen (Union[Unset, float]):
-        kwhgreaterthen (Union[Unset, float]):
-        kwhlessthen (Union[Unset, float]):
-        durationinhoursgreaterthen (Union[Unset, float]):
-        durationinhourslessthen (Union[Unset, float]):
-        chargepoint_id (Union[Unset, str]):
-        connector_number (Union[Unset, int]):
-        roamingconnectionid (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        local_only (Union[Unset, bool]):
-        order_by (Union[Unset, GetAllCdrsOrderBy]):  Default: GetAllCdrsOrderBy.STARTDATETIME.
-        descending (Union[Unset, bool]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        providerexclude (str | Unset):
+        tariff_id (str | Unset):
+        idtag (str | Unset):
+        authorizationreferenceid (str | Unset):
+        providerid (str | Unset):
+        pricegreaterthen (float | Unset):
+        pricelessthen (float | Unset):
+        kwhgreaterthen (float | Unset):
+        kwhlessthen (float | Unset):
+        durationinhoursgreaterthen (float | Unset):
+        durationinhourslessthen (float | Unset):
+        chargepoint_id (str | Unset):
+        connector_number (int | Unset):
+        roamingconnectionid (str | Unset):
+        organizationunitcode (str | Unset):
+        local_only (bool | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        from_last_updated (datetime.datetime | Unset):
+        to_last_updated (datetime.datetime | Unset):
+        order_by (GetAllCdrsOrderBy | Unset):  Default: GetAllCdrsOrderBy.STARTDATETIME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['CdrDto'], LongshipError]]
+        Response[LongshipError | list[CdrDto]]
     """
 
     kwargs = _get_kwargs(
@@ -425,10 +453,12 @@ async def asyncio_detailed(
         roamingconnectionid=roamingconnectionid,
         organizationunitcode=organizationunitcode,
         local_only=local_only,
-        order_by=order_by,
-        descending=descending,
         from_=from_,
         to=to,
+        from_last_updated=from_last_updated,
+        to_last_updated=to_last_updated,
+        order_by=order_by,
+        descending=descending,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -438,66 +468,70 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    idtag: Union[Unset, str] = UNSET,
-    authorizationreferenceid: Union[Unset, str] = UNSET,
-    providerid: Union[Unset, str] = UNSET,
-    pricegreaterthen: Union[Unset, float] = UNSET,
-    pricelessthen: Union[Unset, float] = UNSET,
-    kwhgreaterthen: Union[Unset, float] = UNSET,
-    kwhlessthen: Union[Unset, float] = UNSET,
-    durationinhoursgreaterthen: Union[Unset, float] = UNSET,
-    durationinhourslessthen: Union[Unset, float] = UNSET,
-    chargepoint_id: Union[Unset, str] = UNSET,
-    connector_number: Union[Unset, int] = UNSET,
-    roamingconnectionid: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    local_only: Union[Unset, bool] = UNSET,
-    order_by: Union[Unset, GetAllCdrsOrderBy] = GetAllCdrsOrderBy.STARTDATETIME,
-    descending: Union[Unset, bool] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Optional[Union[List["CdrDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    idtag: str | Unset = UNSET,
+    authorizationreferenceid: str | Unset = UNSET,
+    providerid: str | Unset = UNSET,
+    pricegreaterthen: float | Unset = UNSET,
+    pricelessthen: float | Unset = UNSET,
+    kwhgreaterthen: float | Unset = UNSET,
+    kwhlessthen: float | Unset = UNSET,
+    durationinhoursgreaterthen: float | Unset = UNSET,
+    durationinhourslessthen: float | Unset = UNSET,
+    chargepoint_id: str | Unset = UNSET,
+    connector_number: int | Unset = UNSET,
+    roamingconnectionid: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    local_only: bool | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    from_last_updated: datetime.datetime | Unset = UNSET,
+    to_last_updated: datetime.datetime | Unset = UNSET,
+    order_by: GetAllCdrsOrderBy | Unset = GetAllCdrsOrderBy.STARTDATETIME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[CdrDto] | None:
     """Get a list of cdrs.
 
-     Get a paged list of cdrs, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        providerexclude (Union[Unset, str]):
-        tariff_id (Union[Unset, str]):
-        idtag (Union[Unset, str]):
-        authorizationreferenceid (Union[Unset, str]):
-        providerid (Union[Unset, str]):
-        pricegreaterthen (Union[Unset, float]):
-        pricelessthen (Union[Unset, float]):
-        kwhgreaterthen (Union[Unset, float]):
-        kwhlessthen (Union[Unset, float]):
-        durationinhoursgreaterthen (Union[Unset, float]):
-        durationinhourslessthen (Union[Unset, float]):
-        chargepoint_id (Union[Unset, str]):
-        connector_number (Union[Unset, int]):
-        roamingconnectionid (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        local_only (Union[Unset, bool]):
-        order_by (Union[Unset, GetAllCdrsOrderBy]):  Default: GetAllCdrsOrderBy.STARTDATETIME.
-        descending (Union[Unset, bool]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        providerexclude (str | Unset):
+        tariff_id (str | Unset):
+        idtag (str | Unset):
+        authorizationreferenceid (str | Unset):
+        providerid (str | Unset):
+        pricegreaterthen (float | Unset):
+        pricelessthen (float | Unset):
+        kwhgreaterthen (float | Unset):
+        kwhlessthen (float | Unset):
+        durationinhoursgreaterthen (float | Unset):
+        durationinhourslessthen (float | Unset):
+        chargepoint_id (str | Unset):
+        connector_number (int | Unset):
+        roamingconnectionid (str | Unset):
+        organizationunitcode (str | Unset):
+        local_only (bool | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        from_last_updated (datetime.datetime | Unset):
+        to_last_updated (datetime.datetime | Unset):
+        order_by (GetAllCdrsOrderBy | Unset):  Default: GetAllCdrsOrderBy.STARTDATETIME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['CdrDto'], LongshipError]
+        LongshipError | list[CdrDto]
     """
 
     return (
@@ -522,9 +556,11 @@ async def asyncio(
             roamingconnectionid=roamingconnectionid,
             organizationunitcode=organizationunitcode,
             local_only=local_only,
-            order_by=order_by,
-            descending=descending,
             from_=from_,
             to=to,
+            from_last_updated=from_last_updated,
+            to_last_updated=to_last_updated,
+            order_by=order_by,
+            descending=descending,
         )
     ).parsed

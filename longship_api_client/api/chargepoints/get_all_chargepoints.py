@@ -1,50 +1,39 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response, UNSET
 from ... import errors
-
-from ...models.get_all_chargepoints_operationalstatus import (
-    GetAllChargepointsOperationalstatus,
-)
+from ...client import AuthenticatedClient, Client
 from ...models.chargepoint_dto import ChargepointDto
 from ...models.get_all_chargepoints_accesstype import GetAllChargepointsAccesstype
-from ...models.get_all_chargepoints_chargerpowertype import (
-    GetAllChargepointsChargerpowertype,
-)
-from ...types import Unset
-from ...models.longship_error import LongshipError
+from ...models.get_all_chargepoints_chargerpowertype import GetAllChargepointsChargerpowertype
+from ...models.get_all_chargepoints_operationalstatus import GetAllChargepointsOperationalstatus
 from ...models.get_all_chargepoints_order_by import GetAllChargepointsOrderBy
+from ...models.longship_error import LongshipError
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    is_online: Union[Unset, bool] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    operationalstatus: Union[
-        Unset, GetAllChargepointsOperationalstatus
-    ] = GetAllChargepointsOperationalstatus.AVAILABLE,
-    accesstype: Union[
-        Unset, GetAllChargepointsAccesstype
-    ] = GetAllChargepointsAccesstype.NEW,
-    chargerpowertype: Union[
-        Unset, GetAllChargepointsChargerpowertype
-    ] = GetAllChargepointsChargerpowertype.AC,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    inactiveonly: Union[Unset, bool] = UNSET,
-    firmwareversion: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    order_by: Union[Unset, GetAllChargepointsOrderBy] = GetAllChargepointsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    is_online: bool | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    operationalstatus: GetAllChargepointsOperationalstatus | Unset = GetAllChargepointsOperationalstatus.AVAILABLE,
+    accesstype: GetAllChargepointsAccesstype | Unset = GetAllChargepointsAccesstype.PUBLIC,
+    chargerpowertype: GetAllChargepointsChargerpowertype | Unset = GetAllChargepointsChargerpowertype.AC,
+    organizationunitcode: str | Unset = UNSET,
+    inactiveonly: bool | Unset = UNSET,
+    includenew: bool | Unset = UNSET,
+    firmwareversion: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    order_by: GetAllChargepointsOrderBy | Unset = GetAllChargepointsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["skip"] = skip
 
@@ -56,19 +45,19 @@ def _get_kwargs(
 
     params["tariffId"] = tariff_id
 
-    json_operationalstatus: Union[Unset, str] = UNSET
+    json_operationalstatus: str | Unset = UNSET
     if not isinstance(operationalstatus, Unset):
         json_operationalstatus = operationalstatus.value
 
     params["operationalstatus"] = json_operationalstatus
 
-    json_accesstype: Union[Unset, str] = UNSET
+    json_accesstype: str | Unset = UNSET
     if not isinstance(accesstype, Unset):
         json_accesstype = accesstype.value
 
     params["accesstype"] = json_accesstype
 
-    json_chargerpowertype: Union[Unset, str] = UNSET
+    json_chargerpowertype: str | Unset = UNSET
     if not isinstance(chargerpowertype, Unset):
         json_chargerpowertype = chargerpowertype.value
 
@@ -78,13 +67,15 @@ def _get_kwargs(
 
     params["inactiveonly"] = inactiveonly
 
+    params["includenew"] = includenew
+
     params["firmwareversion"] = firmwareversion
 
     params["model"] = model
 
     params["vendor"] = vendor
 
-    json_order_by: Union[Unset, str] = UNSET
+    json_order_by: str | Unset = UNSET
     if not isinstance(order_by, Unset):
         json_order_by = order_by.value
 
@@ -94,7 +85,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/chargepoints",
         "params": params,
@@ -104,9 +95,9 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[List["ChargepointDto"], LongshipError]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | list[ChargepointDto] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for componentsschemaschargepoint_dto_array_item_data in _response_200:
@@ -117,18 +108,22 @@ def _parse_response(
             response_200.append(componentsschemaschargepoint_dto_array_item)
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -136,8 +131,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[List["ChargepointDto"], LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | list[ChargepointDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -148,60 +143,55 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    is_online: Union[Unset, bool] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    operationalstatus: Union[
-        Unset, GetAllChargepointsOperationalstatus
-    ] = GetAllChargepointsOperationalstatus.AVAILABLE,
-    accesstype: Union[
-        Unset, GetAllChargepointsAccesstype
-    ] = GetAllChargepointsAccesstype.NEW,
-    chargerpowertype: Union[
-        Unset, GetAllChargepointsChargerpowertype
-    ] = GetAllChargepointsChargerpowertype.AC,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    inactiveonly: Union[Unset, bool] = UNSET,
-    firmwareversion: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    order_by: Union[Unset, GetAllChargepointsOrderBy] = GetAllChargepointsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Response[Union[List["ChargepointDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    is_online: bool | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    operationalstatus: GetAllChargepointsOperationalstatus | Unset = GetAllChargepointsOperationalstatus.AVAILABLE,
+    accesstype: GetAllChargepointsAccesstype | Unset = GetAllChargepointsAccesstype.PUBLIC,
+    chargerpowertype: GetAllChargepointsChargerpowertype | Unset = GetAllChargepointsChargerpowertype.AC,
+    organizationunitcode: str | Unset = UNSET,
+    inactiveonly: bool | Unset = UNSET,
+    includenew: bool | Unset = UNSET,
+    firmwareversion: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    order_by: GetAllChargepointsOrderBy | Unset = GetAllChargepointsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[ChargepointDto]]:
     """Get a list of chargepoints.
 
-     Get a paged list of chargepoints, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        is_online (Union[Unset, bool]):
-        tariff_id (Union[Unset, str]):
-        operationalstatus (Union[Unset, GetAllChargepointsOperationalstatus]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        is_online (bool | Unset):
+        tariff_id (str | Unset):
+        operationalstatus (GetAllChargepointsOperationalstatus | Unset):  Default:
             GetAllChargepointsOperationalstatus.AVAILABLE.
-        accesstype (Union[Unset, GetAllChargepointsAccesstype]):  Default:
-            GetAllChargepointsAccesstype.NEW.
-        chargerpowertype (Union[Unset, GetAllChargepointsChargerpowertype]):  Default:
+        accesstype (GetAllChargepointsAccesstype | Unset):  Default:
+            GetAllChargepointsAccesstype.PUBLIC.
+        chargerpowertype (GetAllChargepointsChargerpowertype | Unset):  Default:
             GetAllChargepointsChargerpowertype.AC.
-        organizationunitcode (Union[Unset, str]):
-        inactiveonly (Union[Unset, bool]):
-        firmwareversion (Union[Unset, str]):
-        model (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        order_by (Union[Unset, GetAllChargepointsOrderBy]):  Default:
-            GetAllChargepointsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        organizationunitcode (str | Unset):
+        inactiveonly (bool | Unset):
+        includenew (bool | Unset):
+        firmwareversion (str | Unset):
+        model (str | Unset):
+        vendor (str | Unset):
+        order_by (GetAllChargepointsOrderBy | Unset):  Default: GetAllChargepointsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['ChargepointDto'], LongshipError]]
+        Response[LongshipError | list[ChargepointDto]]
     """
 
     kwargs = _get_kwargs(
@@ -215,6 +205,7 @@ def sync_detailed(
         chargerpowertype=chargerpowertype,
         organizationunitcode=organizationunitcode,
         inactiveonly=inactiveonly,
+        includenew=includenew,
         firmwareversion=firmwareversion,
         model=model,
         vendor=vendor,
@@ -231,60 +222,55 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    is_online: Union[Unset, bool] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    operationalstatus: Union[
-        Unset, GetAllChargepointsOperationalstatus
-    ] = GetAllChargepointsOperationalstatus.AVAILABLE,
-    accesstype: Union[
-        Unset, GetAllChargepointsAccesstype
-    ] = GetAllChargepointsAccesstype.NEW,
-    chargerpowertype: Union[
-        Unset, GetAllChargepointsChargerpowertype
-    ] = GetAllChargepointsChargerpowertype.AC,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    inactiveonly: Union[Unset, bool] = UNSET,
-    firmwareversion: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    order_by: Union[Unset, GetAllChargepointsOrderBy] = GetAllChargepointsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Optional[Union[List["ChargepointDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    is_online: bool | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    operationalstatus: GetAllChargepointsOperationalstatus | Unset = GetAllChargepointsOperationalstatus.AVAILABLE,
+    accesstype: GetAllChargepointsAccesstype | Unset = GetAllChargepointsAccesstype.PUBLIC,
+    chargerpowertype: GetAllChargepointsChargerpowertype | Unset = GetAllChargepointsChargerpowertype.AC,
+    organizationunitcode: str | Unset = UNSET,
+    inactiveonly: bool | Unset = UNSET,
+    includenew: bool | Unset = UNSET,
+    firmwareversion: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    order_by: GetAllChargepointsOrderBy | Unset = GetAllChargepointsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[ChargepointDto] | None:
     """Get a list of chargepoints.
 
-     Get a paged list of chargepoints, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        is_online (Union[Unset, bool]):
-        tariff_id (Union[Unset, str]):
-        operationalstatus (Union[Unset, GetAllChargepointsOperationalstatus]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        is_online (bool | Unset):
+        tariff_id (str | Unset):
+        operationalstatus (GetAllChargepointsOperationalstatus | Unset):  Default:
             GetAllChargepointsOperationalstatus.AVAILABLE.
-        accesstype (Union[Unset, GetAllChargepointsAccesstype]):  Default:
-            GetAllChargepointsAccesstype.NEW.
-        chargerpowertype (Union[Unset, GetAllChargepointsChargerpowertype]):  Default:
+        accesstype (GetAllChargepointsAccesstype | Unset):  Default:
+            GetAllChargepointsAccesstype.PUBLIC.
+        chargerpowertype (GetAllChargepointsChargerpowertype | Unset):  Default:
             GetAllChargepointsChargerpowertype.AC.
-        organizationunitcode (Union[Unset, str]):
-        inactiveonly (Union[Unset, bool]):
-        firmwareversion (Union[Unset, str]):
-        model (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        order_by (Union[Unset, GetAllChargepointsOrderBy]):  Default:
-            GetAllChargepointsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        organizationunitcode (str | Unset):
+        inactiveonly (bool | Unset):
+        includenew (bool | Unset):
+        firmwareversion (str | Unset):
+        model (str | Unset):
+        vendor (str | Unset):
+        order_by (GetAllChargepointsOrderBy | Unset):  Default: GetAllChargepointsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['ChargepointDto'], LongshipError]
+        LongshipError | list[ChargepointDto]
     """
 
     return sync_detailed(
@@ -299,6 +285,7 @@ def sync(
         chargerpowertype=chargerpowertype,
         organizationunitcode=organizationunitcode,
         inactiveonly=inactiveonly,
+        includenew=includenew,
         firmwareversion=firmwareversion,
         model=model,
         vendor=vendor,
@@ -309,60 +296,55 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    is_online: Union[Unset, bool] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    operationalstatus: Union[
-        Unset, GetAllChargepointsOperationalstatus
-    ] = GetAllChargepointsOperationalstatus.AVAILABLE,
-    accesstype: Union[
-        Unset, GetAllChargepointsAccesstype
-    ] = GetAllChargepointsAccesstype.NEW,
-    chargerpowertype: Union[
-        Unset, GetAllChargepointsChargerpowertype
-    ] = GetAllChargepointsChargerpowertype.AC,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    inactiveonly: Union[Unset, bool] = UNSET,
-    firmwareversion: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    order_by: Union[Unset, GetAllChargepointsOrderBy] = GetAllChargepointsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Response[Union[List["ChargepointDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    is_online: bool | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    operationalstatus: GetAllChargepointsOperationalstatus | Unset = GetAllChargepointsOperationalstatus.AVAILABLE,
+    accesstype: GetAllChargepointsAccesstype | Unset = GetAllChargepointsAccesstype.PUBLIC,
+    chargerpowertype: GetAllChargepointsChargerpowertype | Unset = GetAllChargepointsChargerpowertype.AC,
+    organizationunitcode: str | Unset = UNSET,
+    inactiveonly: bool | Unset = UNSET,
+    includenew: bool | Unset = UNSET,
+    firmwareversion: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    order_by: GetAllChargepointsOrderBy | Unset = GetAllChargepointsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[ChargepointDto]]:
     """Get a list of chargepoints.
 
-     Get a paged list of chargepoints, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        is_online (Union[Unset, bool]):
-        tariff_id (Union[Unset, str]):
-        operationalstatus (Union[Unset, GetAllChargepointsOperationalstatus]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        is_online (bool | Unset):
+        tariff_id (str | Unset):
+        operationalstatus (GetAllChargepointsOperationalstatus | Unset):  Default:
             GetAllChargepointsOperationalstatus.AVAILABLE.
-        accesstype (Union[Unset, GetAllChargepointsAccesstype]):  Default:
-            GetAllChargepointsAccesstype.NEW.
-        chargerpowertype (Union[Unset, GetAllChargepointsChargerpowertype]):  Default:
+        accesstype (GetAllChargepointsAccesstype | Unset):  Default:
+            GetAllChargepointsAccesstype.PUBLIC.
+        chargerpowertype (GetAllChargepointsChargerpowertype | Unset):  Default:
             GetAllChargepointsChargerpowertype.AC.
-        organizationunitcode (Union[Unset, str]):
-        inactiveonly (Union[Unset, bool]):
-        firmwareversion (Union[Unset, str]):
-        model (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        order_by (Union[Unset, GetAllChargepointsOrderBy]):  Default:
-            GetAllChargepointsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        organizationunitcode (str | Unset):
+        inactiveonly (bool | Unset):
+        includenew (bool | Unset):
+        firmwareversion (str | Unset):
+        model (str | Unset):
+        vendor (str | Unset):
+        order_by (GetAllChargepointsOrderBy | Unset):  Default: GetAllChargepointsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['ChargepointDto'], LongshipError]]
+        Response[LongshipError | list[ChargepointDto]]
     """
 
     kwargs = _get_kwargs(
@@ -376,6 +358,7 @@ async def asyncio_detailed(
         chargerpowertype=chargerpowertype,
         organizationunitcode=organizationunitcode,
         inactiveonly=inactiveonly,
+        includenew=includenew,
         firmwareversion=firmwareversion,
         model=model,
         vendor=vendor,
@@ -390,60 +373,55 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    is_online: Union[Unset, bool] = UNSET,
-    tariff_id: Union[Unset, str] = UNSET,
-    operationalstatus: Union[
-        Unset, GetAllChargepointsOperationalstatus
-    ] = GetAllChargepointsOperationalstatus.AVAILABLE,
-    accesstype: Union[
-        Unset, GetAllChargepointsAccesstype
-    ] = GetAllChargepointsAccesstype.NEW,
-    chargerpowertype: Union[
-        Unset, GetAllChargepointsChargerpowertype
-    ] = GetAllChargepointsChargerpowertype.AC,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    inactiveonly: Union[Unset, bool] = UNSET,
-    firmwareversion: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    vendor: Union[Unset, str] = UNSET,
-    order_by: Union[Unset, GetAllChargepointsOrderBy] = GetAllChargepointsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Optional[Union[List["ChargepointDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    is_online: bool | Unset = UNSET,
+    tariff_id: str | Unset = UNSET,
+    operationalstatus: GetAllChargepointsOperationalstatus | Unset = GetAllChargepointsOperationalstatus.AVAILABLE,
+    accesstype: GetAllChargepointsAccesstype | Unset = GetAllChargepointsAccesstype.PUBLIC,
+    chargerpowertype: GetAllChargepointsChargerpowertype | Unset = GetAllChargepointsChargerpowertype.AC,
+    organizationunitcode: str | Unset = UNSET,
+    inactiveonly: bool | Unset = UNSET,
+    includenew: bool | Unset = UNSET,
+    firmwareversion: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    vendor: str | Unset = UNSET,
+    order_by: GetAllChargepointsOrderBy | Unset = GetAllChargepointsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[ChargepointDto] | None:
     """Get a list of chargepoints.
 
-     Get a paged list of chargepoints, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        is_online (Union[Unset, bool]):
-        tariff_id (Union[Unset, str]):
-        operationalstatus (Union[Unset, GetAllChargepointsOperationalstatus]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        is_online (bool | Unset):
+        tariff_id (str | Unset):
+        operationalstatus (GetAllChargepointsOperationalstatus | Unset):  Default:
             GetAllChargepointsOperationalstatus.AVAILABLE.
-        accesstype (Union[Unset, GetAllChargepointsAccesstype]):  Default:
-            GetAllChargepointsAccesstype.NEW.
-        chargerpowertype (Union[Unset, GetAllChargepointsChargerpowertype]):  Default:
+        accesstype (GetAllChargepointsAccesstype | Unset):  Default:
+            GetAllChargepointsAccesstype.PUBLIC.
+        chargerpowertype (GetAllChargepointsChargerpowertype | Unset):  Default:
             GetAllChargepointsChargerpowertype.AC.
-        organizationunitcode (Union[Unset, str]):
-        inactiveonly (Union[Unset, bool]):
-        firmwareversion (Union[Unset, str]):
-        model (Union[Unset, str]):
-        vendor (Union[Unset, str]):
-        order_by (Union[Unset, GetAllChargepointsOrderBy]):  Default:
-            GetAllChargepointsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        organizationunitcode (str | Unset):
+        inactiveonly (bool | Unset):
+        includenew (bool | Unset):
+        firmwareversion (str | Unset):
+        model (str | Unset):
+        vendor (str | Unset):
+        order_by (GetAllChargepointsOrderBy | Unset):  Default: GetAllChargepointsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['ChargepointDto'], LongshipError]
+        LongshipError | list[ChargepointDto]
     """
 
     return (
@@ -459,6 +437,7 @@ async def asyncio(
             chargerpowertype=chargerpowertype,
             organizationunitcode=organizationunitcode,
             inactiveonly=inactiveonly,
+            includenew=includenew,
             firmwareversion=firmwareversion,
             model=model,
             vendor=vendor,

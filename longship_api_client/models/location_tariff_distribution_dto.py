@@ -1,17 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
-
 
 T = TypeVar("T", bound="LocationTariffDistributionDto")
 
@@ -21,19 +18,19 @@ class LocationTariffDistributionDto:
     """
     Attributes:
         valid_from (datetime.datetime):
-        id (Union[Unset, str]):
+        id (str | Unset):
     """
 
     valid_from: datetime.datetime
-    id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         valid_from = self.valid_from.isoformat()
 
         id = self.id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -46,8 +43,8 @@ class LocationTariffDistributionDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         valid_from = isoparse(d.pop("validFrom"))
 
         id = d.pop("id", UNSET)
@@ -61,7 +58,7 @@ class LocationTariffDistributionDto:
         return location_tariff_distribution_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

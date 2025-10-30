@@ -1,4 +1,4 @@
-"""A client library for accessing Longship API"""
+"""A client library for accessing EVesto API"""
 
 from .client import AuthenticatedClient, Client
 

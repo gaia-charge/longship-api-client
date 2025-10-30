@@ -1,18 +1,16 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from typing import Union
-
 if TYPE_CHECKING:
-    from ..models.regular_hours_dto import RegularHoursDto
     from ..models.exceptional_period_dto import ExceptionalPeriodDto
+    from ..models.regular_hours_dto import RegularHoursDto
 
 
 T = TypeVar("T", bound="HoursDto")
@@ -22,43 +20,43 @@ T = TypeVar("T", bound="HoursDto")
 class HoursDto:
     """
     Attributes:
-        twentyfourseven (Union[Unset, bool]):
-        regular_hours (Union[Unset, List['RegularHoursDto']]):
-        exceptional_openings (Union[Unset, List['ExceptionalPeriodDto']]):
-        exceptional_closings (Union[Unset, List['ExceptionalPeriodDto']]):
+        twentyfourseven (bool | Unset):
+        regular_hours (list[RegularHoursDto] | Unset):
+        exceptional_openings (list[ExceptionalPeriodDto] | Unset):
+        exceptional_closings (list[ExceptionalPeriodDto] | Unset):
     """
 
-    twentyfourseven: Union[Unset, bool] = UNSET
-    regular_hours: Union[Unset, List["RegularHoursDto"]] = UNSET
-    exceptional_openings: Union[Unset, List["ExceptionalPeriodDto"]] = UNSET
-    exceptional_closings: Union[Unset, List["ExceptionalPeriodDto"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    twentyfourseven: bool | Unset = UNSET
+    regular_hours: list[RegularHoursDto] | Unset = UNSET
+    exceptional_openings: list[ExceptionalPeriodDto] | Unset = UNSET
+    exceptional_closings: list[ExceptionalPeriodDto] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         twentyfourseven = self.twentyfourseven
 
-        regular_hours: Union[Unset, List[Dict[str, Any]]] = UNSET
+        regular_hours: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.regular_hours, Unset):
             regular_hours = []
             for regular_hours_item_data in self.regular_hours:
                 regular_hours_item = regular_hours_item_data.to_dict()
                 regular_hours.append(regular_hours_item)
 
-        exceptional_openings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        exceptional_openings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.exceptional_openings, Unset):
             exceptional_openings = []
             for exceptional_openings_item_data in self.exceptional_openings:
                 exceptional_openings_item = exceptional_openings_item_data.to_dict()
                 exceptional_openings.append(exceptional_openings_item)
 
-        exceptional_closings: Union[Unset, List[Dict[str, Any]]] = UNSET
+        exceptional_closings: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.exceptional_closings, Unset):
             exceptional_closings = []
             for exceptional_closings_item_data in self.exceptional_closings:
                 exceptional_closings_item = exceptional_closings_item_data.to_dict()
                 exceptional_closings.append(exceptional_closings_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if twentyfourseven is not UNSET:
@@ -73,11 +71,11 @@ class HoursDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        from ..models.regular_hours_dto import RegularHoursDto
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.exceptional_period_dto import ExceptionalPeriodDto
+        from ..models.regular_hours_dto import RegularHoursDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         twentyfourseven = d.pop("twentyfourseven", UNSET)
 
         regular_hours = []
@@ -90,18 +88,14 @@ class HoursDto:
         exceptional_openings = []
         _exceptional_openings = d.pop("exceptional_openings", UNSET)
         for exceptional_openings_item_data in _exceptional_openings or []:
-            exceptional_openings_item = ExceptionalPeriodDto.from_dict(
-                exceptional_openings_item_data
-            )
+            exceptional_openings_item = ExceptionalPeriodDto.from_dict(exceptional_openings_item_data)
 
             exceptional_openings.append(exceptional_openings_item)
 
         exceptional_closings = []
         _exceptional_closings = d.pop("exceptional_closings", UNSET)
         for exceptional_closings_item_data in _exceptional_closings or []:
-            exceptional_closings_item = ExceptionalPeriodDto.from_dict(
-                exceptional_closings_item_data
-            )
+            exceptional_closings_item = ExceptionalPeriodDto.from_dict(exceptional_closings_item_data)
 
             exceptional_closings.append(exceptional_closings_item)
 
@@ -116,7 +110,7 @@ class HoursDto:
         return hours_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

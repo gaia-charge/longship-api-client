@@ -1,32 +1,30 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response, UNSET
 from ... import errors
-
+from ...client import AuthenticatedClient, Client
 from ...models.get_all_tariffs_order_by import GetAllTariffsOrderBy
 from ...models.longship_error import LongshipError
-from ...types import Unset
 from ...models.tariff_dto import TariffDto
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    order_by: Union[Unset, GetAllTariffsOrderBy] = GetAllTariffsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    order_by: GetAllTariffsOrderBy | Unset = GetAllTariffsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["skip"] = skip
 
     params["take"] = take
 
-    json_order_by: Union[Unset, str] = UNSET
+    json_order_by: str | Unset = UNSET
     if not isinstance(order_by, Unset):
         json_order_by = order_by.value
 
@@ -36,7 +34,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/tariffs",
         "params": params,
@@ -46,31 +44,33 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[List["TariffDto"], LongshipError]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | list[TariffDto] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for componentsschemastariff_dto_array_item_data in _response_200:
-            componentsschemastariff_dto_array_item = TariffDto.from_dict(
-                componentsschemastariff_dto_array_item_data
-            )
+            componentsschemastariff_dto_array_item = TariffDto.from_dict(componentsschemastariff_dto_array_item_data)
 
             response_200.append(componentsschemastariff_dto_array_item)
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -78,8 +78,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[List["TariffDto"], LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | list[TariffDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -90,28 +90,28 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    order_by: Union[Unset, GetAllTariffsOrderBy] = GetAllTariffsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Response[Union[List["TariffDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    order_by: GetAllTariffsOrderBy | Unset = GetAllTariffsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[TariffDto]]:
     """Get a list of tariffs.
 
      Get a paged list of tariffs, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        order_by (Union[Unset, GetAllTariffsOrderBy]):  Default: GetAllTariffsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        skip (int | Unset):
+        take (int | Unset):
+        order_by (GetAllTariffsOrderBy | Unset):  Default: GetAllTariffsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['TariffDto'], LongshipError]]
+        Response[LongshipError | list[TariffDto]]
     """
 
     kwargs = _get_kwargs(
@@ -130,28 +130,28 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    order_by: Union[Unset, GetAllTariffsOrderBy] = GetAllTariffsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Optional[Union[List["TariffDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    order_by: GetAllTariffsOrderBy | Unset = GetAllTariffsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[TariffDto] | None:
     """Get a list of tariffs.
 
      Get a paged list of tariffs, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        order_by (Union[Unset, GetAllTariffsOrderBy]):  Default: GetAllTariffsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        skip (int | Unset):
+        take (int | Unset):
+        order_by (GetAllTariffsOrderBy | Unset):  Default: GetAllTariffsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['TariffDto'], LongshipError]
+        LongshipError | list[TariffDto]
     """
 
     return sync_detailed(
@@ -165,28 +165,28 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    order_by: Union[Unset, GetAllTariffsOrderBy] = GetAllTariffsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Response[Union[List["TariffDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    order_by: GetAllTariffsOrderBy | Unset = GetAllTariffsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[TariffDto]]:
     """Get a list of tariffs.
 
      Get a paged list of tariffs, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        order_by (Union[Unset, GetAllTariffsOrderBy]):  Default: GetAllTariffsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        skip (int | Unset):
+        take (int | Unset):
+        order_by (GetAllTariffsOrderBy | Unset):  Default: GetAllTariffsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['TariffDto'], LongshipError]]
+        Response[LongshipError | list[TariffDto]]
     """
 
     kwargs = _get_kwargs(
@@ -203,28 +203,28 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    order_by: Union[Unset, GetAllTariffsOrderBy] = GetAllTariffsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Optional[Union[List["TariffDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    order_by: GetAllTariffsOrderBy | Unset = GetAllTariffsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[TariffDto] | None:
     """Get a list of tariffs.
 
      Get a paged list of tariffs, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        order_by (Union[Unset, GetAllTariffsOrderBy]):  Default: GetAllTariffsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        skip (int | Unset):
+        take (int | Unset):
+        order_by (GetAllTariffsOrderBy | Unset):  Default: GetAllTariffsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['TariffDto'], LongshipError]
+        LongshipError | list[TariffDto]
     """
 
     return (

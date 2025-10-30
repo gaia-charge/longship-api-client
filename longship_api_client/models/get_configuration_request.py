@@ -1,16 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import cast
-from typing import Union
-
 
 T = TypeVar("T", bound="GetConfigurationRequest")
 
@@ -19,18 +15,18 @@ T = TypeVar("T", bound="GetConfigurationRequest")
 class GetConfigurationRequest:
     """
     Attributes:
-        key (Union[Unset, List[str]]):
+        key (list[str] | Unset):
     """
 
-    key: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    key: list[str] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        key: Union[Unset, List[str]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        key: list[str] | Unset = UNSET
         if not isinstance(self.key, Unset):
             key = self.key
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if key is not UNSET:
@@ -39,9 +35,9 @@ class GetConfigurationRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        key = cast(List[str], d.pop("key", UNSET))
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        key = cast(list[str], d.pop("key", UNSET))
 
         get_configuration_request = cls(
             key=key,
@@ -51,7 +47,7 @@ class GetConfigurationRequest:
         return get_configuration_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

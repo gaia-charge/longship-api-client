@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="TariffDistributionPutDto")
 
@@ -18,23 +15,23 @@ T = TypeVar("T", bound="TariffDistributionPutDto")
 class TariffDistributionPutDto:
     """
     Attributes:
-        name (Union[Unset, str]):
-        ou_code (Union[Unset, str]):
-        energy_compensation (Union[Unset, float]):
-        fixed_tenant_k_wh_fee (Union[Unset, float]):
-        percentage_fee_customer (Union[Unset, float]):
-        percentage_fee_tenant (Union[Unset, float]):
+        name (str | Unset):
+        ou_code (str | Unset):
+        energy_compensation (float | Unset):
+        fixed_tenant_k_wh_fee (float | Unset):
+        percentage_fee_customer (float | Unset):
+        percentage_fee_tenant (float | Unset):
     """
 
-    name: Union[Unset, str] = UNSET
-    ou_code: Union[Unset, str] = UNSET
-    energy_compensation: Union[Unset, float] = UNSET
-    fixed_tenant_k_wh_fee: Union[Unset, float] = UNSET
-    percentage_fee_customer: Union[Unset, float] = UNSET
-    percentage_fee_tenant: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    name: str | Unset = UNSET
+    ou_code: str | Unset = UNSET
+    energy_compensation: float | Unset = UNSET
+    fixed_tenant_k_wh_fee: float | Unset = UNSET
+    percentage_fee_customer: float | Unset = UNSET
+    percentage_fee_tenant: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         name = self.name
 
         ou_code = self.ou_code
@@ -47,7 +44,7 @@ class TariffDistributionPutDto:
 
         percentage_fee_tenant = self.percentage_fee_tenant
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if name is not UNSET:
@@ -66,8 +63,8 @@ class TariffDistributionPutDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         name = d.pop("name", UNSET)
 
         ou_code = d.pop("ouCode", UNSET)
@@ -93,7 +90,7 @@ class TariffDistributionPutDto:
         return tariff_distribution_put_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

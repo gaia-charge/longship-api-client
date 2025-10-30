@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
 from ..models.tariff_assertion_dto_tariff_type import TariffAssertionDtoTariffType
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="TariffAssertionDto")
 
@@ -19,21 +16,18 @@ T = TypeVar("T", bound="TariffAssertionDto")
 class TariffAssertionDto:
     """
     Attributes:
-        tariff_type (Union[Unset, TariffAssertionDtoTariffType]):  Default:
-            TariffAssertionDtoTariffType.REIMBURSEMENTTARIFF.
-        is_tariff_used (Union[Unset, bool]):
-        tariff_result (Union[Unset, str]):
+        tariff_type (TariffAssertionDtoTariffType | Unset):  Default: TariffAssertionDtoTariffType.REIMBURSEMENTTARIFF.
+        is_tariff_used (bool | Unset):
+        tariff_result (str | Unset):
     """
 
-    tariff_type: Union[Unset, TariffAssertionDtoTariffType] = (
-        TariffAssertionDtoTariffType.REIMBURSEMENTTARIFF
-    )
-    is_tariff_used: Union[Unset, bool] = UNSET
-    tariff_result: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    tariff_type: TariffAssertionDtoTariffType | Unset = TariffAssertionDtoTariffType.REIMBURSEMENTTARIFF
+    is_tariff_used: bool | Unset = UNSET
+    tariff_result: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        tariff_type: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        tariff_type: str | Unset = UNSET
         if not isinstance(self.tariff_type, Unset):
             tariff_type = self.tariff_type.value
 
@@ -41,7 +35,7 @@ class TariffAssertionDto:
 
         tariff_result = self.tariff_result
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if tariff_type is not UNSET:
@@ -54,11 +48,11 @@ class TariffAssertionDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _tariff_type = d.pop("tariffType", UNSET)
-        tariff_type: Union[Unset, TariffAssertionDtoTariffType]
-        if isinstance(_tariff_type, Unset) or _tariff_type is None:
+        tariff_type: TariffAssertionDtoTariffType | Unset
+        if isinstance(_tariff_type, Unset):
             tariff_type = UNSET
         else:
             tariff_type = TariffAssertionDtoTariffType(_tariff_type)
@@ -77,7 +71,7 @@ class TariffAssertionDto:
         return tariff_assertion_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

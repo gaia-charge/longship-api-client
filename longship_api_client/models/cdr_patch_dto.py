@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
 from ..models.cdr_patch_dto_approval_status import CdrPatchDtoApprovalStatus
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="CdrPatchDto")
 
@@ -19,20 +16,18 @@ T = TypeVar("T", bound="CdrPatchDto")
 class CdrPatchDto:
     """
     Attributes:
-        approval_status (Union[Unset, CdrPatchDtoApprovalStatus]):  Default: CdrPatchDtoApprovalStatus.APPROVED.
+        approval_status (CdrPatchDtoApprovalStatus | Unset):  Default: CdrPatchDtoApprovalStatus.APPROVED.
     """
 
-    approval_status: Union[Unset, CdrPatchDtoApprovalStatus] = (
-        CdrPatchDtoApprovalStatus.APPROVED
-    )
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    approval_status: CdrPatchDtoApprovalStatus | Unset = CdrPatchDtoApprovalStatus.APPROVED
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        approval_status: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        approval_status: str | Unset = UNSET
         if not isinstance(self.approval_status, Unset):
             approval_status = self.approval_status.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if approval_status is not UNSET:
@@ -41,11 +36,11 @@ class CdrPatchDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _approval_status = d.pop("approvalStatus", UNSET)
-        approval_status: Union[Unset, CdrPatchDtoApprovalStatus]
-        if isinstance(_approval_status, Unset) or _approval_status is None:
+        approval_status: CdrPatchDtoApprovalStatus | Unset
+        if isinstance(_approval_status, Unset):
             approval_status = UNSET
         else:
             approval_status = CdrPatchDtoApprovalStatus(_approval_status)
@@ -58,7 +53,7 @@ class CdrPatchDto:
         return cdr_patch_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

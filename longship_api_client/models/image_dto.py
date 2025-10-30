@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
 from ..models.image_dto_category import ImageDtoCategory
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ImageDto")
 
@@ -19,38 +16,38 @@ T = TypeVar("T", bound="ImageDto")
 class ImageDto:
     """
     Attributes:
-        url (Union[Unset, str]):
-        thumbnail (Union[Unset, str]):
-        category (Union[Unset, ImageDtoCategory]):  Default: ImageDtoCategory.CHARGER.
-        type (Union[Unset, str]):
-        width (Union[Unset, int]):
-        height (Union[Unset, int]):
+        url (str | Unset):
+        thumbnail (str | Unset):
+        category (ImageDtoCategory | Unset):  Default: ImageDtoCategory.CHARGER.
+        type_ (str | Unset):
+        width (int | Unset):
+        height (int | Unset):
     """
 
-    url: Union[Unset, str] = UNSET
-    thumbnail: Union[Unset, str] = UNSET
-    category: Union[Unset, ImageDtoCategory] = ImageDtoCategory.CHARGER
-    type: Union[Unset, str] = UNSET
-    width: Union[Unset, int] = UNSET
-    height: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    url: str | Unset = UNSET
+    thumbnail: str | Unset = UNSET
+    category: ImageDtoCategory | Unset = ImageDtoCategory.CHARGER
+    type_: str | Unset = UNSET
+    width: int | Unset = UNSET
+    height: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         url = self.url
 
         thumbnail = self.thumbnail
 
-        category: Union[Unset, str] = UNSET
+        category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
             category = self.category.value
 
-        type = self.type
+        type_ = self.type_
 
         width = self.width
 
         height = self.height
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if url is not UNSET:
@@ -59,8 +56,8 @@ class ImageDto:
             field_dict["thumbnail"] = thumbnail
         if category is not UNSET:
             field_dict["category"] = category
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if width is not UNSET:
             field_dict["width"] = width
         if height is not UNSET:
@@ -69,22 +66,20 @@ class ImageDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        if src_dict is None:
-            return UNSET
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         url = d.pop("url", UNSET)
 
         thumbnail = d.pop("thumbnail", UNSET)
 
         _category = d.pop("category", UNSET)
-        category: Union[Unset, ImageDtoCategory]
-        if isinstance(_category, Unset) or _category is None:
+        category: ImageDtoCategory | Unset
+        if isinstance(_category, Unset):
             category = UNSET
         else:
             category = ImageDtoCategory(_category)
 
-        type = d.pop("type", UNSET)
+        type_ = d.pop("type", UNSET)
 
         width = d.pop("width", UNSET)
 
@@ -94,7 +89,7 @@ class ImageDto:
             url=url,
             thumbnail=thumbnail,
             category=category,
-            type=type,
+            type_=type_,
             width=width,
             height=height,
         )
@@ -103,7 +98,7 @@ class ImageDto:
         return image_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

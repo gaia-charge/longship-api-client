@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="AuthorizationTenantContextDto")
 
@@ -18,24 +15,24 @@ T = TypeVar("T", bound="AuthorizationTenantContextDto")
 class AuthorizationTenantContextDto:
     """
     Attributes:
-        hubject_priority (Union[Unset, int]):
-        hubject_enabled (Union[Unset, bool]):
-        hubject_fast_approval (Union[Unset, bool]):
+        hubject_priority (int | Unset):
+        hubject_enabled (bool | Unset):
+        hubject_fast_approval (bool | Unset):
     """
 
-    hubject_priority: Union[Unset, int] = UNSET
-    hubject_enabled: Union[Unset, bool] = UNSET
-    hubject_fast_approval: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    hubject_priority: int | Unset = UNSET
+    hubject_enabled: bool | Unset = UNSET
+    hubject_fast_approval: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         hubject_priority = self.hubject_priority
 
         hubject_enabled = self.hubject_enabled
 
         hubject_fast_approval = self.hubject_fast_approval
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if hubject_priority is not UNSET:
@@ -48,8 +45,8 @@ class AuthorizationTenantContextDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         hubject_priority = d.pop("hubjectPriority", UNSET)
 
         hubject_enabled = d.pop("hubjectEnabled", UNSET)
@@ -66,7 +63,7 @@ class AuthorizationTenantContextDto:
         return authorization_tenant_context_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

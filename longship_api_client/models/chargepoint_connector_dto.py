@@ -1,23 +1,16 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
 from ..models.chargepoint_connector_dto_format import ChargepointConnectorDtoFormat
+from ..models.chargepoint_connector_dto_operational_status import ChargepointConnectorDtoOperationalStatus
+from ..models.chargepoint_connector_dto_power_type import ChargepointConnectorDtoPowerType
 from ..models.chargepoint_connector_dto_standard import ChargepointConnectorDtoStandard
-from ..models.chargepoint_connector_dto_power_type import (
-    ChargepointConnectorDtoPowerType,
-)
-from typing import Union
-from ..models.chargepoint_connector_dto_operational_status import (
-    ChargepointConnectorDtoOperationalStatus,
-)
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ChargepointConnectorDto")
 
@@ -26,54 +19,49 @@ T = TypeVar("T", bound="ChargepointConnectorDto")
 class ChargepointConnectorDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        operational_status (Union[Unset, ChargepointConnectorDtoOperationalStatus]):  Default:
+        id (str | Unset):
+        operational_status (ChargepointConnectorDtoOperationalStatus | Unset):  Default:
             ChargepointConnectorDtoOperationalStatus.AVAILABLE.
-        standard (Union[Unset, ChargepointConnectorDtoStandard]):  Default: ChargepointConnectorDtoStandard.CHADEMO.
-        format_ (Union[Unset, ChargepointConnectorDtoFormat]):  Default: ChargepointConnectorDtoFormat.SOCKET.
-        power_type (Union[Unset, ChargepointConnectorDtoPowerType]):  Default:
-            ChargepointConnectorDtoPowerType.AC_1_PHASE.
-        max_voltage (Union[Unset, int]):
-        max_amperage (Union[Unset, int]):
-        max_electric_power (Union[Unset, int]):
-        tariff_id (Union[Unset, str]):
+        standard (ChargepointConnectorDtoStandard | Unset):  Default: ChargepointConnectorDtoStandard.CHADEMO.
+        format_ (ChargepointConnectorDtoFormat | Unset):  Default: ChargepointConnectorDtoFormat.SOCKET.
+        power_type (ChargepointConnectorDtoPowerType | Unset):  Default: ChargepointConnectorDtoPowerType.AC_1_PHASE.
+        max_voltage (int | Unset):
+        max_amperage (int | Unset):
+        max_electric_power (int | Unset):
+        tariff_id (str | Unset):
+        ad_hoc_tariff_id (str | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    operational_status: Union[Unset, ChargepointConnectorDtoOperationalStatus] = (
+    id: str | Unset = UNSET
+    operational_status: ChargepointConnectorDtoOperationalStatus | Unset = (
         ChargepointConnectorDtoOperationalStatus.AVAILABLE
     )
-    standard: Union[Unset, ChargepointConnectorDtoStandard] = (
-        ChargepointConnectorDtoStandard.CHADEMO
-    )
-    format_: Union[Unset, ChargepointConnectorDtoFormat] = (
-        ChargepointConnectorDtoFormat.SOCKET
-    )
-    power_type: Union[Unset, ChargepointConnectorDtoPowerType] = (
-        ChargepointConnectorDtoPowerType.AC_1_PHASE
-    )
-    max_voltage: Union[Unset, int] = UNSET
-    max_amperage: Union[Unset, int] = UNSET
-    max_electric_power: Union[Unset, int] = UNSET
-    tariff_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    standard: ChargepointConnectorDtoStandard | Unset = ChargepointConnectorDtoStandard.CHADEMO
+    format_: ChargepointConnectorDtoFormat | Unset = ChargepointConnectorDtoFormat.SOCKET
+    power_type: ChargepointConnectorDtoPowerType | Unset = ChargepointConnectorDtoPowerType.AC_1_PHASE
+    max_voltage: int | Unset = UNSET
+    max_amperage: int | Unset = UNSET
+    max_electric_power: int | Unset = UNSET
+    tariff_id: str | Unset = UNSET
+    ad_hoc_tariff_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        operational_status: Union[Unset, str] = UNSET
+        operational_status: str | Unset = UNSET
         if not isinstance(self.operational_status, Unset):
             operational_status = self.operational_status.value
 
-        standard: Union[Unset, str] = UNSET
+        standard: str | Unset = UNSET
         if not isinstance(self.standard, Unset):
             standard = self.standard.value
 
-        format_: Union[Unset, str] = UNSET
+        format_: str | Unset = UNSET
         if not isinstance(self.format_, Unset):
             format_ = self.format_.value
 
-        power_type: Union[Unset, str] = UNSET
+        power_type: str | Unset = UNSET
         if not isinstance(self.power_type, Unset):
             power_type = self.power_type.value
 
@@ -85,7 +73,9 @@ class ChargepointConnectorDto:
 
         tariff_id = self.tariff_id
 
-        field_dict: Dict[str, Any] = {}
+        ad_hoc_tariff_id = self.ad_hoc_tariff_id
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -106,40 +96,40 @@ class ChargepointConnectorDto:
             field_dict["maxElectricPower"] = max_electric_power
         if tariff_id is not UNSET:
             field_dict["tariffId"] = tariff_id
+        if ad_hoc_tariff_id is not UNSET:
+            field_dict["adHocTariffId"] = ad_hoc_tariff_id
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         _operational_status = d.pop("operationalStatus", UNSET)
-        operational_status: Union[Unset, ChargepointConnectorDtoOperationalStatus]
-        if isinstance(_operational_status, Unset) or _operational_status is None:
+        operational_status: ChargepointConnectorDtoOperationalStatus | Unset
+        if isinstance(_operational_status, Unset):
             operational_status = UNSET
         else:
-            operational_status = ChargepointConnectorDtoOperationalStatus(
-                _operational_status
-            )
+            operational_status = ChargepointConnectorDtoOperationalStatus(_operational_status)
 
         _standard = d.pop("standard", UNSET)
-        standard: Union[Unset, ChargepointConnectorDtoStandard]
-        if isinstance(_standard, Unset) or _standard is None:
+        standard: ChargepointConnectorDtoStandard | Unset
+        if isinstance(_standard, Unset):
             standard = UNSET
         else:
             standard = ChargepointConnectorDtoStandard(_standard)
 
         _format_ = d.pop("format", UNSET)
-        format_: Union[Unset, ChargepointConnectorDtoFormat]
-        if isinstance(_format_, Unset) or _format_ is None:
+        format_: ChargepointConnectorDtoFormat | Unset
+        if isinstance(_format_, Unset):
             format_ = UNSET
         else:
             format_ = ChargepointConnectorDtoFormat(_format_)
 
         _power_type = d.pop("powerType", UNSET)
-        power_type: Union[Unset, ChargepointConnectorDtoPowerType]
-        if isinstance(_power_type, Unset) or _power_type is None:
+        power_type: ChargepointConnectorDtoPowerType | Unset
+        if isinstance(_power_type, Unset):
             power_type = UNSET
         else:
             power_type = ChargepointConnectorDtoPowerType(_power_type)
@@ -152,6 +142,8 @@ class ChargepointConnectorDto:
 
         tariff_id = d.pop("tariffId", UNSET)
 
+        ad_hoc_tariff_id = d.pop("adHocTariffId", UNSET)
+
         chargepoint_connector_dto = cls(
             id=id,
             operational_status=operational_status,
@@ -162,13 +154,14 @@ class ChargepointConnectorDto:
             max_amperage=max_amperage,
             max_electric_power=max_electric_power,
             tariff_id=tariff_id,
+            ad_hoc_tariff_id=ad_hoc_tariff_id,
         )
 
         chargepoint_connector_dto.additional_properties = d
         return chargepoint_connector_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

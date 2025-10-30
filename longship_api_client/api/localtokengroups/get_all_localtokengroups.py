@@ -1,24 +1,22 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response, UNSET
 from ... import errors
-
+from ...client import AuthenticatedClient, Client
 from ...models.local_token_group_get_dto import LocalTokenGroupGetDto
 from ...models.longship_error import LongshipError
-from ...types import Unset
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["skip"] = skip
 
@@ -28,7 +26,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/localtokengroups",
         "params": params,
@@ -38,33 +36,35 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[List["LocalTokenGroupGetDto"], LongshipError]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | list[LocalTokenGroupGetDto] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for componentsschemaslocal_token_group_get_dto_array_item_data in _response_200:
-            componentsschemaslocal_token_group_get_dto_array_item = (
-                LocalTokenGroupGetDto.from_dict(
-                    componentsschemaslocal_token_group_get_dto_array_item_data
-                )
+            componentsschemaslocal_token_group_get_dto_array_item = LocalTokenGroupGetDto.from_dict(
+                componentsschemaslocal_token_group_get_dto_array_item_data
             )
 
             response_200.append(componentsschemaslocal_token_group_get_dto_array_item)
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -72,8 +72,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[List["LocalTokenGroupGetDto"], LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | list[LocalTokenGroupGetDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,26 +84,26 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Response[Union[List["LocalTokenGroupGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+) -> Response[LongshipError | list[LocalTokenGroupGetDto]]:
     """Get a list of localtokengroups.
 
      Get a paged list of localtokengroups, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['LocalTokenGroupGetDto'], LongshipError]]
+        Response[LongshipError | list[LocalTokenGroupGetDto]]
     """
 
     kwargs = _get_kwargs(
@@ -121,26 +121,26 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Optional[Union[List["LocalTokenGroupGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+) -> LongshipError | list[LocalTokenGroupGetDto] | None:
     """Get a list of localtokengroups.
 
      Get a paged list of localtokengroups, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['LocalTokenGroupGetDto'], LongshipError]
+        LongshipError | list[LocalTokenGroupGetDto]
     """
 
     return sync_detailed(
@@ -153,26 +153,26 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Response[Union[List["LocalTokenGroupGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+) -> Response[LongshipError | list[LocalTokenGroupGetDto]]:
     """Get a list of localtokengroups.
 
      Get a paged list of localtokengroups, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['LocalTokenGroupGetDto'], LongshipError]]
+        Response[LongshipError | list[LocalTokenGroupGetDto]]
     """
 
     kwargs = _get_kwargs(
@@ -188,26 +188,26 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Optional[Union[List["LocalTokenGroupGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+) -> LongshipError | list[LocalTokenGroupGetDto] | None:
     """Get a list of localtokengroups.
 
      Get a paged list of localtokengroups, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['LocalTokenGroupGetDto'], LongshipError]
+        LongshipError | list[LocalTokenGroupGetDto]
     """
 
     return (

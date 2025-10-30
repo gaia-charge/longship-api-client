@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="LongshipErrorDetail")
 
@@ -19,20 +16,20 @@ class LongshipErrorDetail:
     """More details about the error.
 
     Attributes:
-        message (Union[Unset, str]): Explains the error.
-        reference_id (Union[Unset, str]): When provided, use when contacting support.
+        message (str | Unset): Explains the error.
+        reference_id (str | Unset): When provided, use when contacting support.
     """
 
-    message: Union[Unset, str] = UNSET
-    reference_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    message: str | Unset = UNSET
+    reference_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         message = self.message
 
         reference_id = self.reference_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if message is not UNSET:
@@ -43,8 +40,8 @@ class LongshipErrorDetail:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         message = d.pop("message", UNSET)
 
         reference_id = d.pop("referenceId", UNSET)
@@ -58,7 +55,7 @@ class LongshipErrorDetail:
         return longship_error_detail
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

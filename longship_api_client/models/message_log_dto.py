@@ -1,20 +1,17 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
-
 from dateutil.parser import isoparse
-from ..models.message_log_dto_ocpp_message_type import MessageLogDtoOcppMessageType
-import datetime
-from typing import Union
-from ..models.message_log_dto_wamp_message_type import MessageLogDtoWampMessageType
-from ..models.message_log_dto_direction import MessageLogDtoDirection
 
+from ..models.message_log_dto_direction import MessageLogDtoDirection
+from ..models.message_log_dto_ocpp_message_type import MessageLogDtoOcppMessageType
+from ..models.message_log_dto_wamp_message_type import MessageLogDtoWampMessageType
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="MessageLogDto")
 
@@ -23,49 +20,44 @@ T = TypeVar("T", bound="MessageLogDto")
 class MessageLogDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        charge_point_id (Union[Unset, str]):
-        message_id (Union[Unset, str]):
-        wamp_message_type (Union[Unset, MessageLogDtoWampMessageType]):  Default: MessageLogDtoWampMessageType.UNKNOWN.
-        ocpp_message_type (Union[Unset, MessageLogDtoOcppMessageType]):  Default:
-            MessageLogDtoOcppMessageType.AUTHORIZE.
-        direction (Union[Unset, MessageLogDtoDirection]):  Default: MessageLogDtoDirection.UNKNOWN.
-        tenant_id (Union[Unset, str]):
-        payload (Union[Unset, str]):
-        timestamp (Union[Unset, datetime.datetime]):
+        id (str | Unset):
+        charge_point_id (str | Unset):
+        message_id (str | Unset):
+        wamp_message_type (MessageLogDtoWampMessageType | Unset):  Default: MessageLogDtoWampMessageType.UNKNOWN.
+        ocpp_message_type (MessageLogDtoOcppMessageType | Unset):  Default: MessageLogDtoOcppMessageType.AUTHORIZE.
+        direction (MessageLogDtoDirection | Unset):  Default: MessageLogDtoDirection.UNKNOWN.
+        tenant_id (str | Unset):
+        payload (str | Unset):
+        timestamp (datetime.datetime | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    charge_point_id: Union[Unset, str] = UNSET
-    message_id: Union[Unset, str] = UNSET
-    wamp_message_type: Union[Unset, MessageLogDtoWampMessageType] = (
-        MessageLogDtoWampMessageType.UNKNOWN
-    )
-    ocpp_message_type: Union[Unset, MessageLogDtoOcppMessageType] = (
-        MessageLogDtoOcppMessageType.AUTHORIZE
-    )
-    direction: Union[Unset, MessageLogDtoDirection] = MessageLogDtoDirection.UNKNOWN
-    tenant_id: Union[Unset, str] = UNSET
-    payload: Union[Unset, str] = UNSET
-    timestamp: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    charge_point_id: str | Unset = UNSET
+    message_id: str | Unset = UNSET
+    wamp_message_type: MessageLogDtoWampMessageType | Unset = MessageLogDtoWampMessageType.UNKNOWN
+    ocpp_message_type: MessageLogDtoOcppMessageType | Unset = MessageLogDtoOcppMessageType.AUTHORIZE
+    direction: MessageLogDtoDirection | Unset = MessageLogDtoDirection.UNKNOWN
+    tenant_id: str | Unset = UNSET
+    payload: str | Unset = UNSET
+    timestamp: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         charge_point_id = self.charge_point_id
 
         message_id = self.message_id
 
-        wamp_message_type: Union[Unset, str] = UNSET
+        wamp_message_type: str | Unset = UNSET
         if not isinstance(self.wamp_message_type, Unset):
             wamp_message_type = self.wamp_message_type.value
 
-        ocpp_message_type: Union[Unset, str] = UNSET
+        ocpp_message_type: str | Unset = UNSET
         if not isinstance(self.ocpp_message_type, Unset):
             ocpp_message_type = self.ocpp_message_type.value
 
-        direction: Union[Unset, str] = UNSET
+        direction: str | Unset = UNSET
         if not isinstance(self.direction, Unset):
             direction = self.direction.value
 
@@ -73,11 +65,11 @@ class MessageLogDto:
 
         payload = self.payload
 
-        timestamp: Union[Unset, str] = UNSET
+        timestamp: str | Unset = UNSET
         if not isinstance(self.timestamp, Unset):
             timestamp = self.timestamp.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -102,8 +94,8 @@ class MessageLogDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         charge_point_id = d.pop("chargePointId", UNSET)
@@ -111,22 +103,22 @@ class MessageLogDto:
         message_id = d.pop("messageId", UNSET)
 
         _wamp_message_type = d.pop("wampMessageType", UNSET)
-        wamp_message_type: Union[Unset, MessageLogDtoWampMessageType]
-        if isinstance(_wamp_message_type, Unset) or _wamp_message_type is None:
+        wamp_message_type: MessageLogDtoWampMessageType | Unset
+        if isinstance(_wamp_message_type, Unset):
             wamp_message_type = UNSET
         else:
             wamp_message_type = MessageLogDtoWampMessageType(_wamp_message_type)
 
         _ocpp_message_type = d.pop("ocppMessageType", UNSET)
-        ocpp_message_type: Union[Unset, MessageLogDtoOcppMessageType]
-        if isinstance(_ocpp_message_type, Unset) or _ocpp_message_type is None:
+        ocpp_message_type: MessageLogDtoOcppMessageType | Unset
+        if isinstance(_ocpp_message_type, Unset):
             ocpp_message_type = UNSET
         else:
             ocpp_message_type = MessageLogDtoOcppMessageType(_ocpp_message_type)
 
         _direction = d.pop("direction", UNSET)
-        direction: Union[Unset, MessageLogDtoDirection]
-        if isinstance(_direction, Unset) or _direction is None:
+        direction: MessageLogDtoDirection | Unset
+        if isinstance(_direction, Unset):
             direction = UNSET
         else:
             direction = MessageLogDtoDirection(_direction)
@@ -136,8 +128,8 @@ class MessageLogDto:
         payload = d.pop("payload", UNSET)
 
         _timestamp = d.pop("timestamp", UNSET)
-        timestamp: Union[Unset, datetime.datetime]
-        if isinstance(_timestamp, Unset) or _timestamp is None:
+        timestamp: datetime.datetime | Unset
+        if isinstance(_timestamp, Unset):
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)
@@ -158,7 +150,7 @@ class MessageLogDto:
         return message_log_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

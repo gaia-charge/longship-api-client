@@ -1,16 +1,14 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
 
 if TYPE_CHECKING:
     from ..models.tariff_distribution_history_dto import TariffDistributionHistoryDto
@@ -24,32 +22,32 @@ class TariffDistributionGetDto:
     """
     Attributes:
         id (str):
-        name (Union[Unset, str]):
-        ou_code (Union[Unset, str]):
-        energy_compensation (Union[Unset, float]):
-        fixed_tenant_k_wh_fee (Union[Unset, float]):
-        percentage_fee_customer (Union[Unset, float]):
-        percentage_fee_tenant (Union[Unset, float]):
-        price_history (Union[Unset, List['TariffDistributionHistoryDto']]):
-        created (Union[Unset, datetime.datetime]):
-        deleted (Union[Unset, datetime.datetime]):
-        updated (Union[Unset, datetime.datetime]):
+        name (str | Unset):
+        ou_code (str | Unset):
+        energy_compensation (float | Unset):
+        fixed_tenant_k_wh_fee (float | Unset):
+        percentage_fee_customer (float | Unset):
+        percentage_fee_tenant (float | Unset):
+        price_history (list[TariffDistributionHistoryDto] | Unset):
+        created (datetime.datetime | Unset):
+        deleted (datetime.datetime | Unset):
+        updated (datetime.datetime | Unset):
     """
 
     id: str
-    name: Union[Unset, str] = UNSET
-    ou_code: Union[Unset, str] = UNSET
-    energy_compensation: Union[Unset, float] = UNSET
-    fixed_tenant_k_wh_fee: Union[Unset, float] = UNSET
-    percentage_fee_customer: Union[Unset, float] = UNSET
-    percentage_fee_tenant: Union[Unset, float] = UNSET
-    price_history: Union[Unset, List["TariffDistributionHistoryDto"]] = UNSET
-    created: Union[Unset, datetime.datetime] = UNSET
-    deleted: Union[Unset, datetime.datetime] = UNSET
-    updated: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    name: str | Unset = UNSET
+    ou_code: str | Unset = UNSET
+    energy_compensation: float | Unset = UNSET
+    fixed_tenant_k_wh_fee: float | Unset = UNSET
+    percentage_fee_customer: float | Unset = UNSET
+    percentage_fee_tenant: float | Unset = UNSET
+    price_history: list[TariffDistributionHistoryDto] | Unset = UNSET
+    created: datetime.datetime | Unset = UNSET
+    deleted: datetime.datetime | Unset = UNSET
+    updated: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         name = self.name
@@ -64,26 +62,26 @@ class TariffDistributionGetDto:
 
         percentage_fee_tenant = self.percentage_fee_tenant
 
-        price_history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        price_history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.price_history, Unset):
             price_history = []
             for price_history_item_data in self.price_history:
                 price_history_item = price_history_item_data.to_dict()
                 price_history.append(price_history_item)
 
-        created: Union[Unset, str] = UNSET
+        created: str | Unset = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
 
-        deleted: Union[Unset, str] = UNSET
+        deleted: str | Unset = UNSET
         if not isinstance(self.deleted, Unset):
             deleted = self.deleted.isoformat()
 
-        updated: Union[Unset, str] = UNSET
+        updated: str | Unset = UNSET
         if not isinstance(self.updated, Unset):
             updated = self.updated.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -114,12 +112,10 @@ class TariffDistributionGetDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        from ..models.tariff_distribution_history_dto import (
-            TariffDistributionHistoryDto,
-        )
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.tariff_distribution_history_dto import TariffDistributionHistoryDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         name = d.pop("name", UNSET)
@@ -137,29 +133,27 @@ class TariffDistributionGetDto:
         price_history = []
         _price_history = d.pop("priceHistory", UNSET)
         for price_history_item_data in _price_history or []:
-            price_history_item = TariffDistributionHistoryDto.from_dict(
-                price_history_item_data
-            )
+            price_history_item = TariffDistributionHistoryDto.from_dict(price_history_item_data)
 
             price_history.append(price_history_item)
 
         _created = d.pop("created", UNSET)
-        created: Union[Unset, datetime.datetime]
-        if isinstance(_created, Unset) or _created is None:
+        created: datetime.datetime | Unset
+        if isinstance(_created, Unset):
             created = UNSET
         else:
             created = isoparse(_created)
 
         _deleted = d.pop("deleted", UNSET)
-        deleted: Union[Unset, datetime.datetime]
-        if isinstance(_deleted, Unset) or _deleted is None:
+        deleted: datetime.datetime | Unset
+        if isinstance(_deleted, Unset):
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)
 
         _updated = d.pop("updated", UNSET)
-        updated: Union[Unset, datetime.datetime]
-        if isinstance(_updated, Unset) or _updated is None:
+        updated: datetime.datetime | Unset
+        if isinstance(_updated, Unset):
             updated = UNSET
         else:
             updated = isoparse(_updated)
@@ -182,7 +176,7 @@ class TariffDistributionGetDto:
         return tariff_distribution_get_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="LocalTokenGroupTokenPostDto")
 
@@ -18,19 +15,19 @@ T = TypeVar("T", bound="LocalTokenGroupTokenPostDto")
 class LocalTokenGroupTokenPostDto:
     """
     Attributes:
-        is_valid (Union[Unset, bool]):
-        name (Union[Unset, str]):
-        uid (Union[Unset, str]):
-        contract_id (Union[Unset, str]):
+        is_valid (bool | Unset):
+        name (str | Unset):
+        uid (str | Unset):
+        contract_id (str | Unset):
     """
 
-    is_valid: Union[Unset, bool] = UNSET
-    name: Union[Unset, str] = UNSET
-    uid: Union[Unset, str] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    is_valid: bool | Unset = UNSET
+    name: str | Unset = UNSET
+    uid: str | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         is_valid = self.is_valid
 
         name = self.name
@@ -39,7 +36,7 @@ class LocalTokenGroupTokenPostDto:
 
         contract_id = self.contract_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if is_valid is not UNSET:
@@ -54,8 +51,8 @@ class LocalTokenGroupTokenPostDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         is_valid = d.pop("isValid", UNSET)
 
         name = d.pop("name", UNSET)
@@ -75,7 +72,7 @@ class LocalTokenGroupTokenPostDto:
         return local_token_group_token_post_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

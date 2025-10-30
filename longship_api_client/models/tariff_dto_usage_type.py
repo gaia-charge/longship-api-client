@@ -6,6 +6,7 @@ class TariffDtoUsageType(str, Enum):
     DEFAULT = "DEFAULT"
     REIMBURSE = "REIMBURSE"
     SELL = "SELL"
+    SELLCUSTOM = "SELLCUSTOM"
     SELLPRIVATE = "SELLPRIVATE"
 
     def __str__(self) -> str:

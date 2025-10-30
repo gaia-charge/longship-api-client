@@ -1,19 +1,16 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
-
 from dateutil.parser import isoparse
-from ..models.charging_meter_value_dto_measurand import ChargingMeterValueDtoMeasurand
-import datetime
-from ..models.charging_meter_value_dto_unit import ChargingMeterValueDtoUnit
-from typing import Union
 
+from ..models.charging_meter_value_dto_measurand import ChargingMeterValueDtoMeasurand
+from ..models.charging_meter_value_dto_unit import ChargingMeterValueDtoUnit
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ChargingMeterValueDto")
 
@@ -22,37 +19,35 @@ T = TypeVar("T", bound="ChargingMeterValueDto")
 class ChargingMeterValueDto:
     """
     Attributes:
-        timestamp (Union[Unset, datetime.datetime]):
-        value (Union[Unset, str]):
-        measurand (Union[Unset, ChargingMeterValueDtoMeasurand]):  Default:
+        timestamp (datetime.datetime | Unset):
+        value (str | Unset):
+        measurand (ChargingMeterValueDtoMeasurand | Unset):  Default:
             ChargingMeterValueDtoMeasurand.ENERGY_ACTIVE_EXPORT_REGISTER.
-        unit (Union[Unset, ChargingMeterValueDtoUnit]):  Default: ChargingMeterValueDtoUnit.WH.
+        unit (ChargingMeterValueDtoUnit | Unset):  Default: ChargingMeterValueDtoUnit.WH.
     """
 
-    timestamp: Union[Unset, datetime.datetime] = UNSET
-    value: Union[Unset, str] = UNSET
-    measurand: Union[Unset, ChargingMeterValueDtoMeasurand] = (
-        ChargingMeterValueDtoMeasurand.ENERGY_ACTIVE_EXPORT_REGISTER
-    )
-    unit: Union[Unset, ChargingMeterValueDtoUnit] = ChargingMeterValueDtoUnit.WH
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    timestamp: datetime.datetime | Unset = UNSET
+    value: str | Unset = UNSET
+    measurand: ChargingMeterValueDtoMeasurand | Unset = ChargingMeterValueDtoMeasurand.ENERGY_ACTIVE_EXPORT_REGISTER
+    unit: ChargingMeterValueDtoUnit | Unset = ChargingMeterValueDtoUnit.WH
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        timestamp: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        timestamp: str | Unset = UNSET
         if not isinstance(self.timestamp, Unset):
             timestamp = self.timestamp.isoformat()
 
         value = self.value
 
-        measurand: Union[Unset, str] = UNSET
+        measurand: str | Unset = UNSET
         if not isinstance(self.measurand, Unset):
             measurand = self.measurand.value
 
-        unit: Union[Unset, str] = UNSET
+        unit: str | Unset = UNSET
         if not isinstance(self.unit, Unset):
             unit = self.unit.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if timestamp is not UNSET:
@@ -67,11 +62,11 @@ class ChargingMeterValueDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _timestamp = d.pop("timestamp", UNSET)
-        timestamp: Union[Unset, datetime.datetime]
-        if isinstance(_timestamp, Unset) or _timestamp is None:
+        timestamp: datetime.datetime | Unset
+        if isinstance(_timestamp, Unset):
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)
@@ -79,15 +74,15 @@ class ChargingMeterValueDto:
         value = d.pop("value", UNSET)
 
         _measurand = d.pop("measurand", UNSET)
-        measurand: Union[Unset, ChargingMeterValueDtoMeasurand]
-        if isinstance(_measurand, Unset) or _measurand is None:
+        measurand: ChargingMeterValueDtoMeasurand | Unset
+        if isinstance(_measurand, Unset):
             measurand = UNSET
         else:
             measurand = ChargingMeterValueDtoMeasurand(_measurand)
 
         _unit = d.pop("unit", UNSET)
-        unit: Union[Unset, ChargingMeterValueDtoUnit]
-        if isinstance(_unit, Unset) or _unit is None:
+        unit: ChargingMeterValueDtoUnit | Unset
+        if isinstance(_unit, Unset):
             unit = UNSET
         else:
             unit = ChargingMeterValueDtoUnit(_unit)
@@ -103,7 +98,7 @@ class ChargingMeterValueDto:
         return charging_meter_value_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

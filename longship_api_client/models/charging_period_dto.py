@@ -1,17 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
-
 
 T = TypeVar("T", bound="ChargingPeriodDto")
 
@@ -20,22 +17,22 @@ T = TypeVar("T", bound="ChargingPeriodDto")
 class ChargingPeriodDto:
     """
     Attributes:
-        timestamp (Union[Unset, datetime.datetime]):
-        delta_kwh (Union[Unset, float]):
-        absolute_kwh (Union[Unset, float]):
-        price (Union[Unset, float]):
-        parking_time_minutes (Union[Unset, float]):
+        timestamp (datetime.datetime | Unset):
+        delta_kwh (float | Unset):
+        absolute_kwh (float | Unset):
+        price (float | Unset):
+        parking_time_minutes (float | Unset):
     """
 
-    timestamp: Union[Unset, datetime.datetime] = UNSET
-    delta_kwh: Union[Unset, float] = UNSET
-    absolute_kwh: Union[Unset, float] = UNSET
-    price: Union[Unset, float] = UNSET
-    parking_time_minutes: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    timestamp: datetime.datetime | Unset = UNSET
+    delta_kwh: float | Unset = UNSET
+    absolute_kwh: float | Unset = UNSET
+    price: float | Unset = UNSET
+    parking_time_minutes: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        timestamp: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        timestamp: str | Unset = UNSET
         if not isinstance(self.timestamp, Unset):
             timestamp = self.timestamp.isoformat()
 
@@ -47,7 +44,7 @@ class ChargingPeriodDto:
 
         parking_time_minutes = self.parking_time_minutes
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if timestamp is not UNSET:
@@ -64,11 +61,11 @@ class ChargingPeriodDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         _timestamp = d.pop("timestamp", UNSET)
-        timestamp: Union[Unset, datetime.datetime]
-        if isinstance(_timestamp, Unset) or _timestamp is None:
+        timestamp: datetime.datetime | Unset
+        if isinstance(_timestamp, Unset):
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)
@@ -93,7 +90,7 @@ class ChargingPeriodDto:
         return charging_period_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

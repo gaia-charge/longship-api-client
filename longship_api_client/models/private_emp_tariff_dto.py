@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
 from ..models.private_emp_tariff_dto_power_type import PrivateEmpTariffDtoPowerType
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PrivateEmpTariffDto")
 
@@ -19,34 +16,38 @@ T = TypeVar("T", bound="PrivateEmpTariffDto")
 class PrivateEmpTariffDto:
     """
     Attributes:
-        country_code (Union[Unset, str]):
-        party_id (Union[Unset, str]):
-        power_type (Union[Unset, PrivateEmpTariffDtoPowerType]):  Default: PrivateEmpTariffDtoPowerType.AC.
-        use_public_tariff_when_kwh_is_cheaper (Union[Unset, bool]):
+        country_code (str | Unset):
+        party_id (str | Unset):
+        power_type (PrivateEmpTariffDtoPowerType | Unset):  Default: PrivateEmpTariffDtoPowerType.AC.
+        min_power_in_wh (int | Unset):
+        max_power_in_wh (int | Unset):
+        use_public_tariff_when_kwh_is_cheaper (bool | Unset):
     """
 
-    country_code: Union[Unset, str] = UNSET
-    party_id: Union[Unset, str] = UNSET
-    power_type: Union[Unset, PrivateEmpTariffDtoPowerType] = (
-        PrivateEmpTariffDtoPowerType.AC
-    )
-    use_public_tariff_when_kwh_is_cheaper: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    country_code: str | Unset = UNSET
+    party_id: str | Unset = UNSET
+    power_type: PrivateEmpTariffDtoPowerType | Unset = PrivateEmpTariffDtoPowerType.AC
+    min_power_in_wh: int | Unset = UNSET
+    max_power_in_wh: int | Unset = UNSET
+    use_public_tariff_when_kwh_is_cheaper: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         country_code = self.country_code
 
         party_id = self.party_id
 
-        power_type: Union[Unset, str] = UNSET
+        power_type: str | Unset = UNSET
         if not isinstance(self.power_type, Unset):
             power_type = self.power_type.value
 
-        use_public_tariff_when_kwh_is_cheaper = (
-            self.use_public_tariff_when_kwh_is_cheaper
-        )
+        min_power_in_wh = self.min_power_in_wh
 
-        field_dict: Dict[str, Any] = {}
+        max_power_in_wh = self.max_power_in_wh
+
+        use_public_tariff_when_kwh_is_cheaper = self.use_public_tariff_when_kwh_is_cheaper
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if country_code is not UNSET:
@@ -55,35 +56,41 @@ class PrivateEmpTariffDto:
             field_dict["party_id"] = party_id
         if power_type is not UNSET:
             field_dict["powerType"] = power_type
+        if min_power_in_wh is not UNSET:
+            field_dict["minPowerInWh"] = min_power_in_wh
+        if max_power_in_wh is not UNSET:
+            field_dict["maxPowerInWh"] = max_power_in_wh
         if use_public_tariff_when_kwh_is_cheaper is not UNSET:
-            field_dict["usePublicTariffWhenKwhIsCheaper"] = (
-                use_public_tariff_when_kwh_is_cheaper
-            )
+            field_dict["usePublicTariffWhenKwhIsCheaper"] = use_public_tariff_when_kwh_is_cheaper
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         country_code = d.pop("country_code", UNSET)
 
         party_id = d.pop("party_id", UNSET)
 
         _power_type = d.pop("powerType", UNSET)
-        power_type: Union[Unset, PrivateEmpTariffDtoPowerType]
-        if isinstance(_power_type, Unset) or _power_type is None:
+        power_type: PrivateEmpTariffDtoPowerType | Unset
+        if isinstance(_power_type, Unset):
             power_type = UNSET
         else:
             power_type = PrivateEmpTariffDtoPowerType(_power_type)
 
-        use_public_tariff_when_kwh_is_cheaper = d.pop(
-            "usePublicTariffWhenKwhIsCheaper", UNSET
-        )
+        min_power_in_wh = d.pop("minPowerInWh", UNSET)
+
+        max_power_in_wh = d.pop("maxPowerInWh", UNSET)
+
+        use_public_tariff_when_kwh_is_cheaper = d.pop("usePublicTariffWhenKwhIsCheaper", UNSET)
 
         private_emp_tariff_dto = cls(
             country_code=country_code,
             party_id=party_id,
             power_type=power_type,
+            min_power_in_wh=min_power_in_wh,
+            max_power_in_wh=max_power_in_wh,
             use_public_tariff_when_kwh_is_cheaper=use_public_tariff_when_kwh_is_cheaper,
         )
 
@@ -91,7 +98,7 @@ class PrivateEmpTariffDto:
         return private_emp_tariff_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

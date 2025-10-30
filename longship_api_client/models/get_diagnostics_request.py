@@ -1,17 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
-
 
 T = TypeVar("T", bound="GetDiagnosticsRequest")
 
@@ -21,35 +18,35 @@ class GetDiagnosticsRequest:
     """
     Attributes:
         location (str):
-        retries (Union[Unset, int]):
-        retry_interval (Union[Unset, int]):
-        start_time (Union[Unset, datetime.datetime]):
-        stop_time (Union[Unset, datetime.datetime]):
+        retries (int | Unset):
+        retry_interval (int | Unset):
+        start_time (datetime.datetime | Unset):
+        stop_time (datetime.datetime | Unset):
     """
 
     location: str
-    retries: Union[Unset, int] = UNSET
-    retry_interval: Union[Unset, int] = UNSET
-    start_time: Union[Unset, datetime.datetime] = UNSET
-    stop_time: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    retries: int | Unset = UNSET
+    retry_interval: int | Unset = UNSET
+    start_time: datetime.datetime | Unset = UNSET
+    stop_time: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         location = self.location
 
         retries = self.retries
 
         retry_interval = self.retry_interval
 
-        start_time: Union[Unset, str] = UNSET
+        start_time: str | Unset = UNSET
         if not isinstance(self.start_time, Unset):
             start_time = self.start_time.isoformat()
 
-        stop_time: Union[Unset, str] = UNSET
+        stop_time: str | Unset = UNSET
         if not isinstance(self.stop_time, Unset):
             stop_time = self.stop_time.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -68,8 +65,8 @@ class GetDiagnosticsRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         location = d.pop("location")
 
         retries = d.pop("retries", UNSET)
@@ -77,15 +74,15 @@ class GetDiagnosticsRequest:
         retry_interval = d.pop("retryInterval", UNSET)
 
         _start_time = d.pop("startTime", UNSET)
-        start_time: Union[Unset, datetime.datetime]
-        if isinstance(_start_time, Unset) or _start_time is None:
+        start_time: datetime.datetime | Unset
+        if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
             start_time = isoparse(_start_time)
 
         _stop_time = d.pop("stopTime", UNSET)
-        stop_time: Union[Unset, datetime.datetime]
-        if isinstance(_stop_time, Unset) or _stop_time is None:
+        stop_time: datetime.datetime | Unset
+        if isinstance(_stop_time, Unset):
             stop_time = UNSET
         else:
             stop_time = isoparse(_stop_time)
@@ -102,7 +99,7 @@ class GetDiagnosticsRequest:
         return get_diagnostics_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

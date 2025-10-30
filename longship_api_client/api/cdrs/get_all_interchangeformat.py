@@ -1,27 +1,25 @@
+import datetime
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response, UNSET
 from ... import errors
-
+from ...client import AuthenticatedClient, Client
 from ...models.interchange_format_cdr import InterchangeFormatCdr
-from ...types import Unset
-import datetime
 from ...models.longship_error import LongshipError
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["skip"] = skip
 
@@ -29,19 +27,19 @@ def _get_kwargs(
 
     params["providerexclude"] = providerexclude
 
-    json_from_: Union[Unset, str] = UNSET
+    json_from_: str | Unset = UNSET
     if not isinstance(from_, Unset):
         json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: Union[Unset, str] = UNSET
+    json_to: str | Unset = UNSET
     if not isinstance(to, Unset):
         json_to = to.isoformat()
     params["to"] = json_to
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/cdrs/export",
         "params": params,
@@ -51,33 +49,35 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[List["InterchangeFormatCdr"], LongshipError]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | list[InterchangeFormatCdr] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for componentsschemasinterchange_format_cdr_array_item_data in _response_200:
-            componentsschemasinterchange_format_cdr_array_item = (
-                InterchangeFormatCdr.from_dict(
-                    componentsschemasinterchange_format_cdr_array_item_data
-                )
+            componentsschemasinterchange_format_cdr_array_item = InterchangeFormatCdr.from_dict(
+                componentsschemasinterchange_format_cdr_array_item_data
             )
 
             response_200.append(componentsschemasinterchange_format_cdr_array_item)
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -85,8 +85,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[List["InterchangeFormatCdr"], LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | list[InterchangeFormatCdr]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -97,30 +97,30 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Response[Union[List["InterchangeFormatCdr"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+) -> Response[LongshipError | list[InterchangeFormatCdr]]:
     """Get a list of interchangeformat.
 
-     Get a paged list of interchangeformat, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        providerexclude (Union[Unset, str]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        providerexclude (str | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['InterchangeFormatCdr'], LongshipError]]
+        Response[LongshipError | list[InterchangeFormatCdr]]
     """
 
     kwargs = _get_kwargs(
@@ -140,30 +140,30 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Optional[Union[List["InterchangeFormatCdr"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+) -> LongshipError | list[InterchangeFormatCdr] | None:
     """Get a list of interchangeformat.
 
-     Get a paged list of interchangeformat, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        providerexclude (Union[Unset, str]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        providerexclude (str | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['InterchangeFormatCdr'], LongshipError]
+        LongshipError | list[InterchangeFormatCdr]
     """
 
     return sync_detailed(
@@ -178,30 +178,30 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Response[Union[List["InterchangeFormatCdr"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+) -> Response[LongshipError | list[InterchangeFormatCdr]]:
     """Get a list of interchangeformat.
 
-     Get a paged list of interchangeformat, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        providerexclude (Union[Unset, str]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        providerexclude (str | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['InterchangeFormatCdr'], LongshipError]]
+        Response[LongshipError | list[InterchangeFormatCdr]]
     """
 
     kwargs = _get_kwargs(
@@ -219,30 +219,30 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    providerexclude: Union[Unset, str] = UNSET,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-) -> Optional[Union[List["InterchangeFormatCdr"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    providerexclude: str | Unset = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+) -> LongshipError | list[InterchangeFormatCdr] | None:
     """Get a list of interchangeformat.
 
-     Get a paged list of interchangeformat, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        providerexclude (Union[Unset, str]):
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
+        skip (int | Unset):
+        take (int | Unset):
+        providerexclude (str | Unset):
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['InterchangeFormatCdr'], LongshipError]
+        LongshipError | list[InterchangeFormatCdr]
     """
 
     return (

@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="StringSegment")
 
@@ -18,21 +15,21 @@ T = TypeVar("T", bound="StringSegment")
 class StringSegment:
     """
     Attributes:
-        buffer (Union[Unset, str]):
-        offset (Union[Unset, int]):
-        length (Union[Unset, int]):
-        value (Union[Unset, str]):
-        has_value (Union[Unset, bool]):
+        buffer (str | Unset):
+        offset (int | Unset):
+        length (int | Unset):
+        value (str | Unset):
+        has_value (bool | Unset):
     """
 
-    buffer: Union[Unset, str] = UNSET
-    offset: Union[Unset, int] = UNSET
-    length: Union[Unset, int] = UNSET
-    value: Union[Unset, str] = UNSET
-    has_value: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    buffer: str | Unset = UNSET
+    offset: int | Unset = UNSET
+    length: int | Unset = UNSET
+    value: str | Unset = UNSET
+    has_value: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         buffer = self.buffer
 
         offset = self.offset
@@ -43,7 +40,7 @@ class StringSegment:
 
         has_value = self.has_value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if buffer is not UNSET:
@@ -60,8 +57,8 @@ class StringSegment:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         buffer = d.pop("buffer", UNSET)
 
         offset = d.pop("offset", UNSET)
@@ -84,7 +81,7 @@ class StringSegment:
         return string_segment
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

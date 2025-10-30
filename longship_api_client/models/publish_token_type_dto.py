@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
 from ..models.publish_token_type_dto_type import PublishTokenTypeDtoType
-from typing import Union
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PublishTokenTypeDto")
 
@@ -19,26 +16,26 @@ T = TypeVar("T", bound="PublishTokenTypeDto")
 class PublishTokenTypeDto:
     """
     Attributes:
-        uid (Union[Unset, str]):
-        type (Union[Unset, PublishTokenTypeDtoType]):  Default: PublishTokenTypeDtoType.RFID.
-        visual_number (Union[Unset, str]):
-        issuer (Union[Unset, str]):
-        group_id (Union[Unset, str]):
+        uid (str | Unset):
+        type_ (PublishTokenTypeDtoType | Unset):  Default: PublishTokenTypeDtoType.RFID.
+        visual_number (str | Unset):
+        issuer (str | Unset):
+        group_id (str | Unset):
     """
 
-    uid: Union[Unset, str] = UNSET
-    type: Union[Unset, PublishTokenTypeDtoType] = PublishTokenTypeDtoType.RFID
-    visual_number: Union[Unset, str] = UNSET
-    issuer: Union[Unset, str] = UNSET
-    group_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    uid: str | Unset = UNSET
+    type_: PublishTokenTypeDtoType | Unset = PublishTokenTypeDtoType.RFID
+    visual_number: str | Unset = UNSET
+    issuer: str | Unset = UNSET
+    group_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         uid = self.uid
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type.value
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_.value
 
         visual_number = self.visual_number
 
@@ -46,13 +43,13 @@ class PublishTokenTypeDto:
 
         group_id = self.group_id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if uid is not UNSET:
             field_dict["uid"] = uid
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
         if visual_number is not UNSET:
             field_dict["visual_number"] = visual_number
         if issuer is not UNSET:
@@ -63,16 +60,16 @@ class PublishTokenTypeDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         uid = d.pop("uid", UNSET)
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, PublishTokenTypeDtoType]
-        if isinstance(_type, Unset) or _type is None:
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: PublishTokenTypeDtoType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = PublishTokenTypeDtoType(_type)
+            type_ = PublishTokenTypeDtoType(_type_)
 
         visual_number = d.pop("visual_number", UNSET)
 
@@ -82,7 +79,7 @@ class PublishTokenTypeDto:
 
         publish_token_type_dto = cls(
             uid=uid,
-            type=type,
+            type_=type_,
             visual_number=visual_number,
             issuer=issuer,
             group_id=group_id,
@@ -92,7 +89,7 @@ class PublishTokenTypeDto:
         return publish_token_type_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

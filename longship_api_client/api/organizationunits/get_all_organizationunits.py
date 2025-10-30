@@ -1,24 +1,25 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response, UNSET
 from ... import errors
-
-from ...models.organization_unit_get_dto import OrganizationUnitGetDto
+from ...client import AuthenticatedClient, Client
+from ...models.get_all_organizationunits_order_by import GetAllOrganizationunitsOrderBy
 from ...models.longship_error import LongshipError
-from ...types import Unset
+from ...models.organization_unit_get_dto import OrganizationUnitGetDto
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    order_by: GetAllOrganizationunitsOrderBy | Unset = GetAllOrganizationunitsOrderBy.CREATED,
+    descending: bool | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["skip"] = skip
 
@@ -26,9 +27,17 @@ def _get_kwargs(
 
     params["search"] = search
 
+    json_order_by: str | Unset = UNSET
+    if not isinstance(order_by, Unset):
+        json_order_by = order_by.value
+
+    params["orderBy"] = json_order_by
+
+    params["descending"] = descending
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/organizationalunits",
         "params": params,
@@ -38,33 +47,35 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[List["OrganizationUnitGetDto"], LongshipError]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | list[OrganizationUnitGetDto] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for componentsschemasorganization_unit_get_dto_array_item_data in _response_200:
-            componentsschemasorganization_unit_get_dto_array_item = (
-                OrganizationUnitGetDto.from_dict(
-                    componentsschemasorganization_unit_get_dto_array_item_data
-                )
+            componentsschemasorganization_unit_get_dto_array_item = OrganizationUnitGetDto.from_dict(
+                componentsschemasorganization_unit_get_dto_array_item_data
             )
 
             response_200.append(componentsschemasorganization_unit_get_dto_array_item)
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -72,8 +83,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[List["OrganizationUnitGetDto"], LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | list[OrganizationUnitGetDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,32 +95,39 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Response[Union[List["OrganizationUnitGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    order_by: GetAllOrganizationunitsOrderBy | Unset = GetAllOrganizationunitsOrderBy.CREATED,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[OrganizationUnitGetDto]]:
     """Get a list of organizationunits.
 
      Get a paged list of organizationunits, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        order_by (GetAllOrganizationunitsOrderBy | Unset):  Default:
+            GetAllOrganizationunitsOrderBy.CREATED.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['OrganizationUnitGetDto'], LongshipError]]
+        Response[LongshipError | list[OrganizationUnitGetDto]]
     """
 
     kwargs = _get_kwargs(
         skip=skip,
         take=take,
         search=search,
+        order_by=order_by,
+        descending=descending,
     )
 
     response = client.get_httpx_client().request(
@@ -121,26 +139,31 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Optional[Union[List["OrganizationUnitGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    order_by: GetAllOrganizationunitsOrderBy | Unset = GetAllOrganizationunitsOrderBy.CREATED,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[OrganizationUnitGetDto] | None:
     """Get a list of organizationunits.
 
      Get a paged list of organizationunits, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        order_by (GetAllOrganizationunitsOrderBy | Unset):  Default:
+            GetAllOrganizationunitsOrderBy.CREATED.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['OrganizationUnitGetDto'], LongshipError]
+        LongshipError | list[OrganizationUnitGetDto]
     """
 
     return sync_detailed(
@@ -148,37 +171,46 @@ def sync(
         skip=skip,
         take=take,
         search=search,
+        order_by=order_by,
+        descending=descending,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Response[Union[List["OrganizationUnitGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    order_by: GetAllOrganizationunitsOrderBy | Unset = GetAllOrganizationunitsOrderBy.CREATED,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[OrganizationUnitGetDto]]:
     """Get a list of organizationunits.
 
      Get a paged list of organizationunits, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        order_by (GetAllOrganizationunitsOrderBy | Unset):  Default:
+            GetAllOrganizationunitsOrderBy.CREATED.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['OrganizationUnitGetDto'], LongshipError]]
+        Response[LongshipError | list[OrganizationUnitGetDto]]
     """
 
     kwargs = _get_kwargs(
         skip=skip,
         take=take,
         search=search,
+        order_by=order_by,
+        descending=descending,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -188,26 +220,31 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-) -> Optional[Union[List["OrganizationUnitGetDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    order_by: GetAllOrganizationunitsOrderBy | Unset = GetAllOrganizationunitsOrderBy.CREATED,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[OrganizationUnitGetDto] | None:
     """Get a list of organizationunits.
 
      Get a paged list of organizationunits, taken the filters into account.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        order_by (GetAllOrganizationunitsOrderBy | Unset):  Default:
+            GetAllOrganizationunitsOrderBy.CREATED.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['OrganizationUnitGetDto'], LongshipError]
+        LongshipError | list[OrganizationUnitGetDto]
     """
 
     return (
@@ -216,5 +253,7 @@ async def asyncio(
             skip=skip,
             take=take,
             search=search,
+            order_by=order_by,
+            descending=descending,
         )
     ).parsed

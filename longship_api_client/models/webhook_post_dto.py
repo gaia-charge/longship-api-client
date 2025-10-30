@@ -1,15 +1,13 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
 from ..models.webhook_post_dto_event_types_item import WebhookPostDtoEventTypesItem
-from typing import Union
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.webhook_header_dto import WebhookHeaderDto
@@ -22,37 +20,37 @@ T = TypeVar("T", bound="WebhookPostDto")
 class WebhookPostDto:
     """
     Attributes:
-        name (Union[Unset, str]):
-        ou_code (Union[Unset, str]):
-        enabled (Union[Unset, bool]):
-        event_types (Union[Unset, List[WebhookPostDtoEventTypesItem]]):
-        headers (Union[Unset, List['WebhookHeaderDto']]):
-        url (Union[Unset, str]):
+        name (str | Unset):
+        ou_code (str | Unset):
+        enabled (bool | Unset):
+        event_types (list[WebhookPostDtoEventTypesItem] | Unset):
+        headers (list[WebhookHeaderDto] | Unset):
+        url (str | Unset):
     """
 
-    name: Union[Unset, str] = UNSET
-    ou_code: Union[Unset, str] = UNSET
-    enabled: Union[Unset, bool] = UNSET
-    event_types: Union[Unset, List[WebhookPostDtoEventTypesItem]] = UNSET
-    headers: Union[Unset, List["WebhookHeaderDto"]] = UNSET
-    url: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    name: str | Unset = UNSET
+    ou_code: str | Unset = UNSET
+    enabled: bool | Unset = UNSET
+    event_types: list[WebhookPostDtoEventTypesItem] | Unset = UNSET
+    headers: list[WebhookHeaderDto] | Unset = UNSET
+    url: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         name = self.name
 
         ou_code = self.ou_code
 
         enabled = self.enabled
 
-        event_types: Union[Unset, List[str]] = UNSET
+        event_types: list[str] | Unset = UNSET
         if not isinstance(self.event_types, Unset):
             event_types = []
             for event_types_item_data in self.event_types:
                 event_types_item = event_types_item_data.value
                 event_types.append(event_types_item)
 
-        headers: Union[Unset, List[Dict[str, Any]]] = UNSET
+        headers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.headers, Unset):
             headers = []
             for headers_item_data in self.headers:
@@ -61,7 +59,7 @@ class WebhookPostDto:
 
         url = self.url
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if name is not UNSET:
@@ -80,10 +78,10 @@ class WebhookPostDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.webhook_header_dto import WebhookHeaderDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         name = d.pop("name", UNSET)
 
         ou_code = d.pop("ouCode", UNSET)
@@ -119,7 +117,7 @@ class WebhookPostDto:
         return webhook_post_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

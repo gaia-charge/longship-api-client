@@ -1,20 +1,14 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.cdr_started_by_info_dto_authorization_state import CdrStartedByInfoDtoAuthorizationState
+from ..models.cdr_started_by_info_dto_roaming_platform_type import CdrStartedByInfoDtoRoamingPlatformType
 from ..types import UNSET, Unset
-
-from ..models.cdr_started_by_info_dto_roaming_platform_type import (
-    CdrStartedByInfoDtoRoamingPlatformType,
-)
-from typing import Union
-from ..models.cdr_started_by_info_dto_authorization_state import (
-    CdrStartedByInfoDtoAuthorizationState,
-)
 
 if TYPE_CHECKING:
     from ..models.cdr_started_by_token_dto import CdrStartedByTokenDto
@@ -27,36 +21,36 @@ T = TypeVar("T", bound="CdrStartedByInfoDto")
 class CdrStartedByInfoDto:
     """
     Attributes:
-        token_info (Union[Unset, CdrStartedByTokenDto]):
-        roaming_platform_type (Union[Unset, CdrStartedByInfoDtoRoamingPlatformType]):  Default:
+        token_info (CdrStartedByTokenDto | Unset):
+        roaming_platform_type (CdrStartedByInfoDtoRoamingPlatformType | Unset):  Default:
             CdrStartedByInfoDtoRoamingPlatformType.HUBJECT.
-        authorization_state (Union[Unset, CdrStartedByInfoDtoAuthorizationState]):  Default:
+        authorization_state (CdrStartedByInfoDtoAuthorizationState | Unset):  Default:
             CdrStartedByInfoDtoAuthorizationState.APPROVEDBYREMOTE.
-        roaming_platform_connection_id (Union[Unset, str]):
-        is_guest_usage (Union[Unset, bool]):
+        roaming_platform_connection_id (str | Unset):
+        is_guest_usage (bool | Unset):
     """
 
-    token_info: Union[Unset, "CdrStartedByTokenDto"] = UNSET
-    roaming_platform_type: Union[Unset, CdrStartedByInfoDtoRoamingPlatformType] = (
+    token_info: CdrStartedByTokenDto | Unset = UNSET
+    roaming_platform_type: CdrStartedByInfoDtoRoamingPlatformType | Unset = (
         CdrStartedByInfoDtoRoamingPlatformType.HUBJECT
     )
-    authorization_state: Union[Unset, CdrStartedByInfoDtoAuthorizationState] = (
+    authorization_state: CdrStartedByInfoDtoAuthorizationState | Unset = (
         CdrStartedByInfoDtoAuthorizationState.APPROVEDBYREMOTE
     )
-    roaming_platform_connection_id: Union[Unset, str] = UNSET
-    is_guest_usage: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    roaming_platform_connection_id: str | Unset = UNSET
+    is_guest_usage: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        token_info: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        token_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.token_info, Unset):
             token_info = self.token_info.to_dict()
 
-        roaming_platform_type: Union[Unset, str] = UNSET
+        roaming_platform_type: str | Unset = UNSET
         if not isinstance(self.roaming_platform_type, Unset):
             roaming_platform_type = self.roaming_platform_type.value
 
-        authorization_state: Union[Unset, str] = UNSET
+        authorization_state: str | Unset = UNSET
         if not isinstance(self.authorization_state, Unset):
             authorization_state = self.authorization_state.value
 
@@ -64,7 +58,7 @@ class CdrStartedByInfoDto:
 
         is_guest_usage = self.is_guest_usage
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if token_info is not UNSET:
@@ -81,34 +75,30 @@ class CdrStartedByInfoDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.cdr_started_by_token_dto import CdrStartedByTokenDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         _token_info = d.pop("tokenInfo", UNSET)
-        token_info: Union[Unset, CdrStartedByTokenDto]
-        if isinstance(_token_info, Unset) or _token_info is None:
+        token_info: CdrStartedByTokenDto | Unset
+        if isinstance(_token_info, Unset):
             token_info = UNSET
         else:
             token_info = CdrStartedByTokenDto.from_dict(_token_info)
 
         _roaming_platform_type = d.pop("roamingPlatformType", UNSET)
-        roaming_platform_type: Union[Unset, CdrStartedByInfoDtoRoamingPlatformType]
-        if isinstance(_roaming_platform_type, Unset) or _roaming_platform_type is None:
+        roaming_platform_type: CdrStartedByInfoDtoRoamingPlatformType | Unset
+        if isinstance(_roaming_platform_type, Unset):
             roaming_platform_type = UNSET
         else:
-            roaming_platform_type = CdrStartedByInfoDtoRoamingPlatformType(
-                _roaming_platform_type
-            )
+            roaming_platform_type = CdrStartedByInfoDtoRoamingPlatformType(_roaming_platform_type)
 
         _authorization_state = d.pop("authorizationState", UNSET)
-        authorization_state: Union[Unset, CdrStartedByInfoDtoAuthorizationState]
-        if isinstance(_authorization_state, Unset) or _authorization_state is None:
+        authorization_state: CdrStartedByInfoDtoAuthorizationState | Unset
+        if isinstance(_authorization_state, Unset):
             authorization_state = UNSET
         else:
-            authorization_state = CdrStartedByInfoDtoAuthorizationState(
-                _authorization_state
-            )
+            authorization_state = CdrStartedByInfoDtoAuthorizationState(_authorization_state)
 
         roaming_platform_connection_id = d.pop("roamingPlatformConnectionId", UNSET)
 
@@ -126,7 +116,7 @@ class CdrStartedByInfoDto:
         return cdr_started_by_info_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

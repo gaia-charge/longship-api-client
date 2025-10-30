@@ -1,14 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-
 from ..models.reset_request_type import ResetRequestType
-
 
 T = TypeVar("T", bound="ResetRequest")
 
@@ -17,39 +15,39 @@ T = TypeVar("T", bound="ResetRequest")
 class ResetRequest:
     """
     Attributes:
-        type (ResetRequestType):  Default: ResetRequestType.HARD.
+        type_ (ResetRequestType):  Default: ResetRequestType.HARD.
     """
 
-    type: ResetRequestType = ResetRequestType.HARD
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    type_: ResetRequestType = ResetRequestType.HARD
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        type = self.type.value
+    def to_dict(self) -> dict[str, Any]:
+        type_ = self.type_.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "type": type,
+                "type": type_,
             }
         )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        type = ResetRequestType(d.pop("type"))
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        type_ = ResetRequestType(d.pop("type"))
 
         reset_request = cls(
-            type=type,
+            type_=type_,
         )
 
         reset_request.additional_properties = d
         return reset_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

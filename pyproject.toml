@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "longship"
-version = "2025.06.21"
+version = "2025.10.30"
 description = "A client library for accessing Longship API"
 
 authors = ["Wojtek Siudzinski <admin@suda.pl>"]
@@ -13,9 +13,9 @@ packages = [
 include = ["CHANGELOG.md", "longship_api_client/py.typed"]
 
 [tool.poetry.dependencies]
-python = "^3.8"
-httpx = ">=0.15.4,<0.25.0"
-attrs = ">=21.3.0"
+python = "^3.10"
+httpx = ">=0.23.0,<0.29.0"
+attrs = ">=22.2.0"
 python-dateutil = "^2.8.0"
 
 [tool.poetry.group.dev.dependencies]
@@ -24,7 +24,7 @@ pytest = "^7.0.0"
 pytest-cov = "^4.0.0"
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.black]
@@ -57,3 +57,9 @@ addopts = [
     "--cov-report=term-missing",
     "--cov-report=html",
 ]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "I", "UP"]

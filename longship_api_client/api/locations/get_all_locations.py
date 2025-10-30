@@ -1,36 +1,30 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response, UNSET
 from ... import errors
-
+from ...client import AuthenticatedClient, Client
 from ...models.get_all_locations_accesstype import GetAllLocationsAccesstype
 from ...models.get_all_locations_chargerpowertype import GetAllLocationsChargerpowertype
 from ...models.get_all_locations_order_by import GetAllLocationsOrderBy
-from ...types import Unset
-from ...models.longship_error import LongshipError
 from ...models.location_dto import LocationDto
+from ...models.longship_error import LongshipError
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    accesstype: Union[
-        Unset, GetAllLocationsAccesstype
-    ] = GetAllLocationsAccesstype.PUBLIC,
-    chargerpowertype: Union[
-        Unset, GetAllLocationsChargerpowertype
-    ] = GetAllLocationsChargerpowertype.AC,
-    order_by: Union[Unset, GetAllLocationsOrderBy] = GetAllLocationsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    accesstype: GetAllLocationsAccesstype | Unset = GetAllLocationsAccesstype.PUBLIC,
+    chargerpowertype: GetAllLocationsChargerpowertype | Unset = GetAllLocationsChargerpowertype.AC,
+    order_by: GetAllLocationsOrderBy | Unset = GetAllLocationsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["skip"] = skip
 
@@ -40,19 +34,19 @@ def _get_kwargs(
 
     params["organizationunitcode"] = organizationunitcode
 
-    json_accesstype: Union[Unset, str] = UNSET
+    json_accesstype: str | Unset = UNSET
     if not isinstance(accesstype, Unset):
         json_accesstype = accesstype.value
 
     params["accesstype"] = json_accesstype
 
-    json_chargerpowertype: Union[Unset, str] = UNSET
+    json_chargerpowertype: str | Unset = UNSET
     if not isinstance(chargerpowertype, Unset):
         json_chargerpowertype = chargerpowertype.value
 
     params["chargerpowertype"] = json_chargerpowertype
 
-    json_order_by: Union[Unset, str] = UNSET
+    json_order_by: str | Unset = UNSET
     if not isinstance(order_by, Unset):
         json_order_by = order_by.value
 
@@ -62,7 +56,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/locations",
         "params": params,
@@ -72,9 +66,9 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[List["LocationDto"], LongshipError]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LongshipError | list[LocationDto] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for componentsschemaslocation_dto_array_item_data in _response_200:
@@ -85,18 +79,22 @@ def _parse_response(
             response_200.append(componentsschemaslocation_dto_array_item)
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -104,8 +102,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[List["LocationDto"], LongshipError]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[LongshipError | list[LocationDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -116,42 +114,38 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    accesstype: Union[
-        Unset, GetAllLocationsAccesstype
-    ] = GetAllLocationsAccesstype.PUBLIC,
-    chargerpowertype: Union[
-        Unset, GetAllLocationsChargerpowertype
-    ] = GetAllLocationsChargerpowertype.AC,
-    order_by: Union[Unset, GetAllLocationsOrderBy] = GetAllLocationsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Response[Union[List["LocationDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    accesstype: GetAllLocationsAccesstype | Unset = GetAllLocationsAccesstype.PUBLIC,
+    chargerpowertype: GetAllLocationsChargerpowertype | Unset = GetAllLocationsChargerpowertype.AC,
+    order_by: GetAllLocationsOrderBy | Unset = GetAllLocationsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[LocationDto]]:
     """Get a list of locations.
 
-     Get a paged list of locations, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        accesstype (Union[Unset, GetAllLocationsAccesstype]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        organizationunitcode (str | Unset):
+        accesstype (GetAllLocationsAccesstype | Unset):  Default:
             GetAllLocationsAccesstype.PUBLIC.
-        chargerpowertype (Union[Unset, GetAllLocationsChargerpowertype]):  Default:
+        chargerpowertype (GetAllLocationsChargerpowertype | Unset):  Default:
             GetAllLocationsChargerpowertype.AC.
-        order_by (Union[Unset, GetAllLocationsOrderBy]):  Default: GetAllLocationsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        order_by (GetAllLocationsOrderBy | Unset):  Default: GetAllLocationsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['LocationDto'], LongshipError]]
+        Response[LongshipError | list[LocationDto]]
     """
 
     kwargs = _get_kwargs(
@@ -174,42 +168,38 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    accesstype: Union[
-        Unset, GetAllLocationsAccesstype
-    ] = GetAllLocationsAccesstype.PUBLIC,
-    chargerpowertype: Union[
-        Unset, GetAllLocationsChargerpowertype
-    ] = GetAllLocationsChargerpowertype.AC,
-    order_by: Union[Unset, GetAllLocationsOrderBy] = GetAllLocationsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Optional[Union[List["LocationDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    accesstype: GetAllLocationsAccesstype | Unset = GetAllLocationsAccesstype.PUBLIC,
+    chargerpowertype: GetAllLocationsChargerpowertype | Unset = GetAllLocationsChargerpowertype.AC,
+    order_by: GetAllLocationsOrderBy | Unset = GetAllLocationsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[LocationDto] | None:
     """Get a list of locations.
 
-     Get a paged list of locations, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        accesstype (Union[Unset, GetAllLocationsAccesstype]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        organizationunitcode (str | Unset):
+        accesstype (GetAllLocationsAccesstype | Unset):  Default:
             GetAllLocationsAccesstype.PUBLIC.
-        chargerpowertype (Union[Unset, GetAllLocationsChargerpowertype]):  Default:
+        chargerpowertype (GetAllLocationsChargerpowertype | Unset):  Default:
             GetAllLocationsChargerpowertype.AC.
-        order_by (Union[Unset, GetAllLocationsOrderBy]):  Default: GetAllLocationsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        order_by (GetAllLocationsOrderBy | Unset):  Default: GetAllLocationsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['LocationDto'], LongshipError]
+        LongshipError | list[LocationDto]
     """
 
     return sync_detailed(
@@ -227,42 +217,38 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    accesstype: Union[
-        Unset, GetAllLocationsAccesstype
-    ] = GetAllLocationsAccesstype.PUBLIC,
-    chargerpowertype: Union[
-        Unset, GetAllLocationsChargerpowertype
-    ] = GetAllLocationsChargerpowertype.AC,
-    order_by: Union[Unset, GetAllLocationsOrderBy] = GetAllLocationsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Response[Union[List["LocationDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    accesstype: GetAllLocationsAccesstype | Unset = GetAllLocationsAccesstype.PUBLIC,
+    chargerpowertype: GetAllLocationsChargerpowertype | Unset = GetAllLocationsChargerpowertype.AC,
+    order_by: GetAllLocationsOrderBy | Unset = GetAllLocationsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> Response[LongshipError | list[LocationDto]]:
     """Get a list of locations.
 
-     Get a paged list of locations, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        accesstype (Union[Unset, GetAllLocationsAccesstype]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        organizationunitcode (str | Unset):
+        accesstype (GetAllLocationsAccesstype | Unset):  Default:
             GetAllLocationsAccesstype.PUBLIC.
-        chargerpowertype (Union[Unset, GetAllLocationsChargerpowertype]):  Default:
+        chargerpowertype (GetAllLocationsChargerpowertype | Unset):  Default:
             GetAllLocationsChargerpowertype.AC.
-        order_by (Union[Unset, GetAllLocationsOrderBy]):  Default: GetAllLocationsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        order_by (GetAllLocationsOrderBy | Unset):  Default: GetAllLocationsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[List['LocationDto'], LongshipError]]
+        Response[LongshipError | list[LocationDto]]
     """
 
     kwargs = _get_kwargs(
@@ -283,42 +269,38 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    skip: Union[Unset, int] = UNSET,
-    take: Union[Unset, int] = UNSET,
-    search: Union[Unset, str] = UNSET,
-    organizationunitcode: Union[Unset, str] = UNSET,
-    accesstype: Union[
-        Unset, GetAllLocationsAccesstype
-    ] = GetAllLocationsAccesstype.PUBLIC,
-    chargerpowertype: Union[
-        Unset, GetAllLocationsChargerpowertype
-    ] = GetAllLocationsChargerpowertype.AC,
-    order_by: Union[Unset, GetAllLocationsOrderBy] = GetAllLocationsOrderBy.NAME,
-    descending: Union[Unset, bool] = UNSET,
-) -> Optional[Union[List["LocationDto"], LongshipError]]:
+    client: AuthenticatedClient | Client,
+    skip: int | Unset = UNSET,
+    take: int | Unset = UNSET,
+    search: str | Unset = UNSET,
+    organizationunitcode: str | Unset = UNSET,
+    accesstype: GetAllLocationsAccesstype | Unset = GetAllLocationsAccesstype.PUBLIC,
+    chargerpowertype: GetAllLocationsChargerpowertype | Unset = GetAllLocationsChargerpowertype.AC,
+    order_by: GetAllLocationsOrderBy | Unset = GetAllLocationsOrderBy.NAME,
+    descending: bool | Unset = UNSET,
+) -> LongshipError | list[LocationDto] | None:
     """Get a list of locations.
 
-     Get a paged list of locations, taken the filters into account.
+     This API version is deprecated. Please use v2.
 
     Args:
-        skip (Union[Unset, int]):
-        take (Union[Unset, int]):
-        search (Union[Unset, str]):
-        organizationunitcode (Union[Unset, str]):
-        accesstype (Union[Unset, GetAllLocationsAccesstype]):  Default:
+        skip (int | Unset):
+        take (int | Unset):
+        search (str | Unset):
+        organizationunitcode (str | Unset):
+        accesstype (GetAllLocationsAccesstype | Unset):  Default:
             GetAllLocationsAccesstype.PUBLIC.
-        chargerpowertype (Union[Unset, GetAllLocationsChargerpowertype]):  Default:
+        chargerpowertype (GetAllLocationsChargerpowertype | Unset):  Default:
             GetAllLocationsChargerpowertype.AC.
-        order_by (Union[Unset, GetAllLocationsOrderBy]):  Default: GetAllLocationsOrderBy.NAME.
-        descending (Union[Unset, bool]):
+        order_by (GetAllLocationsOrderBy | Unset):  Default: GetAllLocationsOrderBy.NAME.
+        descending (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[List['LocationDto'], LongshipError]
+        LongshipError | list[LocationDto]
     """
 
     return (

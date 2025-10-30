@@ -1,70 +1,67 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any, cast
 
 import httpx
 
-from ...client import AuthenticatedClient, Client
-from ...types import Response
 from ... import errors
-
+from ...client import AuthenticatedClient, Client
 from ...models.local_token_group_token_post_dto import LocalTokenGroupTokenPostDto
 from ...models.longship_error import LongshipError
+from ...types import Response
 
 
 def _get_kwargs(
     id: str,
     *,
     body: LocalTokenGroupTokenPostDto,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": "/v1/localtokengroups/{id}/token".format(
-            id=id,
-        ),
+        "url": f"/v1/localtokengroups/{id}/token",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, LongshipError]]:
-    if response.status_code == HTTPStatus.NOT_FOUND:
-        response_404 = LongshipError.from_dict(response.json())
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | LongshipError | None:
+    if response.status_code == 201:
+        response_201 = cast(Any, None)
+        return response_201
 
-        return response_404
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
+    if response.status_code == 401:
         response_401 = LongshipError.from_dict(response.json())
 
         return response_401
-    if response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-        response_500 = LongshipError.from_dict(response.json())
 
-        return response_500
-    if response.status_code == HTTPStatus.FORBIDDEN:
+    if response.status_code == 403:
         response_403 = LongshipError.from_dict(response.json())
 
         return response_403
-    if response.status_code == HTTPStatus.CREATED:
-        response_201 = cast(Any, None)
-        return response_201
+
+    if response.status_code == 404:
+        response_404 = LongshipError.from_dict(response.json())
+
+        return response_404
+
+    if response.status_code == 500:
+        response_500 = LongshipError.from_dict(response.json())
+
+        return response_500
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, LongshipError]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | LongshipError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -76,9 +73,9 @@ def _build_response(
 def sync_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: LocalTokenGroupTokenPostDto,
-) -> Response[Union[Any, LongshipError]]:
+) -> Response[Any | LongshipError]:
     """Creates a localtokengrouptoken.
 
      Creates a new localtokengrouptoken.
@@ -92,7 +89,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, LongshipError]]
+        Response[Any | LongshipError]
     """
 
     kwargs = _get_kwargs(
@@ -110,9 +107,9 @@ def sync_detailed(
 def sync(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: LocalTokenGroupTokenPostDto,
-) -> Optional[Union[Any, LongshipError]]:
+) -> Any | LongshipError | None:
     """Creates a localtokengrouptoken.
 
      Creates a new localtokengrouptoken.
@@ -126,7 +123,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, LongshipError]
+        Any | LongshipError
     """
 
     return sync_detailed(
@@ -139,9 +136,9 @@ def sync(
 async def asyncio_detailed(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: LocalTokenGroupTokenPostDto,
-) -> Response[Union[Any, LongshipError]]:
+) -> Response[Any | LongshipError]:
     """Creates a localtokengrouptoken.
 
      Creates a new localtokengrouptoken.
@@ -155,7 +152,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, LongshipError]]
+        Response[Any | LongshipError]
     """
 
     kwargs = _get_kwargs(
@@ -171,9 +168,9 @@ async def asyncio_detailed(
 async def asyncio(
     id: str,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: LocalTokenGroupTokenPostDto,
-) -> Optional[Union[Any, LongshipError]]:
+) -> Any | LongshipError | None:
     """Creates a localtokengrouptoken.
 
      Creates a new localtokengrouptoken.
@@ -187,7 +184,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, LongshipError]
+        Any | LongshipError
     """
 
     return (

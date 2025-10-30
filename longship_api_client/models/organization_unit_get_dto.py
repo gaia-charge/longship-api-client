@@ -1,19 +1,18 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
+from ..models.organization_unit_get_dto_ou_type import OrganizationUnitGetDtoOuType
 from ..types import UNSET, Unset
 
-from typing import Union
-
 if TYPE_CHECKING:
-    from ..models.organization_unit_financial_details_dto import (
-        OrganizationUnitFinancialDetailsDto,
-    )
+    from ..models.organization_unit_financial_details_dto import OrganizationUnitFinancialDetailsDto
 
 
 T = TypeVar("T", bound="OrganizationUnitGetDto")
@@ -25,57 +24,62 @@ class OrganizationUnitGetDto:
     Attributes:
         id (str):
         code (str):
-        parent_id (Union[Unset, str]):
-        name (Union[Unset, str]): The name of the ou.
-        external_reference (Union[Unset, str]): This property can be used to link this OU to another system.
-        grid_owner_reference (Union[Unset, str]): This property can be used to link this OU to a grid owner.
-        tenant_reference (Union[Unset, str]): This property can be used to link this OU to a tenant.
-        customer_reference (Union[Unset, str]): This property can be used to link this OU to a customer.
-        address (Union[Unset, str]):
-        state (Union[Unset, str]):
-        country (Union[Unset, str]):
-        city (Union[Unset, str]):
-        house_number (Union[Unset, str]):
-        postal_code (Union[Unset, str]):
-        hotline_phone_number (Union[Unset, str]):
-        company_email (Union[Unset, str]):
-        primary_contactperson (Union[Unset, str]):
-        primary_contactperson_email (Union[Unset, str]):
-        direct_payment_profile_id (Union[Unset, str]):
-        msp_ou_id (Union[Unset, str]): The ou id used for the "Msp Integration" feature.
-        msp_ou_name (Union[Unset, str]): The ou name used for the "Msp Integration" feature.
-        msp_ou_code (Union[Unset, str]): The ou code used for the "Msp Integration" feature.
-        msp_external_id (Union[Unset, str]): The externalId from the "Msp Integration" feature.
-        financial_details (Union[Unset, OrganizationUnitFinancialDetailsDto]):
+        parent_id (str | Unset):
+        name (str | Unset): The name of the ou.
+        ou_type (OrganizationUnitGetDtoOuType | Unset): This is the type of the OU: None(default), Company, Departement
+            or Reimbursee.
+        external_reference (str | Unset): This property can be used to link this OU to another system.
+        grid_owner_reference (str | Unset): This property can be used to link this OU to a grid owner.
+        tenant_reference (str | Unset): This property can be used to link this OU to a tenant.
+        customer_reference (str | Unset): This property can be used to link this OU to a customer.
+        address (str | Unset):
+        state (str | Unset):
+        country (str | Unset):
+        city (str | Unset):
+        house_number (str | Unset):
+        postal_code (str | Unset):
+        hotline_phone_number (str | Unset):
+        company_email (str | Unset):
+        primary_contactperson (str | Unset):
+        primary_contactperson_email (str | Unset):
+        direct_payment_profile_id (str | Unset):
+        msp_ou_id (str | Unset): The ou id used for the "Msp Integration" feature.
+        msp_ou_name (str | Unset): The ou name used for the "Msp Integration" feature.
+        msp_ou_code (str | Unset): The ou code used for the "Msp Integration" feature.
+        msp_external_id (str | Unset): The externalId from the "Msp Integration" feature.
+        financial_details (OrganizationUnitFinancialDetailsDto | Unset):
+        deleted (datetime.datetime | Unset):
     """
 
     id: str
     code: str
-    parent_id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    external_reference: Union[Unset, str] = UNSET
-    grid_owner_reference: Union[Unset, str] = UNSET
-    tenant_reference: Union[Unset, str] = UNSET
-    customer_reference: Union[Unset, str] = UNSET
-    address: Union[Unset, str] = UNSET
-    state: Union[Unset, str] = UNSET
-    country: Union[Unset, str] = UNSET
-    city: Union[Unset, str] = UNSET
-    house_number: Union[Unset, str] = UNSET
-    postal_code: Union[Unset, str] = UNSET
-    hotline_phone_number: Union[Unset, str] = UNSET
-    company_email: Union[Unset, str] = UNSET
-    primary_contactperson: Union[Unset, str] = UNSET
-    primary_contactperson_email: Union[Unset, str] = UNSET
-    direct_payment_profile_id: Union[Unset, str] = UNSET
-    msp_ou_id: Union[Unset, str] = UNSET
-    msp_ou_name: Union[Unset, str] = UNSET
-    msp_ou_code: Union[Unset, str] = UNSET
-    msp_external_id: Union[Unset, str] = UNSET
-    financial_details: Union[Unset, "OrganizationUnitFinancialDetailsDto"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    parent_id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    ou_type: OrganizationUnitGetDtoOuType | Unset = UNSET
+    external_reference: str | Unset = UNSET
+    grid_owner_reference: str | Unset = UNSET
+    tenant_reference: str | Unset = UNSET
+    customer_reference: str | Unset = UNSET
+    address: str | Unset = UNSET
+    state: str | Unset = UNSET
+    country: str | Unset = UNSET
+    city: str | Unset = UNSET
+    house_number: str | Unset = UNSET
+    postal_code: str | Unset = UNSET
+    hotline_phone_number: str | Unset = UNSET
+    company_email: str | Unset = UNSET
+    primary_contactperson: str | Unset = UNSET
+    primary_contactperson_email: str | Unset = UNSET
+    direct_payment_profile_id: str | Unset = UNSET
+    msp_ou_id: str | Unset = UNSET
+    msp_ou_name: str | Unset = UNSET
+    msp_ou_code: str | Unset = UNSET
+    msp_external_id: str | Unset = UNSET
+    financial_details: OrganizationUnitFinancialDetailsDto | Unset = UNSET
+    deleted: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         code = self.code
@@ -83,6 +87,10 @@ class OrganizationUnitGetDto:
         parent_id = self.parent_id
 
         name = self.name
+
+        ou_type: str | Unset = UNSET
+        if not isinstance(self.ou_type, Unset):
+            ou_type = self.ou_type.value
 
         external_reference = self.external_reference
 
@@ -122,11 +130,15 @@ class OrganizationUnitGetDto:
 
         msp_external_id = self.msp_external_id
 
-        financial_details: Union[Unset, Dict[str, Any]] = UNSET
+        financial_details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.financial_details, Unset):
             financial_details = self.financial_details.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        deleted: str | Unset = UNSET
+        if not isinstance(self.deleted, Unset):
+            deleted = self.deleted.isoformat()
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -138,6 +150,8 @@ class OrganizationUnitGetDto:
             field_dict["parentId"] = parent_id
         if name is not UNSET:
             field_dict["name"] = name
+        if ou_type is not UNSET:
+            field_dict["ouType"] = ou_type
         if external_reference is not UNSET:
             field_dict["externalReference"] = external_reference
         if grid_owner_reference is not UNSET:
@@ -178,16 +192,16 @@ class OrganizationUnitGetDto:
             field_dict["mspExternalId"] = msp_external_id
         if financial_details is not UNSET:
             field_dict["financialDetails"] = financial_details
+        if deleted is not UNSET:
+            field_dict["deleted"] = deleted
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        from ..models.organization_unit_financial_details_dto import (
-            OrganizationUnitFinancialDetailsDto,
-        )
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.organization_unit_financial_details_dto import OrganizationUnitFinancialDetailsDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id")
 
         code = d.pop("code")
@@ -195,6 +209,13 @@ class OrganizationUnitGetDto:
         parent_id = d.pop("parentId", UNSET)
 
         name = d.pop("name", UNSET)
+
+        _ou_type = d.pop("ouType", UNSET)
+        ou_type: OrganizationUnitGetDtoOuType | Unset
+        if isinstance(_ou_type, Unset):
+            ou_type = UNSET
+        else:
+            ou_type = OrganizationUnitGetDtoOuType(_ou_type)
 
         external_reference = d.pop("externalReference", UNSET)
 
@@ -235,19 +256,25 @@ class OrganizationUnitGetDto:
         msp_external_id = d.pop("mspExternalId", UNSET)
 
         _financial_details = d.pop("financialDetails", UNSET)
-        financial_details: Union[Unset, OrganizationUnitFinancialDetailsDto]
-        if isinstance(_financial_details, Unset) or _financial_details is None:
+        financial_details: OrganizationUnitFinancialDetailsDto | Unset
+        if isinstance(_financial_details, Unset):
             financial_details = UNSET
         else:
-            financial_details = OrganizationUnitFinancialDetailsDto.from_dict(
-                _financial_details
-            )
+            financial_details = OrganizationUnitFinancialDetailsDto.from_dict(_financial_details)
+
+        _deleted = d.pop("deleted", UNSET)
+        deleted: datetime.datetime | Unset
+        if isinstance(_deleted, Unset):
+            deleted = UNSET
+        else:
+            deleted = isoparse(_deleted)
 
         organization_unit_get_dto = cls(
             id=id,
             code=code,
             parent_id=parent_id,
             name=name,
+            ou_type=ou_type,
             external_reference=external_reference,
             grid_owner_reference=grid_owner_reference,
             tenant_reference=tenant_reference,
@@ -268,13 +295,14 @@ class OrganizationUnitGetDto:
             msp_ou_code=msp_ou_code,
             msp_external_id=msp_external_id,
             financial_details=financial_details,
+            deleted=deleted,
         )
 
         organization_unit_get_dto.additional_properties = d
         return organization_unit_get_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

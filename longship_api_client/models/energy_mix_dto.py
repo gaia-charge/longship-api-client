@@ -1,14 +1,12 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
 
 if TYPE_CHECKING:
     from ..models.energy_source_dto import EnergySourceDto
@@ -22,34 +20,34 @@ T = TypeVar("T", bound="EnergyMixDto")
 class EnergyMixDto:
     """
     Attributes:
-        is_green_energy (Union[Unset, bool]):
-        energy_sources (Union[Unset, List['EnergySourceDto']]):
-        environ_impact (Union[Unset, List['EnvironmentalImpactDto']]):
+        is_green_energy (bool | Unset):
+        energy_sources (list[EnergySourceDto] | Unset):
+        environ_impact (list[EnvironmentalImpactDto] | Unset):
     """
 
-    is_green_energy: Union[Unset, bool] = UNSET
-    energy_sources: Union[Unset, List["EnergySourceDto"]] = UNSET
-    environ_impact: Union[Unset, List["EnvironmentalImpactDto"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    is_green_energy: bool | Unset = UNSET
+    energy_sources: list[EnergySourceDto] | Unset = UNSET
+    environ_impact: list[EnvironmentalImpactDto] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         is_green_energy = self.is_green_energy
 
-        energy_sources: Union[Unset, List[Dict[str, Any]]] = UNSET
+        energy_sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.energy_sources, Unset):
             energy_sources = []
             for energy_sources_item_data in self.energy_sources:
                 energy_sources_item = energy_sources_item_data.to_dict()
                 energy_sources.append(energy_sources_item)
 
-        environ_impact: Union[Unset, List[Dict[str, Any]]] = UNSET
+        environ_impact: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.environ_impact, Unset):
             environ_impact = []
             for environ_impact_item_data in self.environ_impact:
                 environ_impact_item = environ_impact_item_data.to_dict()
                 environ_impact.append(environ_impact_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if is_green_energy is not UNSET:
@@ -62,11 +60,11 @@ class EnergyMixDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.energy_source_dto import EnergySourceDto
         from ..models.environmental_impact_dto import EnvironmentalImpactDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         is_green_energy = d.pop("is_green_energy", UNSET)
 
         energy_sources = []
@@ -79,9 +77,7 @@ class EnergyMixDto:
         environ_impact = []
         _environ_impact = d.pop("environ_impact", UNSET)
         for environ_impact_item_data in _environ_impact or []:
-            environ_impact_item = EnvironmentalImpactDto.from_dict(
-                environ_impact_item_data
-            )
+            environ_impact_item = EnvironmentalImpactDto.from_dict(environ_impact_item_data)
 
             environ_impact.append(environ_impact_item)
 
@@ -95,7 +91,7 @@ class EnergyMixDto:
         return energy_mix_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

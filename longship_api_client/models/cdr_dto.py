@@ -1,18 +1,17 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
+from dateutil.parser import isoparse
 
 from ..models.cdr_dto_approval_status import CdrDtoApprovalStatus
-from dateutil.parser import isoparse
 from ..models.cdr_dto_financial_type import CdrDtoFinancialType
-import datetime
-from typing import Union
+from ..models.cdr_dto_reimbursement_type import CdrDtoReimbursementType
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.cdr_location_dto import CdrLocationDto
@@ -28,73 +27,75 @@ T = TypeVar("T", bound="CdrDto")
 class CdrDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        tenant_id (Union[Unset, str]):
-        charge_point_id (Union[Unset, str]):
-        connector_id (Union[Unset, int]):
-        cdr_location (Union[Unset, CdrLocationDto]):
-        start_datetime (Union[Unset, datetime.datetime]):
-        end_date_time (Union[Unset, datetime.datetime]):
-        session_id (Union[Unset, str]):
-        token (Union[Unset, str]):
-        started_by_info (Union[Unset, CdrStartedByInfoDto]):
-        total_energy_in_kwh (Union[Unset, float]):
-        total_time_in_hours (Union[Unset, float]):
-        charging_periods (Union[Unset, List['ChargingPeriodDto']]):
-        total_price (Union[Unset, float]):
-        created (Union[Unset, datetime.datetime]):
-        last_updated (Union[Unset, datetime.datetime]):
-        ou (Union[Unset, str]):
-        ou_id (Union[Unset, str]):
-        ou_name (Union[Unset, str]):
-        tariff_id (Union[Unset, str]):
-        tariff_name (Union[Unset, str]):
-        start_tariff (Union[Unset, float]):
-        tariff_price (Union[Unset, float]):
-        charging_time_tariff (Union[Unset, float]):
-        parking_time_tariff (Union[Unset, float]):
-        price_info (Union[Unset, PriceInfoDto]):
-        local_start_date_time (Union[Unset, datetime.datetime]):
-        local_end_date_time (Union[Unset, datetime.datetime]):
-        approval_status (Union[Unset, CdrDtoApprovalStatus]):  Default: CdrDtoApprovalStatus.APPROVED.
-        financial_type (Union[Unset, CdrDtoFinancialType]):  Default: CdrDtoFinancialType.DEBIT.
-        debit_cdr_id (Union[Unset, str]):
+        id (str | Unset):
+        tenant_id (str | Unset):
+        charge_point_id (str | Unset):
+        connector_id (int | Unset):
+        cdr_location (CdrLocationDto | Unset):
+        start_datetime (datetime.datetime | Unset):
+        end_date_time (datetime.datetime | Unset):
+        session_id (str | Unset):
+        token (str | Unset):
+        started_by_info (CdrStartedByInfoDto | Unset):
+        total_energy_in_kwh (float | Unset):
+        total_time_in_hours (float | Unset):
+        charging_periods (list[ChargingPeriodDto] | Unset):
+        total_price (float | Unset):
+        created (datetime.datetime | Unset):
+        last_updated (datetime.datetime | Unset):
+        ou (str | Unset):
+        ou_id (str | Unset):
+        ou_name (str | Unset):
+        tariff_id (str | Unset):
+        tariff_name (str | Unset):
+        start_tariff (float | Unset):
+        tariff_price (float | Unset):
+        charging_time_tariff (float | Unset):
+        parking_time_tariff (float | Unset):
+        price_info (PriceInfoDto | Unset):
+        local_start_date_time (datetime.datetime | Unset):
+        local_end_date_time (datetime.datetime | Unset):
+        approval_status (CdrDtoApprovalStatus | Unset):  Default: CdrDtoApprovalStatus.APPROVED.
+        financial_type (CdrDtoFinancialType | Unset):  Default: CdrDtoFinancialType.DEBIT.
+        debit_cdr_id (str | Unset):
+        reimbursement_type (CdrDtoReimbursementType | Unset):  Default: CdrDtoReimbursementType.ORGANIZATIONUNIT.
     """
 
-    id: Union[Unset, str] = UNSET
-    tenant_id: Union[Unset, str] = UNSET
-    charge_point_id: Union[Unset, str] = UNSET
-    connector_id: Union[Unset, int] = UNSET
-    cdr_location: Union[Unset, "CdrLocationDto"] = UNSET
-    start_datetime: Union[Unset, datetime.datetime] = UNSET
-    end_date_time: Union[Unset, datetime.datetime] = UNSET
-    session_id: Union[Unset, str] = UNSET
-    token: Union[Unset, str] = UNSET
-    started_by_info: Union[Unset, "CdrStartedByInfoDto"] = UNSET
-    total_energy_in_kwh: Union[Unset, float] = UNSET
-    total_time_in_hours: Union[Unset, float] = UNSET
-    charging_periods: Union[Unset, List["ChargingPeriodDto"]] = UNSET
-    total_price: Union[Unset, float] = UNSET
-    created: Union[Unset, datetime.datetime] = UNSET
-    last_updated: Union[Unset, datetime.datetime] = UNSET
-    ou: Union[Unset, str] = UNSET
-    ou_id: Union[Unset, str] = UNSET
-    ou_name: Union[Unset, str] = UNSET
-    tariff_id: Union[Unset, str] = UNSET
-    tariff_name: Union[Unset, str] = UNSET
-    start_tariff: Union[Unset, float] = UNSET
-    tariff_price: Union[Unset, float] = UNSET
-    charging_time_tariff: Union[Unset, float] = UNSET
-    parking_time_tariff: Union[Unset, float] = UNSET
-    price_info: Union[Unset, "PriceInfoDto"] = UNSET
-    local_start_date_time: Union[Unset, datetime.datetime] = UNSET
-    local_end_date_time: Union[Unset, datetime.datetime] = UNSET
-    approval_status: Union[Unset, CdrDtoApprovalStatus] = CdrDtoApprovalStatus.APPROVED
-    financial_type: Union[Unset, CdrDtoFinancialType] = CdrDtoFinancialType.DEBIT
-    debit_cdr_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    tenant_id: str | Unset = UNSET
+    charge_point_id: str | Unset = UNSET
+    connector_id: int | Unset = UNSET
+    cdr_location: CdrLocationDto | Unset = UNSET
+    start_datetime: datetime.datetime | Unset = UNSET
+    end_date_time: datetime.datetime | Unset = UNSET
+    session_id: str | Unset = UNSET
+    token: str | Unset = UNSET
+    started_by_info: CdrStartedByInfoDto | Unset = UNSET
+    total_energy_in_kwh: float | Unset = UNSET
+    total_time_in_hours: float | Unset = UNSET
+    charging_periods: list[ChargingPeriodDto] | Unset = UNSET
+    total_price: float | Unset = UNSET
+    created: datetime.datetime | Unset = UNSET
+    last_updated: datetime.datetime | Unset = UNSET
+    ou: str | Unset = UNSET
+    ou_id: str | Unset = UNSET
+    ou_name: str | Unset = UNSET
+    tariff_id: str | Unset = UNSET
+    tariff_name: str | Unset = UNSET
+    start_tariff: float | Unset = UNSET
+    tariff_price: float | Unset = UNSET
+    charging_time_tariff: float | Unset = UNSET
+    parking_time_tariff: float | Unset = UNSET
+    price_info: PriceInfoDto | Unset = UNSET
+    local_start_date_time: datetime.datetime | Unset = UNSET
+    local_end_date_time: datetime.datetime | Unset = UNSET
+    approval_status: CdrDtoApprovalStatus | Unset = CdrDtoApprovalStatus.APPROVED
+    financial_type: CdrDtoFinancialType | Unset = CdrDtoFinancialType.DEBIT
+    debit_cdr_id: str | Unset = UNSET
+    reimbursement_type: CdrDtoReimbursementType | Unset = CdrDtoReimbursementType.ORGANIZATIONUNIT
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         tenant_id = self.tenant_id
@@ -103,15 +104,15 @@ class CdrDto:
 
         connector_id = self.connector_id
 
-        cdr_location: Union[Unset, Dict[str, Any]] = UNSET
+        cdr_location: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cdr_location, Unset):
             cdr_location = self.cdr_location.to_dict()
 
-        start_datetime: Union[Unset, str] = UNSET
+        start_datetime: str | Unset = UNSET
         if not isinstance(self.start_datetime, Unset):
             start_datetime = self.start_datetime.isoformat()
 
-        end_date_time: Union[Unset, str] = UNSET
+        end_date_time: str | Unset = UNSET
         if not isinstance(self.end_date_time, Unset):
             end_date_time = self.end_date_time.isoformat()
 
@@ -119,7 +120,7 @@ class CdrDto:
 
         token = self.token
 
-        started_by_info: Union[Unset, Dict[str, Any]] = UNSET
+        started_by_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.started_by_info, Unset):
             started_by_info = self.started_by_info.to_dict()
 
@@ -127,7 +128,7 @@ class CdrDto:
 
         total_time_in_hours = self.total_time_in_hours
 
-        charging_periods: Union[Unset, List[Dict[str, Any]]] = UNSET
+        charging_periods: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.charging_periods, Unset):
             charging_periods = []
             for charging_periods_item_data in self.charging_periods:
@@ -136,11 +137,11 @@ class CdrDto:
 
         total_price = self.total_price
 
-        created: Union[Unset, str] = UNSET
+        created: str | Unset = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
 
-        last_updated: Union[Unset, str] = UNSET
+        last_updated: str | Unset = UNSET
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
@@ -162,29 +163,33 @@ class CdrDto:
 
         parking_time_tariff = self.parking_time_tariff
 
-        price_info: Union[Unset, Dict[str, Any]] = UNSET
+        price_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.price_info, Unset):
             price_info = self.price_info.to_dict()
 
-        local_start_date_time: Union[Unset, str] = UNSET
+        local_start_date_time: str | Unset = UNSET
         if not isinstance(self.local_start_date_time, Unset):
             local_start_date_time = self.local_start_date_time.isoformat()
 
-        local_end_date_time: Union[Unset, str] = UNSET
+        local_end_date_time: str | Unset = UNSET
         if not isinstance(self.local_end_date_time, Unset):
             local_end_date_time = self.local_end_date_time.isoformat()
 
-        approval_status: Union[Unset, str] = UNSET
+        approval_status: str | Unset = UNSET
         if not isinstance(self.approval_status, Unset):
             approval_status = self.approval_status.value
 
-        financial_type: Union[Unset, str] = UNSET
+        financial_type: str | Unset = UNSET
         if not isinstance(self.financial_type, Unset):
             financial_type = self.financial_type.value
 
         debit_cdr_id = self.debit_cdr_id
 
-        field_dict: Dict[str, Any] = {}
+        reimbursement_type: str | Unset = UNSET
+        if not isinstance(self.reimbursement_type, Unset):
+            reimbursement_type = self.reimbursement_type.value
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -249,17 +254,19 @@ class CdrDto:
             field_dict["financialType"] = financial_type
         if debit_cdr_id is not UNSET:
             field_dict["debitCdrId"] = debit_cdr_id
+        if reimbursement_type is not UNSET:
+            field_dict["reimbursementType"] = reimbursement_type
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.cdr_location_dto import CdrLocationDto
         from ..models.cdr_started_by_info_dto import CdrStartedByInfoDto
         from ..models.charging_period_dto import ChargingPeriodDto
         from ..models.price_info_dto import PriceInfoDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         tenant_id = d.pop("tenantId", UNSET)
@@ -269,22 +276,22 @@ class CdrDto:
         connector_id = d.pop("connectorId", UNSET)
 
         _cdr_location = d.pop("cdrLocation", UNSET)
-        cdr_location: Union[Unset, CdrLocationDto]
-        if isinstance(_cdr_location, Unset) or _cdr_location is None:
+        cdr_location: CdrLocationDto | Unset
+        if isinstance(_cdr_location, Unset):
             cdr_location = UNSET
         else:
             cdr_location = CdrLocationDto.from_dict(_cdr_location)
 
         _start_datetime = d.pop("startDatetime", UNSET)
-        start_datetime: Union[Unset, datetime.datetime]
-        if isinstance(_start_datetime, Unset) or _start_datetime is None:
+        start_datetime: datetime.datetime | Unset
+        if isinstance(_start_datetime, Unset):
             start_datetime = UNSET
         else:
             start_datetime = isoparse(_start_datetime)
 
         _end_date_time = d.pop("endDateTime", UNSET)
-        end_date_time: Union[Unset, datetime.datetime]
-        if isinstance(_end_date_time, Unset) or _end_date_time is None:
+        end_date_time: datetime.datetime | Unset
+        if isinstance(_end_date_time, Unset):
             end_date_time = UNSET
         else:
             end_date_time = isoparse(_end_date_time)
@@ -294,8 +301,8 @@ class CdrDto:
         token = d.pop("token", UNSET)
 
         _started_by_info = d.pop("startedByInfo", UNSET)
-        started_by_info: Union[Unset, CdrStartedByInfoDto]
-        if isinstance(_started_by_info, Unset) or _started_by_info is None:
+        started_by_info: CdrStartedByInfoDto | Unset
+        if isinstance(_started_by_info, Unset):
             started_by_info = UNSET
         else:
             started_by_info = CdrStartedByInfoDto.from_dict(_started_by_info)
@@ -307,24 +314,22 @@ class CdrDto:
         charging_periods = []
         _charging_periods = d.pop("chargingPeriods", UNSET)
         for charging_periods_item_data in _charging_periods or []:
-            charging_periods_item = ChargingPeriodDto.from_dict(
-                charging_periods_item_data
-            )
+            charging_periods_item = ChargingPeriodDto.from_dict(charging_periods_item_data)
 
             charging_periods.append(charging_periods_item)
 
         total_price = d.pop("totalPrice", UNSET)
 
         _created = d.pop("created", UNSET)
-        created: Union[Unset, datetime.datetime]
-        if isinstance(_created, Unset) or _created is None:
+        created: datetime.datetime | Unset
+        if isinstance(_created, Unset):
             created = UNSET
         else:
             created = isoparse(_created)
 
         _last_updated = d.pop("lastUpdated", UNSET)
-        last_updated: Union[Unset, datetime.datetime]
-        if isinstance(_last_updated, Unset) or _last_updated is None:
+        last_updated: datetime.datetime | Unset
+        if isinstance(_last_updated, Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
@@ -348,41 +353,48 @@ class CdrDto:
         parking_time_tariff = d.pop("parkingTimeTariff", UNSET)
 
         _price_info = d.pop("priceInfo", UNSET)
-        price_info: Union[Unset, PriceInfoDto]
-        if isinstance(_price_info, Unset) or _price_info is None:
+        price_info: PriceInfoDto | Unset
+        if isinstance(_price_info, Unset):
             price_info = UNSET
         else:
             price_info = PriceInfoDto.from_dict(_price_info)
 
         _local_start_date_time = d.pop("localStartDateTime", UNSET)
-        local_start_date_time: Union[Unset, datetime.datetime]
-        if isinstance(_local_start_date_time, Unset) or _local_start_date_time is None:
+        local_start_date_time: datetime.datetime | Unset
+        if isinstance(_local_start_date_time, Unset):
             local_start_date_time = UNSET
         else:
             local_start_date_time = isoparse(_local_start_date_time)
 
         _local_end_date_time = d.pop("localEndDateTime", UNSET)
-        local_end_date_time: Union[Unset, datetime.datetime]
-        if isinstance(_local_end_date_time, Unset) or _local_end_date_time is None:
+        local_end_date_time: datetime.datetime | Unset
+        if isinstance(_local_end_date_time, Unset):
             local_end_date_time = UNSET
         else:
             local_end_date_time = isoparse(_local_end_date_time)
 
         _approval_status = d.pop("approvalStatus", UNSET)
-        approval_status: Union[Unset, CdrDtoApprovalStatus]
-        if isinstance(_approval_status, Unset) or _approval_status is None:
+        approval_status: CdrDtoApprovalStatus | Unset
+        if isinstance(_approval_status, Unset):
             approval_status = UNSET
         else:
             approval_status = CdrDtoApprovalStatus(_approval_status)
 
         _financial_type = d.pop("financialType", UNSET)
-        financial_type: Union[Unset, CdrDtoFinancialType]
-        if isinstance(_financial_type, Unset) or _financial_type is None:
+        financial_type: CdrDtoFinancialType | Unset
+        if isinstance(_financial_type, Unset):
             financial_type = UNSET
         else:
             financial_type = CdrDtoFinancialType(_financial_type)
 
         debit_cdr_id = d.pop("debitCdrId", UNSET)
+
+        _reimbursement_type = d.pop("reimbursementType", UNSET)
+        reimbursement_type: CdrDtoReimbursementType | Unset
+        if isinstance(_reimbursement_type, Unset):
+            reimbursement_type = UNSET
+        else:
+            reimbursement_type = CdrDtoReimbursementType(_reimbursement_type)
 
         cdr_dto = cls(
             id=id,
@@ -416,13 +428,14 @@ class CdrDto:
             approval_status=approval_status,
             financial_type=financial_type,
             debit_cdr_id=debit_cdr_id,
+            reimbursement_type=reimbursement_type,
         )
 
         cdr_dto.additional_properties = d
         return cdr_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

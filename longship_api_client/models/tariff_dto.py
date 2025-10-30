@@ -1,22 +1,23 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
+from ..models.tariff_dto_reimburse_type import TariffDtoReimburseType
+from ..models.tariff_dto_tariff_type import TariffDtoTariffType
+from ..models.tariff_dto_usage_type import TariffDtoUsageType
 from ..types import UNSET, Unset
 
-from ..models.tariff_dto_tariff_type import TariffDtoTariffType
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
-from ..models.tariff_dto_usage_type import TariffDtoUsageType
-
 if TYPE_CHECKING:
-    from ..models.tariff_price_dto import TariffPriceDto
+    from ..models.pricing_element import PricingElement
     from ..models.private_emp_tariff_dto import PrivateEmpTariffDto
+    from ..models.reimburse_token import ReimburseToken
+    from ..models.tariff_price_dto import TariffPriceDto
     from ..models.tariff_restriction import TariffRestriction
 
 
@@ -28,68 +29,82 @@ class TariffDto:
     """
     Attributes:
         tenant_id (str):
-        id (Union[Unset, str]):
-        ocpi_id (Union[Unset, str]):
-        hubject_id (Union[Unset, str]):
-        name (Union[Unset, str]):
-        start_tariff (Union[Unset, float]):
-        price (Union[Unset, float]):
-        price_incl_vat (Union[Unset, float]):
-        currency (Union[Unset, str]):
-        last_updated (Union[Unset, datetime.datetime]):
-        usage_type (Union[Unset, TariffDtoUsageType]):  Default: TariffDtoUsageType.SELL.
-        tariff_type (Union[Unset, TariffDtoTariffType]):  Default: TariffDtoTariffType.AD_HOC_PAYMENT.
-        vat (Union[Unset, float]):
-        is_vat_relevant (Union[Unset, bool]):
-        country_code (Union[Unset, str]):
-        party_id (Union[Unset, str]):
-        location_id (Union[Unset, str]):
-        is_private_emp_tariff (Union[Unset, bool]):
-        private_emp_tariff (Union[Unset, PrivateEmpTariffDto]):
-        parking_tariff (Union[Unset, float]):
-        parking_step_size_in_minutes (Union[Unset, int]):
-        parking_grace_period_in_minutes (Union[Unset, int]):
-        parking_tariff_restrictions (Union[Unset, List['TariffRestriction']]):
-        time_tariff (Union[Unset, float]):
-        time_step_size_in_minutes (Union[Unset, int]):
-        time_grace_period_in_minutes (Union[Unset, int]):
-        price_history (Union[Unset, List['TariffPriceDto']]):
-        external_reference (Union[Unset, str]):
-        deleted (Union[Unset, datetime.datetime]):
+        id (str | Unset):
+        ocpi_id (str | Unset):
+        hubject_id (str | Unset):
+        name (str | Unset):
+        start_tariff (float | Unset):
+        price (float | Unset):
+        price_incl_vat (float | Unset):
+        currency (str | Unset):
+        last_updated (datetime.datetime | Unset):
+        usage_type (TariffDtoUsageType | Unset):  Default: TariffDtoUsageType.SELL.
+        tariff_type (TariffDtoTariffType | Unset):  Default: TariffDtoTariffType.REGULAR.
+        vat (float | Unset):
+        is_vat_relevant (bool | Unset):
+        country_code (str | Unset):
+        party_id (str | Unset):
+        location_id (str | Unset):
+        is_private_emp_tariff (bool | Unset):
+        private_emp_tariff (PrivateEmpTariffDto | Unset):
+        parking_tariff (float | Unset):
+        parking_step_size_in_minutes (int | Unset):
+        parking_grace_period_in_minutes (int | Unset):
+        parking_tariff_restrictions (list[TariffRestriction] | Unset):
+        parking_always_active_after_in_minutes (int | Unset):
+        time_tariff (float | Unset):
+        time_step_size_in_minutes (int | Unset):
+        time_grace_period_in_minutes (int | Unset):
+        price_history (list[TariffPriceDto] | Unset):
+        external_reference (str | Unset):
+        deleted (datetime.datetime | Unset):
+        reimburse_type (TariffDtoReimburseType | Unset):  Default: TariffDtoReimburseType.ORGANIZATIONUNIT.
+        reimburse_tokens (list[ReimburseToken] | Unset):
+        ou (str | Unset):
+        ou_id (str | Unset):
+        ou_name (str | Unset):
+        pricing_elements (list[PricingElement] | Unset):
     """
 
     tenant_id: str
-    id: Union[Unset, str] = UNSET
-    ocpi_id: Union[Unset, str] = UNSET
-    hubject_id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    start_tariff: Union[Unset, float] = UNSET
-    price: Union[Unset, float] = UNSET
-    price_incl_vat: Union[Unset, float] = UNSET
-    currency: Union[Unset, str] = UNSET
-    last_updated: Union[Unset, datetime.datetime] = UNSET
-    usage_type: Union[Unset, TariffDtoUsageType] = TariffDtoUsageType.SELL
-    tariff_type: Union[Unset, TariffDtoTariffType] = TariffDtoTariffType.AD_HOC_PAYMENT
-    vat: Union[Unset, float] = UNSET
-    is_vat_relevant: Union[Unset, bool] = UNSET
-    country_code: Union[Unset, str] = UNSET
-    party_id: Union[Unset, str] = UNSET
-    location_id: Union[Unset, str] = UNSET
-    is_private_emp_tariff: Union[Unset, bool] = UNSET
-    private_emp_tariff: Union[Unset, "PrivateEmpTariffDto"] = UNSET
-    parking_tariff: Union[Unset, float] = UNSET
-    parking_step_size_in_minutes: Union[Unset, int] = UNSET
-    parking_grace_period_in_minutes: Union[Unset, int] = UNSET
-    parking_tariff_restrictions: Union[Unset, List["TariffRestriction"]] = UNSET
-    time_tariff: Union[Unset, float] = UNSET
-    time_step_size_in_minutes: Union[Unset, int] = UNSET
-    time_grace_period_in_minutes: Union[Unset, int] = UNSET
-    price_history: Union[Unset, List["TariffPriceDto"]] = UNSET
-    external_reference: Union[Unset, str] = UNSET
-    deleted: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    ocpi_id: str | Unset = UNSET
+    hubject_id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    start_tariff: float | Unset = UNSET
+    price: float | Unset = UNSET
+    price_incl_vat: float | Unset = UNSET
+    currency: str | Unset = UNSET
+    last_updated: datetime.datetime | Unset = UNSET
+    usage_type: TariffDtoUsageType | Unset = TariffDtoUsageType.SELL
+    tariff_type: TariffDtoTariffType | Unset = TariffDtoTariffType.REGULAR
+    vat: float | Unset = UNSET
+    is_vat_relevant: bool | Unset = UNSET
+    country_code: str | Unset = UNSET
+    party_id: str | Unset = UNSET
+    location_id: str | Unset = UNSET
+    is_private_emp_tariff: bool | Unset = UNSET
+    private_emp_tariff: PrivateEmpTariffDto | Unset = UNSET
+    parking_tariff: float | Unset = UNSET
+    parking_step_size_in_minutes: int | Unset = UNSET
+    parking_grace_period_in_minutes: int | Unset = UNSET
+    parking_tariff_restrictions: list[TariffRestriction] | Unset = UNSET
+    parking_always_active_after_in_minutes: int | Unset = UNSET
+    time_tariff: float | Unset = UNSET
+    time_step_size_in_minutes: int | Unset = UNSET
+    time_grace_period_in_minutes: int | Unset = UNSET
+    price_history: list[TariffPriceDto] | Unset = UNSET
+    external_reference: str | Unset = UNSET
+    deleted: datetime.datetime | Unset = UNSET
+    reimburse_type: TariffDtoReimburseType | Unset = TariffDtoReimburseType.ORGANIZATIONUNIT
+    reimburse_tokens: list[ReimburseToken] | Unset = UNSET
+    ou: str | Unset = UNSET
+    ou_id: str | Unset = UNSET
+    ou_name: str | Unset = UNSET
+    pricing_elements: list[PricingElement] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         tenant_id = self.tenant_id
 
         id = self.id
@@ -108,15 +123,15 @@ class TariffDto:
 
         currency = self.currency
 
-        last_updated: Union[Unset, str] = UNSET
+        last_updated: str | Unset = UNSET
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
-        usage_type: Union[Unset, str] = UNSET
+        usage_type: str | Unset = UNSET
         if not isinstance(self.usage_type, Unset):
             usage_type = self.usage_type.value
 
-        tariff_type: Union[Unset, str] = UNSET
+        tariff_type: str | Unset = UNSET
         if not isinstance(self.tariff_type, Unset):
             tariff_type = self.tariff_type.value
 
@@ -132,7 +147,7 @@ class TariffDto:
 
         is_private_emp_tariff = self.is_private_emp_tariff
 
-        private_emp_tariff: Union[Unset, Dict[str, Any]] = UNSET
+        private_emp_tariff: dict[str, Any] | Unset = UNSET
         if not isinstance(self.private_emp_tariff, Unset):
             private_emp_tariff = self.private_emp_tariff.to_dict()
 
@@ -142,16 +157,14 @@ class TariffDto:
 
         parking_grace_period_in_minutes = self.parking_grace_period_in_minutes
 
-        parking_tariff_restrictions: Union[Unset, List[Dict[str, Any]]] = UNSET
+        parking_tariff_restrictions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.parking_tariff_restrictions, Unset):
             parking_tariff_restrictions = []
-            for (
-                parking_tariff_restrictions_item_data
-            ) in self.parking_tariff_restrictions:
-                parking_tariff_restrictions_item = (
-                    parking_tariff_restrictions_item_data.to_dict()
-                )
+            for parking_tariff_restrictions_item_data in self.parking_tariff_restrictions:
+                parking_tariff_restrictions_item = parking_tariff_restrictions_item_data.to_dict()
                 parking_tariff_restrictions.append(parking_tariff_restrictions_item)
+
+        parking_always_active_after_in_minutes = self.parking_always_active_after_in_minutes
 
         time_tariff = self.time_tariff
 
@@ -159,7 +172,7 @@ class TariffDto:
 
         time_grace_period_in_minutes = self.time_grace_period_in_minutes
 
-        price_history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        price_history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.price_history, Unset):
             price_history = []
             for price_history_item_data in self.price_history:
@@ -168,11 +181,35 @@ class TariffDto:
 
         external_reference = self.external_reference
 
-        deleted: Union[Unset, str] = UNSET
+        deleted: str | Unset = UNSET
         if not isinstance(self.deleted, Unset):
             deleted = self.deleted.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        reimburse_type: str | Unset = UNSET
+        if not isinstance(self.reimburse_type, Unset):
+            reimburse_type = self.reimburse_type.value
+
+        reimburse_tokens: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.reimburse_tokens, Unset):
+            reimburse_tokens = []
+            for reimburse_tokens_item_data in self.reimburse_tokens:
+                reimburse_tokens_item = reimburse_tokens_item_data.to_dict()
+                reimburse_tokens.append(reimburse_tokens_item)
+
+        ou = self.ou
+
+        ou_id = self.ou_id
+
+        ou_name = self.ou_name
+
+        pricing_elements: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.pricing_elements, Unset):
+            pricing_elements = []
+            for pricing_elements_item_data in self.pricing_elements:
+                pricing_elements_item = pricing_elements_item_data.to_dict()
+                pricing_elements.append(pricing_elements_item)
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -223,6 +260,8 @@ class TariffDto:
             field_dict["parkingGracePeriodInMinutes"] = parking_grace_period_in_minutes
         if parking_tariff_restrictions is not UNSET:
             field_dict["parkingTariffRestrictions"] = parking_tariff_restrictions
+        if parking_always_active_after_in_minutes is not UNSET:
+            field_dict["parkingAlwaysActiveAfterInMinutes"] = parking_always_active_after_in_minutes
         if time_tariff is not UNSET:
             field_dict["timeTariff"] = time_tariff
         if time_step_size_in_minutes is not UNSET:
@@ -235,16 +274,30 @@ class TariffDto:
             field_dict["externalReference"] = external_reference
         if deleted is not UNSET:
             field_dict["deleted"] = deleted
+        if reimburse_type is not UNSET:
+            field_dict["reimburseType"] = reimburse_type
+        if reimburse_tokens is not UNSET:
+            field_dict["reimburseTokens"] = reimburse_tokens
+        if ou is not UNSET:
+            field_dict["ou"] = ou
+        if ou_id is not UNSET:
+            field_dict["ouId"] = ou_id
+        if ou_name is not UNSET:
+            field_dict["ouName"] = ou_name
+        if pricing_elements is not UNSET:
+            field_dict["pricingElements"] = pricing_elements
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        from ..models.tariff_price_dto import TariffPriceDto
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.pricing_element import PricingElement
         from ..models.private_emp_tariff_dto import PrivateEmpTariffDto
+        from ..models.reimburse_token import ReimburseToken
+        from ..models.tariff_price_dto import TariffPriceDto
         from ..models.tariff_restriction import TariffRestriction
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         tenant_id = d.pop("tenantId")
 
         id = d.pop("id", UNSET)
@@ -264,22 +317,22 @@ class TariffDto:
         currency = d.pop("currency", UNSET)
 
         _last_updated = d.pop("last_updated", UNSET)
-        last_updated: Union[Unset, datetime.datetime]
-        if isinstance(_last_updated, Unset) or _last_updated is None:
+        last_updated: datetime.datetime | Unset
+        if isinstance(_last_updated, Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
 
         _usage_type = d.pop("usageType", UNSET)
-        usage_type: Union[Unset, TariffDtoUsageType]
-        if isinstance(_usage_type, Unset) or _usage_type is None:
+        usage_type: TariffDtoUsageType | Unset
+        if isinstance(_usage_type, Unset):
             usage_type = UNSET
         else:
             usage_type = TariffDtoUsageType(_usage_type)
 
         _tariff_type = d.pop("tariffType", UNSET)
-        tariff_type: Union[Unset, TariffDtoTariffType]
-        if isinstance(_tariff_type, Unset) or _tariff_type is None:
+        tariff_type: TariffDtoTariffType | Unset
+        if isinstance(_tariff_type, Unset):
             tariff_type = UNSET
         else:
             tariff_type = TariffDtoTariffType(_tariff_type)
@@ -297,8 +350,8 @@ class TariffDto:
         is_private_emp_tariff = d.pop("isPrivateEmpTariff", UNSET)
 
         _private_emp_tariff = d.pop("privateEmpTariff", UNSET)
-        private_emp_tariff: Union[Unset, PrivateEmpTariffDto]
-        if isinstance(_private_emp_tariff, Unset) or _private_emp_tariff is None:
+        private_emp_tariff: PrivateEmpTariffDto | Unset
+        if isinstance(_private_emp_tariff, Unset):
             private_emp_tariff = UNSET
         else:
             private_emp_tariff = PrivateEmpTariffDto.from_dict(_private_emp_tariff)
@@ -312,11 +365,11 @@ class TariffDto:
         parking_tariff_restrictions = []
         _parking_tariff_restrictions = d.pop("parkingTariffRestrictions", UNSET)
         for parking_tariff_restrictions_item_data in _parking_tariff_restrictions or []:
-            parking_tariff_restrictions_item = TariffRestriction.from_dict(
-                parking_tariff_restrictions_item_data
-            )
+            parking_tariff_restrictions_item = TariffRestriction.from_dict(parking_tariff_restrictions_item_data)
 
             parking_tariff_restrictions.append(parking_tariff_restrictions_item)
+
+        parking_always_active_after_in_minutes = d.pop("parkingAlwaysActiveAfterInMinutes", UNSET)
 
         time_tariff = d.pop("timeTariff", UNSET)
 
@@ -334,11 +387,38 @@ class TariffDto:
         external_reference = d.pop("externalReference", UNSET)
 
         _deleted = d.pop("deleted", UNSET)
-        deleted: Union[Unset, datetime.datetime]
-        if isinstance(_deleted, Unset) or _deleted is None:
+        deleted: datetime.datetime | Unset
+        if isinstance(_deleted, Unset):
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)
+
+        _reimburse_type = d.pop("reimburseType", UNSET)
+        reimburse_type: TariffDtoReimburseType | Unset
+        if isinstance(_reimburse_type, Unset):
+            reimburse_type = UNSET
+        else:
+            reimburse_type = TariffDtoReimburseType(_reimburse_type)
+
+        reimburse_tokens = []
+        _reimburse_tokens = d.pop("reimburseTokens", UNSET)
+        for reimburse_tokens_item_data in _reimburse_tokens or []:
+            reimburse_tokens_item = ReimburseToken.from_dict(reimburse_tokens_item_data)
+
+            reimburse_tokens.append(reimburse_tokens_item)
+
+        ou = d.pop("ou", UNSET)
+
+        ou_id = d.pop("ouId", UNSET)
+
+        ou_name = d.pop("ouName", UNSET)
+
+        pricing_elements = []
+        _pricing_elements = d.pop("pricingElements", UNSET)
+        for pricing_elements_item_data in _pricing_elements or []:
+            pricing_elements_item = PricingElement.from_dict(pricing_elements_item_data)
+
+            pricing_elements.append(pricing_elements_item)
 
         tariff_dto = cls(
             tenant_id=tenant_id,
@@ -364,19 +444,26 @@ class TariffDto:
             parking_step_size_in_minutes=parking_step_size_in_minutes,
             parking_grace_period_in_minutes=parking_grace_period_in_minutes,
             parking_tariff_restrictions=parking_tariff_restrictions,
+            parking_always_active_after_in_minutes=parking_always_active_after_in_minutes,
             time_tariff=time_tariff,
             time_step_size_in_minutes=time_step_size_in_minutes,
             time_grace_period_in_minutes=time_grace_period_in_minutes,
             price_history=price_history,
             external_reference=external_reference,
             deleted=deleted,
+            reimburse_type=reimburse_type,
+            reimburse_tokens=reimburse_tokens,
+            ou=ou,
+            ou_id=ou_id,
+            ou_name=ou_name,
+            pricing_elements=pricing_elements,
         )
 
         tariff_dto.additional_properties = d
         return tariff_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

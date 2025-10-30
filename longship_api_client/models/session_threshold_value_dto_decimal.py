@@ -1,21 +1,16 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
+from ..models.session_threshold_value_dto_decimal_status import SessionThresholdValueDtoDecimalStatus
 from ..models.session_threshold_value_dto_decimal_threshold_hit_outcome import (
     SessionThresholdValueDtoDecimalThresholdHitOutcome,
 )
-from ..models.session_threshold_value_dto_decimal_status import (
-    SessionThresholdValueDtoDecimalStatus,
-)
-from typing import Union
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SessionThresholdValueDtoDecimal")
 
@@ -24,34 +19,31 @@ T = TypeVar("T", bound="SessionThresholdValueDtoDecimal")
 class SessionThresholdValueDtoDecimal:
     """
     Attributes:
-        threshold_value (Union[Unset, float]):
-        threshold_hit_outcome (Union[Unset, SessionThresholdValueDtoDecimalThresholdHitOutcome]):  Default:
+        threshold_value (float | Unset):
+        threshold_hit_outcome (SessionThresholdValueDtoDecimalThresholdHitOutcome | Unset):  Default:
             SessionThresholdValueDtoDecimalThresholdHitOutcome.SUSPICIOUS.
-        status (Union[Unset, SessionThresholdValueDtoDecimalStatus]):  Default:
-            SessionThresholdValueDtoDecimalStatus.PENDING.
-        result (Union[Unset, str]):
-        is_enabled (Union[Unset, bool]):
+        status (SessionThresholdValueDtoDecimalStatus | Unset):  Default: SessionThresholdValueDtoDecimalStatus.PENDING.
+        result (str | Unset):
+        is_enabled (bool | Unset):
     """
 
-    threshold_value: Union[Unset, float] = UNSET
-    threshold_hit_outcome: Union[
-        Unset, SessionThresholdValueDtoDecimalThresholdHitOutcome
-    ] = SessionThresholdValueDtoDecimalThresholdHitOutcome.SUSPICIOUS
-    status: Union[Unset, SessionThresholdValueDtoDecimalStatus] = (
-        SessionThresholdValueDtoDecimalStatus.PENDING
+    threshold_value: float | Unset = UNSET
+    threshold_hit_outcome: SessionThresholdValueDtoDecimalThresholdHitOutcome | Unset = (
+        SessionThresholdValueDtoDecimalThresholdHitOutcome.SUSPICIOUS
     )
-    result: Union[Unset, str] = UNSET
-    is_enabled: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    status: SessionThresholdValueDtoDecimalStatus | Unset = SessionThresholdValueDtoDecimalStatus.PENDING
+    result: str | Unset = UNSET
+    is_enabled: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         threshold_value = self.threshold_value
 
-        threshold_hit_outcome: Union[Unset, str] = UNSET
+        threshold_hit_outcome: str | Unset = UNSET
         if not isinstance(self.threshold_hit_outcome, Unset):
             threshold_hit_outcome = self.threshold_hit_outcome.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -59,7 +51,7 @@ class SessionThresholdValueDtoDecimal:
 
         is_enabled = self.is_enabled
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if threshold_value is not UNSET:
@@ -76,24 +68,20 @@ class SessionThresholdValueDtoDecimal:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         threshold_value = d.pop("thresholdValue", UNSET)
 
         _threshold_hit_outcome = d.pop("thresholdHitOutcome", UNSET)
-        threshold_hit_outcome: Union[
-            Unset, SessionThresholdValueDtoDecimalThresholdHitOutcome
-        ]
-        if isinstance(_threshold_hit_outcome, Unset) or _threshold_hit_outcome is None:
+        threshold_hit_outcome: SessionThresholdValueDtoDecimalThresholdHitOutcome | Unset
+        if isinstance(_threshold_hit_outcome, Unset):
             threshold_hit_outcome = UNSET
         else:
-            threshold_hit_outcome = SessionThresholdValueDtoDecimalThresholdHitOutcome(
-                _threshold_hit_outcome
-            )
+            threshold_hit_outcome = SessionThresholdValueDtoDecimalThresholdHitOutcome(_threshold_hit_outcome)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SessionThresholdValueDtoDecimalStatus]
-        if isinstance(_status, Unset) or _status is None:
+        status: SessionThresholdValueDtoDecimalStatus | Unset
+        if isinstance(_status, Unset):
             status = UNSET
         else:
             status = SessionThresholdValueDtoDecimalStatus(_status)
@@ -114,7 +102,7 @@ class SessionThresholdValueDtoDecimal:
         return session_threshold_value_dto_decimal
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

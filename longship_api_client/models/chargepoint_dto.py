@@ -1,20 +1,15 @@
-from typing import Any, Dict, Type, TypeVar, TYPE_CHECKING
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
-
-from ..models.chargepoint_dto_connectivity_status import (
-    ChargepointDtoConnectivityStatus,
-)
 from dateutil.parser import isoparse
-from typing import cast
-import datetime
-from typing import Union
+
+from ..models.chargepoint_dto_connectivity_status import ChargepointDtoConnectivityStatus
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.chargepoint_evse_dto import ChargepointEVSEDto
@@ -27,103 +22,113 @@ T = TypeVar("T", bound="ChargepointDto")
 class ChargepointDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        charge_point_id (Union[Unset, str]):
-        date_deleted (Union[Unset, datetime.datetime]):
-        display_name (Union[Unset, str]):
-        roaming_name (Union[Unset, str]):
-        charge_box_serial_number (Union[Unset, str]):
-        charge_point_model (Union[Unset, str]):
-        charge_point_serial_number (Union[Unset, str]):
-        charge_point_vendor (Union[Unset, str]):
-        firmware_version (Union[Unset, str]):
-        connectivity_status (Union[Unset, ChargepointDtoConnectivityStatus]):  Default:
+        id (str | Unset):
+        charge_point_id (str | Unset):
+        date_deleted (datetime.datetime | Unset):
+        display_name (str | Unset):
+        roaming_name (str | Unset):
+        charge_box_serial_number (str | Unset):
+        charge_point_model (str | Unset):
+        charge_point_serial_number (str | Unset):
+        charge_point_vendor (str | Unset):
+        firmware_version (str | Unset):
+        connectivity_status (ChargepointDtoConnectivityStatus | Unset):  Default:
             ChargepointDtoConnectivityStatus.ONLINE.
-        iccid (Union[Unset, str]):
-        imsi (Union[Unset, str]):
-        meter_serial_number (Union[Unset, str]):
-        meter_type (Union[Unset, str]):
-        tenant_id (Union[Unset, str]):
-        evses (Union[Unset, List['ChargepointEVSEDto']]):
-        is_roaming (Union[Unset, bool]):
-        has_guest_usage (Union[Unset, bool]):
-        location_id (Union[Unset, str]):
-        allow_any_token (Union[Unset, bool]):
-        date_created (Union[Unset, datetime.datetime]):
-        updated (Union[Unset, datetime.datetime]):
-        ou (Union[Unset, str]):
-        ou_id (Union[Unset, str]):
-        ou_name (Union[Unset, str]):
-        tariff_id (Union[Unset, str]):
-        tariff_name (Union[Unset, str]):
-        start_tariff (Union[Unset, float]):
-        tariff_price (Union[Unset, float]):
-        sim_card_number (Union[Unset, str]):
-        token_groups (Union[Unset, List[str]]):
-        is_new (Union[Unset, bool]):
-        has_reimbursement (Union[Unset, bool]):
-        reimburse_tariff_id (Union[Unset, str]):
-        reimburse_tariff_name (Union[Unset, str]):
-        reimburse_tariff_price (Union[Unset, float]):
-        reimburse_uid (Union[Unset, str]):
-        reimburse_token_id (Union[Unset, str]):
-        reimburse_ou (Union[Unset, str]):
-        use_tenant_fee (Union[Unset, bool]):
-        max_capacity_in_kw (Union[Unset, float]):
+        iccid (str | Unset):
+        imsi (str | Unset):
+        meter_serial_number (str | Unset):
+        meter_type (str | Unset):
+        tenant_id (str | Unset):
+        evses (list[ChargepointEVSEDto] | Unset):
+        is_roaming (bool | Unset):
+        has_guest_usage (bool | Unset):
+        location_id (str | Unset):
+        allow_any_token (bool | Unset):
+        date_created (datetime.datetime | Unset):
+        updated (datetime.datetime | Unset):
+        ou (str | Unset):
+        ou_id (str | Unset):
+        ou_name (str | Unset):
+        tariff_id (str | Unset):
+        ad_hoc_tariff_id (str | Unset):
+        tariff_name (str | Unset):
+        ad_hoc_tariff_name (str | Unset):
+        start_tariff (float | Unset):
+        tariff_price (float | Unset):
+        sim_card_number (str | Unset):
+        token_groups (list[str] | Unset):
+        is_new (bool | Unset):
+        has_reimbursement (bool | Unset):
+        reimburse_tariff_id (str | Unset):
+        reimburse_tariff_name (str | Unset):
+        reimburse_tariff_price (float | Unset):
+        reimburse_uid (str | Unset):
+        reimburse_token_id (str | Unset):
+        reimburse_ou (str | Unset):
+        use_tenant_fee (bool | Unset):
+        max_capacity_in_kw (float | Unset):
+        product_id (str | Unset):
+        is_quarantined (bool | Unset):
+        last_known_ocpp_version (str | Unset):
+        websocket_disconnected (datetime.datetime | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    charge_point_id: Union[Unset, str] = UNSET
-    date_deleted: Union[Unset, datetime.datetime] = UNSET
-    display_name: Union[Unset, str] = UNSET
-    roaming_name: Union[Unset, str] = UNSET
-    charge_box_serial_number: Union[Unset, str] = UNSET
-    charge_point_model: Union[Unset, str] = UNSET
-    charge_point_serial_number: Union[Unset, str] = UNSET
-    charge_point_vendor: Union[Unset, str] = UNSET
-    firmware_version: Union[Unset, str] = UNSET
-    connectivity_status: Union[Unset, ChargepointDtoConnectivityStatus] = (
-        ChargepointDtoConnectivityStatus.ONLINE
-    )
-    iccid: Union[Unset, str] = UNSET
-    imsi: Union[Unset, str] = UNSET
-    meter_serial_number: Union[Unset, str] = UNSET
-    meter_type: Union[Unset, str] = UNSET
-    tenant_id: Union[Unset, str] = UNSET
-    evses: Union[Unset, List["ChargepointEVSEDto"]] = UNSET
-    is_roaming: Union[Unset, bool] = UNSET
-    has_guest_usage: Union[Unset, bool] = UNSET
-    location_id: Union[Unset, str] = UNSET
-    allow_any_token: Union[Unset, bool] = UNSET
-    date_created: Union[Unset, datetime.datetime] = UNSET
-    updated: Union[Unset, datetime.datetime] = UNSET
-    ou: Union[Unset, str] = UNSET
-    ou_id: Union[Unset, str] = UNSET
-    ou_name: Union[Unset, str] = UNSET
-    tariff_id: Union[Unset, str] = UNSET
-    tariff_name: Union[Unset, str] = UNSET
-    start_tariff: Union[Unset, float] = UNSET
-    tariff_price: Union[Unset, float] = UNSET
-    sim_card_number: Union[Unset, str] = UNSET
-    token_groups: Union[Unset, List[str]] = UNSET
-    is_new: Union[Unset, bool] = UNSET
-    has_reimbursement: Union[Unset, bool] = UNSET
-    reimburse_tariff_id: Union[Unset, str] = UNSET
-    reimburse_tariff_name: Union[Unset, str] = UNSET
-    reimburse_tariff_price: Union[Unset, float] = UNSET
-    reimburse_uid: Union[Unset, str] = UNSET
-    reimburse_token_id: Union[Unset, str] = UNSET
-    reimburse_ou: Union[Unset, str] = UNSET
-    use_tenant_fee: Union[Unset, bool] = UNSET
-    max_capacity_in_kw: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    charge_point_id: str | Unset = UNSET
+    date_deleted: datetime.datetime | Unset = UNSET
+    display_name: str | Unset = UNSET
+    roaming_name: str | Unset = UNSET
+    charge_box_serial_number: str | Unset = UNSET
+    charge_point_model: str | Unset = UNSET
+    charge_point_serial_number: str | Unset = UNSET
+    charge_point_vendor: str | Unset = UNSET
+    firmware_version: str | Unset = UNSET
+    connectivity_status: ChargepointDtoConnectivityStatus | Unset = ChargepointDtoConnectivityStatus.ONLINE
+    iccid: str | Unset = UNSET
+    imsi: str | Unset = UNSET
+    meter_serial_number: str | Unset = UNSET
+    meter_type: str | Unset = UNSET
+    tenant_id: str | Unset = UNSET
+    evses: list[ChargepointEVSEDto] | Unset = UNSET
+    is_roaming: bool | Unset = UNSET
+    has_guest_usage: bool | Unset = UNSET
+    location_id: str | Unset = UNSET
+    allow_any_token: bool | Unset = UNSET
+    date_created: datetime.datetime | Unset = UNSET
+    updated: datetime.datetime | Unset = UNSET
+    ou: str | Unset = UNSET
+    ou_id: str | Unset = UNSET
+    ou_name: str | Unset = UNSET
+    tariff_id: str | Unset = UNSET
+    ad_hoc_tariff_id: str | Unset = UNSET
+    tariff_name: str | Unset = UNSET
+    ad_hoc_tariff_name: str | Unset = UNSET
+    start_tariff: float | Unset = UNSET
+    tariff_price: float | Unset = UNSET
+    sim_card_number: str | Unset = UNSET
+    token_groups: list[str] | Unset = UNSET
+    is_new: bool | Unset = UNSET
+    has_reimbursement: bool | Unset = UNSET
+    reimburse_tariff_id: str | Unset = UNSET
+    reimburse_tariff_name: str | Unset = UNSET
+    reimburse_tariff_price: float | Unset = UNSET
+    reimburse_uid: str | Unset = UNSET
+    reimburse_token_id: str | Unset = UNSET
+    reimburse_ou: str | Unset = UNSET
+    use_tenant_fee: bool | Unset = UNSET
+    max_capacity_in_kw: float | Unset = UNSET
+    product_id: str | Unset = UNSET
+    is_quarantined: bool | Unset = UNSET
+    last_known_ocpp_version: str | Unset = UNSET
+    websocket_disconnected: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         charge_point_id = self.charge_point_id
 
-        date_deleted: Union[Unset, str] = UNSET
+        date_deleted: str | Unset = UNSET
         if not isinstance(self.date_deleted, Unset):
             date_deleted = self.date_deleted.isoformat()
 
@@ -141,7 +146,7 @@ class ChargepointDto:
 
         firmware_version = self.firmware_version
 
-        connectivity_status: Union[Unset, str] = UNSET
+        connectivity_status: str | Unset = UNSET
         if not isinstance(self.connectivity_status, Unset):
             connectivity_status = self.connectivity_status.value
 
@@ -155,7 +160,7 @@ class ChargepointDto:
 
         tenant_id = self.tenant_id
 
-        evses: Union[Unset, List[Dict[str, Any]]] = UNSET
+        evses: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.evses, Unset):
             evses = []
             for evses_item_data in self.evses:
@@ -170,11 +175,11 @@ class ChargepointDto:
 
         allow_any_token = self.allow_any_token
 
-        date_created: Union[Unset, str] = UNSET
+        date_created: str | Unset = UNSET
         if not isinstance(self.date_created, Unset):
             date_created = self.date_created.isoformat()
 
-        updated: Union[Unset, str] = UNSET
+        updated: str | Unset = UNSET
         if not isinstance(self.updated, Unset):
             updated = self.updated.isoformat()
 
@@ -186,7 +191,11 @@ class ChargepointDto:
 
         tariff_id = self.tariff_id
 
+        ad_hoc_tariff_id = self.ad_hoc_tariff_id
+
         tariff_name = self.tariff_name
+
+        ad_hoc_tariff_name = self.ad_hoc_tariff_name
 
         start_tariff = self.start_tariff
 
@@ -194,7 +203,7 @@ class ChargepointDto:
 
         sim_card_number = self.sim_card_number
 
-        token_groups: Union[Unset, List[str]] = UNSET
+        token_groups: list[str] | Unset = UNSET
         if not isinstance(self.token_groups, Unset):
             token_groups = self.token_groups
 
@@ -218,7 +227,17 @@ class ChargepointDto:
 
         max_capacity_in_kw = self.max_capacity_in_kw
 
-        field_dict: Dict[str, Any] = {}
+        product_id = self.product_id
+
+        is_quarantined = self.is_quarantined
+
+        last_known_ocpp_version = self.last_known_ocpp_version
+
+        websocket_disconnected: str | Unset = UNSET
+        if not isinstance(self.websocket_disconnected, Unset):
+            websocket_disconnected = self.websocket_disconnected.isoformat()
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -275,8 +294,12 @@ class ChargepointDto:
             field_dict["ouName"] = ou_name
         if tariff_id is not UNSET:
             field_dict["tariffId"] = tariff_id
+        if ad_hoc_tariff_id is not UNSET:
+            field_dict["adHocTariffId"] = ad_hoc_tariff_id
         if tariff_name is not UNSET:
             field_dict["tariffName"] = tariff_name
+        if ad_hoc_tariff_name is not UNSET:
+            field_dict["adHocTariffName"] = ad_hoc_tariff_name
         if start_tariff is not UNSET:
             field_dict["startTariff"] = start_tariff
         if tariff_price is not UNSET:
@@ -305,21 +328,29 @@ class ChargepointDto:
             field_dict["useTenantFee"] = use_tenant_fee
         if max_capacity_in_kw is not UNSET:
             field_dict["maxCapacityInKw"] = max_capacity_in_kw
+        if product_id is not UNSET:
+            field_dict["productId"] = product_id
+        if is_quarantined is not UNSET:
+            field_dict["isQuarantined"] = is_quarantined
+        if last_known_ocpp_version is not UNSET:
+            field_dict["lastKnownOcppVersion"] = last_known_ocpp_version
+        if websocket_disconnected is not UNSET:
+            field_dict["websocketDisconnected"] = websocket_disconnected
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.chargepoint_evse_dto import ChargepointEVSEDto
 
-        d = src_dict.copy()
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         charge_point_id = d.pop("chargePointId", UNSET)
 
         _date_deleted = d.pop("dateDeleted", UNSET)
-        date_deleted: Union[Unset, datetime.datetime]
-        if isinstance(_date_deleted, Unset) or _date_deleted is None:
+        date_deleted: datetime.datetime | Unset
+        if isinstance(_date_deleted, Unset):
             date_deleted = UNSET
         else:
             date_deleted = isoparse(_date_deleted)
@@ -339,8 +370,8 @@ class ChargepointDto:
         firmware_version = d.pop("firmwareVersion", UNSET)
 
         _connectivity_status = d.pop("connectivityStatus", UNSET)
-        connectivity_status: Union[Unset, ChargepointDtoConnectivityStatus]
-        if isinstance(_connectivity_status, Unset) or _connectivity_status is None:
+        connectivity_status: ChargepointDtoConnectivityStatus | Unset
+        if isinstance(_connectivity_status, Unset):
             connectivity_status = UNSET
         else:
             connectivity_status = ChargepointDtoConnectivityStatus(_connectivity_status)
@@ -371,15 +402,15 @@ class ChargepointDto:
         allow_any_token = d.pop("allowAnyToken", UNSET)
 
         _date_created = d.pop("dateCreated", UNSET)
-        date_created: Union[Unset, datetime.datetime]
-        if isinstance(_date_created, Unset) or _date_created is None:
+        date_created: datetime.datetime | Unset
+        if isinstance(_date_created, Unset):
             date_created = UNSET
         else:
             date_created = isoparse(_date_created)
 
         _updated = d.pop("updated", UNSET)
-        updated: Union[Unset, datetime.datetime]
-        if isinstance(_updated, Unset) or _updated is None:
+        updated: datetime.datetime | Unset
+        if isinstance(_updated, Unset):
             updated = UNSET
         else:
             updated = isoparse(_updated)
@@ -392,7 +423,11 @@ class ChargepointDto:
 
         tariff_id = d.pop("tariffId", UNSET)
 
+        ad_hoc_tariff_id = d.pop("adHocTariffId", UNSET)
+
         tariff_name = d.pop("tariffName", UNSET)
+
+        ad_hoc_tariff_name = d.pop("adHocTariffName", UNSET)
 
         start_tariff = d.pop("startTariff", UNSET)
 
@@ -400,7 +435,7 @@ class ChargepointDto:
 
         sim_card_number = d.pop("simCardNumber", UNSET)
 
-        token_groups = cast(List[str], d.pop("tokenGroups", UNSET))
+        token_groups = cast(list[str], d.pop("tokenGroups", UNSET))
 
         is_new = d.pop("isNew", UNSET)
 
@@ -421,6 +456,19 @@ class ChargepointDto:
         use_tenant_fee = d.pop("useTenantFee", UNSET)
 
         max_capacity_in_kw = d.pop("maxCapacityInKw", UNSET)
+
+        product_id = d.pop("productId", UNSET)
+
+        is_quarantined = d.pop("isQuarantined", UNSET)
+
+        last_known_ocpp_version = d.pop("lastKnownOcppVersion", UNSET)
+
+        _websocket_disconnected = d.pop("websocketDisconnected", UNSET)
+        websocket_disconnected: datetime.datetime | Unset
+        if isinstance(_websocket_disconnected, Unset):
+            websocket_disconnected = UNSET
+        else:
+            websocket_disconnected = isoparse(_websocket_disconnected)
 
         chargepoint_dto = cls(
             id=id,
@@ -450,7 +498,9 @@ class ChargepointDto:
             ou_id=ou_id,
             ou_name=ou_name,
             tariff_id=tariff_id,
+            ad_hoc_tariff_id=ad_hoc_tariff_id,
             tariff_name=tariff_name,
+            ad_hoc_tariff_name=ad_hoc_tariff_name,
             start_tariff=start_tariff,
             tariff_price=tariff_price,
             sim_card_number=sim_card_number,
@@ -465,13 +515,17 @@ class ChargepointDto:
             reimburse_ou=reimburse_ou,
             use_tenant_fee=use_tenant_fee,
             max_capacity_in_kw=max_capacity_in_kw,
+            product_id=product_id,
+            is_quarantined=is_quarantined,
+            last_known_ocpp_version=last_known_ocpp_version,
+            websocket_disconnected=websocket_disconnected,
         )
 
         chargepoint_dto.additional_properties = d
         return chargepoint_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

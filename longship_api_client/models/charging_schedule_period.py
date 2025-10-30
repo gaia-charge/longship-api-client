@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="ChargingSchedulePeriod")
 
@@ -20,22 +17,22 @@ class ChargingSchedulePeriod:
     Attributes:
         start_period (int):
         limit (float):
-        number_phases (Union[Unset, int]):
+        number_phases (int | Unset):
     """
 
     start_period: int
     limit: float
-    number_phases: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    number_phases: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         start_period = self.start_period
 
         limit = self.limit
 
         number_phases = self.number_phases
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -49,8 +46,8 @@ class ChargingSchedulePeriod:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         start_period = d.pop("startPeriod")
 
         limit = d.pop("limit")
@@ -67,7 +64,7 @@ class ChargingSchedulePeriod:
         return charging_schedule_period
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

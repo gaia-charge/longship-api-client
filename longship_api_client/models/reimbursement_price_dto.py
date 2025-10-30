@@ -1,15 +1,12 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
-
-from typing import Union
-
 
 T = TypeVar("T", bound="ReimbursementPriceDto")
 
@@ -18,20 +15,20 @@ T = TypeVar("T", bound="ReimbursementPriceDto")
 class ReimbursementPriceDto:
     """
     Attributes:
-        excl_vat (Union[Unset, float]):
-        incl_vat (Union[Unset, float]):
+        excl_vat (float | Unset):
+        incl_vat (float | Unset):
     """
 
-    excl_vat: Union[Unset, float] = UNSET
-    incl_vat: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    excl_vat: float | Unset = UNSET
+    incl_vat: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         excl_vat = self.excl_vat
 
         incl_vat = self.incl_vat
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if excl_vat is not UNSET:
@@ -42,8 +39,8 @@ class ReimbursementPriceDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         excl_vat = d.pop("excl_vat", UNSET)
 
         incl_vat = d.pop("incl_vat", UNSET)
@@ -57,7 +54,7 @@ class ReimbursementPriceDto:
         return reimbursement_price_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

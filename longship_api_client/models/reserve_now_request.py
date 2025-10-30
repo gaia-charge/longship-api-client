@@ -1,17 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
-
 
 T = TypeVar("T", bound="ReserveNowRequest")
 
@@ -24,17 +21,17 @@ class ReserveNowRequest:
         expiry_date (datetime.datetime):
         id_tag (str):
         reservation_id (int):
-        parent_id_tag (Union[Unset, str]):
+        parent_id_tag (str | Unset):
     """
 
     connector_id: int
     expiry_date: datetime.datetime
     id_tag: str
     reservation_id: int
-    parent_id_tag: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    parent_id_tag: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         connector_id = self.connector_id
 
         expiry_date = self.expiry_date.isoformat()
@@ -45,7 +42,7 @@ class ReserveNowRequest:
 
         parent_id_tag = self.parent_id_tag
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
@@ -61,8 +58,8 @@ class ReserveNowRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         connector_id = d.pop("connectorId")
 
         expiry_date = isoparse(d.pop("expiryDate"))
@@ -85,7 +82,7 @@ class ReserveNowRequest:
         return reserve_now_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

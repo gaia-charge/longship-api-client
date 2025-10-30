@@ -1,17 +1,14 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-from dateutil.parser import isoparse
-import datetime
-from typing import Union
-
 
 T = TypeVar("T", bound="InterchangeFormatCdr")
 
@@ -20,58 +17,58 @@ T = TypeVar("T", bound="InterchangeFormatCdr")
 class InterchangeFormatCdr:
     """
     Attributes:
-        cdr_id (Union[Unset, str]):
-        start_date_time (Union[Unset, datetime.datetime]):
-        end_date_time (Union[Unset, datetime.datetime]):
-        duration (Union[Unset, str]):
-        volume (Union[Unset, float]):
-        charge_point_address (Union[Unset, str]):
-        charge_point_zip (Union[Unset, str]):
-        charge_point_city (Union[Unset, str]):
-        charge_point_country (Union[Unset, str]):
-        charge_point_type (Union[Unset, str]):
-        product_type (Union[Unset, str]):
-        tariff_type (Union[Unset, str]):
-        authentication_id (Union[Unset, str]):
-        contract_id (Union[Unset, str]):
-        meter_id (Union[Unset, str]):
-        obis_code (Union[Unset, str]):
-        charge_point_id (Union[Unset, str]):
-        service_provider_id (Union[Unset, str]):
-        infra_provider_id (Union[Unset, str]):
-        calculated_cost (Union[Unset, float]):
+        cdr_id (str | Unset):
+        start_date_time (datetime.datetime | Unset):
+        end_date_time (datetime.datetime | Unset):
+        duration (str | Unset):
+        volume (float | Unset):
+        charge_point_address (str | Unset):
+        charge_point_zip (str | Unset):
+        charge_point_city (str | Unset):
+        charge_point_country (str | Unset):
+        charge_point_type (str | Unset):
+        product_type (str | Unset):
+        tariff_type (str | Unset):
+        authentication_id (str | Unset):
+        contract_id (str | Unset):
+        meter_id (str | Unset):
+        obis_code (str | Unset):
+        charge_point_id (str | Unset):
+        service_provider_id (str | Unset):
+        infra_provider_id (str | Unset):
+        calculated_cost (float | Unset):
     """
 
-    cdr_id: Union[Unset, str] = UNSET
-    start_date_time: Union[Unset, datetime.datetime] = UNSET
-    end_date_time: Union[Unset, datetime.datetime] = UNSET
-    duration: Union[Unset, str] = UNSET
-    volume: Union[Unset, float] = UNSET
-    charge_point_address: Union[Unset, str] = UNSET
-    charge_point_zip: Union[Unset, str] = UNSET
-    charge_point_city: Union[Unset, str] = UNSET
-    charge_point_country: Union[Unset, str] = UNSET
-    charge_point_type: Union[Unset, str] = UNSET
-    product_type: Union[Unset, str] = UNSET
-    tariff_type: Union[Unset, str] = UNSET
-    authentication_id: Union[Unset, str] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    meter_id: Union[Unset, str] = UNSET
-    obis_code: Union[Unset, str] = UNSET
-    charge_point_id: Union[Unset, str] = UNSET
-    service_provider_id: Union[Unset, str] = UNSET
-    infra_provider_id: Union[Unset, str] = UNSET
-    calculated_cost: Union[Unset, float] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    cdr_id: str | Unset = UNSET
+    start_date_time: datetime.datetime | Unset = UNSET
+    end_date_time: datetime.datetime | Unset = UNSET
+    duration: str | Unset = UNSET
+    volume: float | Unset = UNSET
+    charge_point_address: str | Unset = UNSET
+    charge_point_zip: str | Unset = UNSET
+    charge_point_city: str | Unset = UNSET
+    charge_point_country: str | Unset = UNSET
+    charge_point_type: str | Unset = UNSET
+    product_type: str | Unset = UNSET
+    tariff_type: str | Unset = UNSET
+    authentication_id: str | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    meter_id: str | Unset = UNSET
+    obis_code: str | Unset = UNSET
+    charge_point_id: str | Unset = UNSET
+    service_provider_id: str | Unset = UNSET
+    infra_provider_id: str | Unset = UNSET
+    calculated_cost: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         cdr_id = self.cdr_id
 
-        start_date_time: Union[Unset, str] = UNSET
+        start_date_time: str | Unset = UNSET
         if not isinstance(self.start_date_time, Unset):
             start_date_time = self.start_date_time.isoformat()
 
-        end_date_time: Union[Unset, str] = UNSET
+        end_date_time: str | Unset = UNSET
         if not isinstance(self.end_date_time, Unset):
             end_date_time = self.end_date_time.isoformat()
 
@@ -109,7 +106,7 @@ class InterchangeFormatCdr:
 
         calculated_cost = self.calculated_cost
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if cdr_id is not UNSET:
@@ -156,20 +153,20 @@ class InterchangeFormatCdr:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         cdr_id = d.pop("cdrId", UNSET)
 
         _start_date_time = d.pop("startDateTime", UNSET)
-        start_date_time: Union[Unset, datetime.datetime]
-        if isinstance(_start_date_time, Unset) or _start_date_time is None:
+        start_date_time: datetime.datetime | Unset
+        if isinstance(_start_date_time, Unset):
             start_date_time = UNSET
         else:
             start_date_time = isoparse(_start_date_time)
 
         _end_date_time = d.pop("endDateTime", UNSET)
-        end_date_time: Union[Unset, datetime.datetime]
-        if isinstance(_end_date_time, Unset) or _end_date_time is None:
+        end_date_time: datetime.datetime | Unset
+        if isinstance(_end_date_time, Unset):
             end_date_time = UNSET
         else:
             end_date_time = isoparse(_end_date_time)
@@ -235,7 +232,7 @@ class InterchangeFormatCdr:
         return interchange_format_cdr
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

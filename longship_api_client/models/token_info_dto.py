@@ -1,16 +1,13 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
-from typing import Union
 from ..models.token_info_dto_token_type import TokenInfoDtoTokenType
-
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="TokenInfoDto")
 
@@ -19,26 +16,26 @@ T = TypeVar("T", bound="TokenInfoDto")
 class TokenInfoDto:
     """
     Attributes:
-        id_tag (Union[Unset, str]):
-        contract_id (Union[Unset, str]):
-        token_type (Union[Unset, TokenInfoDtoTokenType]):  Default: TokenInfoDtoTokenType.ADHOCUSER.
+        id_tag (str | Unset):
+        contract_id (str | Unset):
+        token_type (TokenInfoDtoTokenType | Unset):  Default: TokenInfoDtoTokenType.ADHOCUSER.
     """
 
-    id_tag: Union[Unset, str] = UNSET
-    contract_id: Union[Unset, str] = UNSET
-    token_type: Union[Unset, TokenInfoDtoTokenType] = TokenInfoDtoTokenType.ADHOCUSER
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id_tag: str | Unset = UNSET
+    contract_id: str | Unset = UNSET
+    token_type: TokenInfoDtoTokenType | Unset = TokenInfoDtoTokenType.ADHOCUSER
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id_tag = self.id_tag
 
         contract_id = self.contract_id
 
-        token_type: Union[Unset, str] = UNSET
+        token_type: str | Unset = UNSET
         if not isinstance(self.token_type, Unset):
             token_type = self.token_type.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id_tag is not UNSET:
@@ -51,15 +48,15 @@ class TokenInfoDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         id_tag = d.pop("idTag", UNSET)
 
         contract_id = d.pop("contractId", UNSET)
 
         _token_type = d.pop("tokenType", UNSET)
-        token_type: Union[Unset, TokenInfoDtoTokenType]
-        if isinstance(_token_type, Unset) or _token_type is None:
+        token_type: TokenInfoDtoTokenType | Unset
+        if isinstance(_token_type, Unset):
             token_type = UNSET
         else:
             token_type = TokenInfoDtoTokenType(_token_type)
@@ -74,7 +71,7 @@ class TokenInfoDto:
         return token_info_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

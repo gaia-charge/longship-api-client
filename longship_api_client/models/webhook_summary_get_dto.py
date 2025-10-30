@@ -1,20 +1,15 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
-
 from dateutil.parser import isoparse
-import datetime
-from typing import Union
-from ..models.webhook_summary_get_dto_event_types_item import (
-    WebhookSummaryGetDtoEventTypesItem,
-)
 
+from ..models.webhook_summary_get_dto_event_types_item import WebhookSummaryGetDtoEventTypesItem
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WebhookSummaryGetDto")
 
@@ -23,45 +18,45 @@ T = TypeVar("T", bound="WebhookSummaryGetDto")
 class WebhookSummaryGetDto:
     """
     Attributes:
-        id (Union[Unset, str]):
-        name (Union[Unset, str]):
-        enabled (Union[Unset, bool]):
-        event_types (Union[Unset, List[WebhookSummaryGetDtoEventTypesItem]]):
-        created (Union[Unset, datetime.datetime]):
-        updated (Union[Unset, datetime.datetime]):
+        id (str | Unset):
+        name (str | Unset):
+        enabled (bool | Unset):
+        event_types (list[WebhookSummaryGetDtoEventTypesItem] | Unset):
+        created (datetime.datetime | Unset):
+        updated (datetime.datetime | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    enabled: Union[Unset, bool] = UNSET
-    event_types: Union[Unset, List[WebhookSummaryGetDtoEventTypesItem]] = UNSET
-    created: Union[Unset, datetime.datetime] = UNSET
-    updated: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    enabled: bool | Unset = UNSET
+    event_types: list[WebhookSummaryGetDtoEventTypesItem] | Unset = UNSET
+    created: datetime.datetime | Unset = UNSET
+    updated: datetime.datetime | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         name = self.name
 
         enabled = self.enabled
 
-        event_types: Union[Unset, List[str]] = UNSET
+        event_types: list[str] | Unset = UNSET
         if not isinstance(self.event_types, Unset):
             event_types = []
             for event_types_item_data in self.event_types:
                 event_types_item = event_types_item_data.value
                 event_types.append(event_types_item)
 
-        created: Union[Unset, str] = UNSET
+        created: str | Unset = UNSET
         if not isinstance(self.created, Unset):
             created = self.created.isoformat()
 
-        updated: Union[Unset, str] = UNSET
+        updated: str | Unset = UNSET
         if not isinstance(self.updated, Unset):
             updated = self.updated.isoformat()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -80,8 +75,8 @@ class WebhookSummaryGetDto:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         name = d.pop("name", UNSET)
@@ -96,15 +91,15 @@ class WebhookSummaryGetDto:
             event_types.append(event_types_item)
 
         _created = d.pop("created", UNSET)
-        created: Union[Unset, datetime.datetime]
-        if isinstance(_created, Unset) or _created is None:
+        created: datetime.datetime | Unset
+        if isinstance(_created, Unset):
             created = UNSET
         else:
             created = isoparse(_created)
 
         _updated = d.pop("updated", UNSET)
-        updated: Union[Unset, datetime.datetime]
-        if isinstance(_updated, Unset) or _updated is None:
+        updated: datetime.datetime | Unset
+        if isinstance(_updated, Unset):
             updated = UNSET
         else:
             updated = isoparse(_updated)
@@ -122,7 +117,7 @@ class WebhookSummaryGetDto:
         return webhook_summary_get_dto
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

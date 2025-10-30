@@ -1,18 +1,15 @@
-from typing import Any, Dict, Type, TypeVar
+from __future__ import annotations
 
-from typing import List
-
+import datetime
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
-
 from dateutil.parser import isoparse
-import datetime
-from typing import Union
-from ..models.tariff_restriction_day_of_week import TariffRestrictionDayOfWeek
 
+from ..models.tariff_restriction_day_of_week import TariffRestrictionDayOfWeek
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="TariffRestriction")
 
@@ -21,40 +18,38 @@ T = TypeVar("T", bound="TariffRestriction")
 class TariffRestriction:
     """
     Attributes:
-        start_time (Union[Unset, str]):
-        end_time (Union[Unset, str]):
-        start_date (Union[Unset, datetime.datetime]):
-        end_date (Union[Unset, datetime.datetime]):
-        day_of_week (Union[Unset, TariffRestrictionDayOfWeek]):  Default: TariffRestrictionDayOfWeek.VALUE_0.
+        start_time (str | Unset):
+        end_time (str | Unset):
+        start_date (datetime.datetime | Unset):
+        end_date (datetime.datetime | Unset):
+        day_of_week (TariffRestrictionDayOfWeek | Unset):  Default: TariffRestrictionDayOfWeek.VALUE_0.
     """
 
-    start_time: Union[Unset, str] = UNSET
-    end_time: Union[Unset, str] = UNSET
-    start_date: Union[Unset, datetime.datetime] = UNSET
-    end_date: Union[Unset, datetime.datetime] = UNSET
-    day_of_week: Union[Unset, TariffRestrictionDayOfWeek] = (
-        TariffRestrictionDayOfWeek.VALUE_0
-    )
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    start_time: str | Unset = UNSET
+    end_time: str | Unset = UNSET
+    start_date: datetime.datetime | Unset = UNSET
+    end_date: datetime.datetime | Unset = UNSET
+    day_of_week: TariffRestrictionDayOfWeek | Unset = TariffRestrictionDayOfWeek.VALUE_0
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         start_time = self.start_time
 
         end_time = self.end_time
 
-        start_date: Union[Unset, str] = UNSET
+        start_date: str | Unset = UNSET
         if not isinstance(self.start_date, Unset):
             start_date = self.start_date.isoformat()
 
-        end_date: Union[Unset, str] = UNSET
+        end_date: str | Unset = UNSET
         if not isinstance(self.end_date, Unset):
             end_date = self.end_date.isoformat()
 
-        day_of_week: Union[Unset, int] = UNSET
+        day_of_week: int | Unset = UNSET
         if not isinstance(self.day_of_week, Unset):
             day_of_week = self.day_of_week.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if start_time is not UNSET:
@@ -71,29 +66,29 @@ class TariffRestriction:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
         start_time = d.pop("startTime", UNSET)
 
         end_time = d.pop("endTime", UNSET)
 
         _start_date = d.pop("startDate", UNSET)
-        start_date: Union[Unset, datetime.datetime]
-        if isinstance(_start_date, Unset) or _start_date is None:
+        start_date: datetime.datetime | Unset
+        if isinstance(_start_date, Unset):
             start_date = UNSET
         else:
             start_date = isoparse(_start_date)
 
         _end_date = d.pop("endDate", UNSET)
-        end_date: Union[Unset, datetime.datetime]
-        if isinstance(_end_date, Unset) or _end_date is None:
+        end_date: datetime.datetime | Unset
+        if isinstance(_end_date, Unset):
             end_date = UNSET
         else:
             end_date = isoparse(_end_date)
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
-        day_of_week: Union[Unset, TariffRestrictionDayOfWeek]
-        if isinstance(_day_of_week, Unset) or _day_of_week is None:
+        day_of_week: TariffRestrictionDayOfWeek | Unset
+        if isinstance(_day_of_week, Unset):
             day_of_week = UNSET
         else:
             day_of_week = TariffRestrictionDayOfWeek(_day_of_week)
@@ -110,7 +105,7 @@ class TariffRestriction:
         return tariff_restriction
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:
