@@ -334,7 +334,7 @@ class SessionDto:
 
         _session_location = d.pop("sessionLocation", UNSET)
         session_location: SessionLocationDto | Unset
-        if isinstance(_session_location, Unset):
+        if isinstance(_session_location, Unset) or _session_location is None:
             session_location = UNSET
         else:
             session_location = SessionLocationDto.from_dict(_session_location)
@@ -343,7 +343,7 @@ class SessionDto:
 
         _started_by_info = d.pop("startedByInfo", UNSET)
         started_by_info: StartedByInfoDto | Unset
-        if isinstance(_started_by_info, Unset):
+        if isinstance(_started_by_info, Unset) or _started_by_info is None:
             started_by_info = UNSET
         else:
             started_by_info = StartedByInfoDto.from_dict(_started_by_info)
@@ -352,7 +352,7 @@ class SessionDto:
 
         _session_start = d.pop("sessionStart", UNSET)
         session_start: datetime.datetime | Unset
-        if isinstance(_session_start, Unset):
+        if isinstance(_session_start, Unset) or _session_start is None:
             session_start = UNSET
         else:
             session_start = isoparse(_session_start)
@@ -375,28 +375,28 @@ class SessionDto:
 
         _session_stop = d.pop("sessionStop", UNSET)
         session_stop: datetime.datetime | Unset
-        if isinstance(_session_stop, Unset):
+        if isinstance(_session_stop, Unset) or _session_stop is None:
             session_stop = UNSET
         else:
             session_stop = isoparse(_session_stop)
 
         _status = d.pop("status", UNSET)
         status: SessionDtoStatus | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status, Unset) or _status is None:
             status = UNSET
         else:
             status = SessionDtoStatus(_status)
 
         _approval_status = d.pop("approvalStatus", UNSET)
         approval_status: SessionDtoApprovalStatus | Unset
-        if isinstance(_approval_status, Unset):
+        if isinstance(_approval_status, Unset) or _approval_status is None:
             approval_status = UNSET
         else:
             approval_status = SessionDtoApprovalStatus(_approval_status)
 
         _review_scenario_type = d.pop("reviewScenarioType", UNSET)
         review_scenario_type: SessionDtoReviewScenarioType | Unset
-        if isinstance(_review_scenario_type, Unset):
+        if isinstance(_review_scenario_type, Unset) or _review_scenario_type is None:
             review_scenario_type = UNSET
         else:
             review_scenario_type = SessionDtoReviewScenarioType(_review_scenario_type)
@@ -407,14 +407,14 @@ class SessionDto:
 
         _created = d.pop("created", UNSET)
         created: datetime.datetime | Unset
-        if isinstance(_created, Unset):
+        if isinstance(_created, Unset) or _created is None:
             created = UNSET
         else:
             created = isoparse(_created)
 
         _last_updated = d.pop("lastUpdated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated, Unset) or _last_updated is None:
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
@@ -427,14 +427,14 @@ class SessionDto:
 
         _tariff_info = d.pop("tariffInfo", UNSET)
         tariff_info: TariffInfoDto | Unset
-        if isinstance(_tariff_info, Unset):
+        if isinstance(_tariff_info, Unset) or _tariff_info is None:
             tariff_info = UNSET
         else:
             tariff_info = TariffInfoDto.from_dict(_tariff_info)
 
         _price_info = d.pop("priceInfo", UNSET)
         price_info: PriceInfoDto | Unset
-        if isinstance(_price_info, Unset):
+        if isinstance(_price_info, Unset) or _price_info is None:
             price_info = UNSET
         else:
             price_info = PriceInfoDto.from_dict(_price_info)
@@ -451,7 +451,7 @@ class SessionDto:
 
         _thresholds = d.pop("thresholds", UNSET)
         thresholds: SessionThresholdsDto | Unset
-        if isinstance(_thresholds, Unset):
+        if isinstance(_thresholds, Unset) or _thresholds is None:
             thresholds = UNSET
         else:
             thresholds = SessionThresholdsDto.from_dict(_thresholds)
@@ -462,14 +462,14 @@ class SessionDto:
 
         _parking_time_start = d.pop("parkingTimeStart", UNSET)
         parking_time_start: datetime.datetime | Unset
-        if isinstance(_parking_time_start, Unset):
+        if isinstance(_parking_time_start, Unset) or _parking_time_start is None:
             parking_time_start = UNSET
         else:
             parking_time_start = isoparse(_parking_time_start)
 
         _parking_time_always_active_start = d.pop("parkingTimeAlwaysActiveStart", UNSET)
         parking_time_always_active_start: datetime.datetime | Unset
-        if isinstance(_parking_time_always_active_start, Unset):
+        if isinstance(_parking_time_always_active_start, Unset) or _parking_time_always_active_start is None:
             parking_time_always_active_start = UNSET
         else:
             parking_time_always_active_start = isoparse(_parking_time_always_active_start)

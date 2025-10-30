@@ -79,21 +79,21 @@ class StartedByInfoDto:
         d = dict(src_dict)
         _token_info = d.pop("tokenInfo", UNSET)
         token_info: StartedByTokenDto | Unset
-        if isinstance(_token_info, Unset):
+        if isinstance(_token_info, Unset) or _token_info is None:
             token_info = UNSET
         else:
             token_info = StartedByTokenDto.from_dict(_token_info)
 
         _roaming_platform_type = d.pop("roamingPlatformType", UNSET)
         roaming_platform_type: StartedByInfoDtoRoamingPlatformType | Unset
-        if isinstance(_roaming_platform_type, Unset):
+        if isinstance(_roaming_platform_type, Unset) or _roaming_platform_type is None:
             roaming_platform_type = UNSET
         else:
             roaming_platform_type = StartedByInfoDtoRoamingPlatformType(_roaming_platform_type)
 
         _authorization_state = d.pop("authorizationState", UNSET)
         authorization_state: StartedByInfoDtoAuthorizationState | Unset
-        if isinstance(_authorization_state, Unset):
+        if isinstance(_authorization_state, Unset) or _authorization_state is None:
             authorization_state = UNSET
         else:
             authorization_state = StartedByInfoDtoAuthorizationState(_authorization_state)

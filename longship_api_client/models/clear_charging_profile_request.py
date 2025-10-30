@@ -67,7 +67,7 @@ class ClearChargingProfileRequest:
 
         _charging_profile_purpose = d.pop("chargingProfilePurpose", UNSET)
         charging_profile_purpose: ClearChargingProfileRequestChargingProfilePurpose | Unset
-        if isinstance(_charging_profile_purpose, Unset):
+        if isinstance(_charging_profile_purpose, Unset) or _charging_profile_purpose is None:
             charging_profile_purpose = UNSET
         else:
             charging_profile_purpose = ClearChargingProfileRequestChargingProfilePurpose(_charging_profile_purpose)

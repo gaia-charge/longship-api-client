@@ -82,14 +82,14 @@ class SetVariableDataType:
 
         _custom_data = d.pop("customData", UNSET)
         custom_data: CustomDataType | Unset
-        if isinstance(_custom_data, Unset):
+        if isinstance(_custom_data, Unset) or _custom_data is None:
             custom_data = UNSET
         else:
             custom_data = CustomDataType.from_dict(_custom_data)
 
         _attribute_type = d.pop("attributeType", UNSET)
         attribute_type: SetVariableDataTypeAttributeType | Unset
-        if isinstance(_attribute_type, Unset):
+        if isinstance(_attribute_type, Unset) or _attribute_type is None:
             attribute_type = UNSET
         else:
             attribute_type = SetVariableDataTypeAttributeType(_attribute_type)

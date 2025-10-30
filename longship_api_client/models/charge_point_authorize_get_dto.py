@@ -105,35 +105,35 @@ class ChargePointAuthorizeGetDto:
 
         _created = d.pop("created", UNSET)
         created: datetime.datetime | Unset
-        if isinstance(_created, Unset):
+        if isinstance(_created, Unset) or _created is None:
             created = UNSET
         else:
             created = isoparse(_created)
 
         _token_info = d.pop("tokenInfo", UNSET)
         token_info: TokenInfoDto | Unset
-        if isinstance(_token_info, Unset):
+        if isinstance(_token_info, Unset) or _token_info is None:
             token_info = UNSET
         else:
             token_info = TokenInfoDto.from_dict(_token_info)
 
         _authorization_request_type = d.pop("authorizationRequestType", UNSET)
         authorization_request_type: ChargePointAuthorizeGetDtoAuthorizationRequestType | Unset
-        if isinstance(_authorization_request_type, Unset):
+        if isinstance(_authorization_request_type, Unset) or _authorization_request_type is None:
             authorization_request_type = UNSET
         else:
             authorization_request_type = ChargePointAuthorizeGetDtoAuthorizationRequestType(_authorization_request_type)
 
         _authorization_result = d.pop("authorizationResult", UNSET)
         authorization_result: AuthorizationResultDto | Unset
-        if isinstance(_authorization_result, Unset):
+        if isinstance(_authorization_result, Unset) or _authorization_result is None:
             authorization_result = UNSET
         else:
             authorization_result = AuthorizationResultDto.from_dict(_authorization_result)
 
         _context = d.pop("context", UNSET)
         context: AuthorizationContextDetailsDto | Unset
-        if isinstance(_context, Unset):
+        if isinstance(_context, Unset) or _context is None:
             context = UNSET
         else:
             context = AuthorizationContextDetailsDto.from_dict(_context)

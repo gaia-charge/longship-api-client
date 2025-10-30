@@ -318,21 +318,21 @@ class TariffDto:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated, Unset) or _last_updated is None:
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
 
         _usage_type = d.pop("usageType", UNSET)
         usage_type: TariffDtoUsageType | Unset
-        if isinstance(_usage_type, Unset):
+        if isinstance(_usage_type, Unset) or _usage_type is None:
             usage_type = UNSET
         else:
             usage_type = TariffDtoUsageType(_usage_type)
 
         _tariff_type = d.pop("tariffType", UNSET)
         tariff_type: TariffDtoTariffType | Unset
-        if isinstance(_tariff_type, Unset):
+        if isinstance(_tariff_type, Unset) or _tariff_type is None:
             tariff_type = UNSET
         else:
             tariff_type = TariffDtoTariffType(_tariff_type)
@@ -351,7 +351,7 @@ class TariffDto:
 
         _private_emp_tariff = d.pop("privateEmpTariff", UNSET)
         private_emp_tariff: PrivateEmpTariffDto | Unset
-        if isinstance(_private_emp_tariff, Unset):
+        if isinstance(_private_emp_tariff, Unset) or _private_emp_tariff is None:
             private_emp_tariff = UNSET
         else:
             private_emp_tariff = PrivateEmpTariffDto.from_dict(_private_emp_tariff)
@@ -388,14 +388,14 @@ class TariffDto:
 
         _deleted = d.pop("deleted", UNSET)
         deleted: datetime.datetime | Unset
-        if isinstance(_deleted, Unset):
+        if isinstance(_deleted, Unset) or _deleted is None:
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)
 
         _reimburse_type = d.pop("reimburseType", UNSET)
         reimburse_type: TariffDtoReimburseType | Unset
-        if isinstance(_reimburse_type, Unset):
+        if isinstance(_reimburse_type, Unset) or _reimburse_type is None:
             reimburse_type = UNSET
         else:
             reimburse_type = TariffDtoReimburseType(_reimburse_type)

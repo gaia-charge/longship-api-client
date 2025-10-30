@@ -46,7 +46,7 @@ class EnvironmentalImpactDto:
         d = dict(src_dict)
         _category = d.pop("category", UNSET)
         category: EnvironmentalImpactDtoCategory | Unset
-        if isinstance(_category, Unset):
+        if isinstance(_category, Unset) or _category is None:
             category = UNSET
         else:
             category = EnvironmentalImpactDtoCategory(_category)

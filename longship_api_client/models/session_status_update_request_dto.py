@@ -56,7 +56,7 @@ class SessionStatusUpdateRequestDto:
         d = dict(src_dict)
         _status = d.pop("status", UNSET)
         status: SessionStatusUpdateRequestDtoStatus | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status, Unset) or _status is None:
             status = UNSET
         else:
             status = SessionStatusUpdateRequestDtoStatus(_status)
@@ -65,7 +65,7 @@ class SessionStatusUpdateRequestDto:
 
         _session_stop = d.pop("sessionStop", UNSET)
         session_stop: datetime.datetime | Unset
-        if isinstance(_session_stop, Unset):
+        if isinstance(_session_stop, Unset) or _session_stop is None:
             session_stop = UNSET
         else:
             session_stop = isoparse(_session_stop)

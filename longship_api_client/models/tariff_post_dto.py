@@ -217,21 +217,21 @@ class TariffPostDto:
 
         _usage_type = d.pop("usageType", UNSET)
         usage_type: TariffPostDtoUsageType | Unset
-        if isinstance(_usage_type, Unset):
+        if isinstance(_usage_type, Unset) or _usage_type is None:
             usage_type = UNSET
         else:
             usage_type = TariffPostDtoUsageType(_usage_type)
 
         _tariff_type = d.pop("tariffType", UNSET)
         tariff_type: TariffPostDtoTariffType | Unset
-        if isinstance(_tariff_type, Unset):
+        if isinstance(_tariff_type, Unset) or _tariff_type is None:
             tariff_type = UNSET
         else:
             tariff_type = TariffPostDtoTariffType(_tariff_type)
 
         _private_emp_tariff = d.pop("privateEmpTariff", UNSET)
         private_emp_tariff: PrivateEmpTariffDto | Unset
-        if isinstance(_private_emp_tariff, Unset):
+        if isinstance(_private_emp_tariff, Unset) or _private_emp_tariff is None:
             private_emp_tariff = UNSET
         else:
             private_emp_tariff = PrivateEmpTariffDto.from_dict(_private_emp_tariff)
@@ -267,7 +267,7 @@ class TariffPostDto:
 
         _reimburse_type = d.pop("reimburseType", UNSET)
         reimburse_type: TariffPostDtoReimburseType | Unset
-        if isinstance(_reimburse_type, Unset):
+        if isinstance(_reimburse_type, Unset) or _reimburse_type is None:
             reimburse_type = UNSET
         else:
             reimburse_type = TariffPostDtoReimburseType(_reimburse_type)

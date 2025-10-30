@@ -65,7 +65,7 @@ class PricingElement:
 
         _tariff_restriction = d.pop("tariffRestriction", UNSET)
         tariff_restriction: TariffRestriction | Unset
-        if isinstance(_tariff_restriction, Unset):
+        if isinstance(_tariff_restriction, Unset) or _tariff_restriction is None:
             tariff_restriction = UNSET
         else:
             tariff_restriction = TariffRestriction.from_dict(_tariff_restriction)

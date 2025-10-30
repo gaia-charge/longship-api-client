@@ -74,7 +74,7 @@ class ImageDto:
 
         _category = d.pop("category", UNSET)
         category: ImageDtoCategory | Unset
-        if isinstance(_category, Unset):
+        if isinstance(_category, Unset) or _category is None:
             category = UNSET
         else:
             category = ImageDtoCategory(_category)

@@ -340,7 +340,7 @@ class LocationPostDto:
 
         _parking_type = d.pop("parkingType", UNSET)
         parking_type: LocationPostDtoParkingType | Unset
-        if isinstance(_parking_type, Unset):
+        if isinstance(_parking_type, Unset) or _parking_type is None:
             parking_type = UNSET
         else:
             parking_type = LocationPostDtoParkingType(_parking_type)
@@ -361,21 +361,21 @@ class LocationPostDto:
 
         _operator = d.pop("operator", UNSET)
         operator: BusinessDetailsDto | Unset
-        if isinstance(_operator, Unset):
+        if isinstance(_operator, Unset) or _operator is None:
             operator = UNSET
         else:
             operator = BusinessDetailsDto.from_dict(_operator)
 
         _suboperator = d.pop("suboperator", UNSET)
         suboperator: BusinessDetailsDto | Unset
-        if isinstance(_suboperator, Unset):
+        if isinstance(_suboperator, Unset) or _suboperator is None:
             suboperator = UNSET
         else:
             suboperator = BusinessDetailsDto.from_dict(_suboperator)
 
         _owner = d.pop("owner", UNSET)
         owner: BusinessDetailsDto | Unset
-        if isinstance(_owner, Unset):
+        if isinstance(_owner, Unset) or _owner is None:
             owner = UNSET
         else:
             owner = BusinessDetailsDto.from_dict(_owner)
@@ -389,7 +389,7 @@ class LocationPostDto:
 
         _opening_times = d.pop("openingTimes", UNSET)
         opening_times: HoursDto | Unset
-        if isinstance(_opening_times, Unset):
+        if isinstance(_opening_times, Unset) or _opening_times is None:
             opening_times = UNSET
         else:
             opening_times = HoursDto.from_dict(_opening_times)
@@ -405,7 +405,7 @@ class LocationPostDto:
 
         _energy_mix = d.pop("energyMix", UNSET)
         energy_mix: EnergyMixDto | Unset
-        if isinstance(_energy_mix, Unset):
+        if isinstance(_energy_mix, Unset) or _energy_mix is None:
             energy_mix = UNSET
         else:
             energy_mix = EnergyMixDto.from_dict(_energy_mix)
@@ -414,7 +414,7 @@ class LocationPostDto:
 
         _reimburse_info = d.pop("reimburseInfo", UNSET)
         reimburse_info: ReimburseInfoDto | Unset
-        if isinstance(_reimburse_info, Unset):
+        if isinstance(_reimburse_info, Unset) or _reimburse_info is None:
             reimburse_info = UNSET
         else:
             reimburse_info = ReimburseInfoDto.from_dict(_reimburse_info)

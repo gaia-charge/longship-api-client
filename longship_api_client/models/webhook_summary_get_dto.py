@@ -92,14 +92,14 @@ class WebhookSummaryGetDto:
 
         _created = d.pop("created", UNSET)
         created: datetime.datetime | Unset
-        if isinstance(_created, Unset):
+        if isinstance(_created, Unset) or _created is None:
             created = UNSET
         else:
             created = isoparse(_created)
 
         _updated = d.pop("updated", UNSET)
         updated: datetime.datetime | Unset
-        if isinstance(_updated, Unset):
+        if isinstance(_updated, Unset) or _updated is None:
             updated = UNSET
         else:
             updated = isoparse(_updated)

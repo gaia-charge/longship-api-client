@@ -55,14 +55,14 @@ class AuthorizationContextDetailsDto:
         d = dict(src_dict)
         _charger = d.pop("charger", UNSET)
         charger: AuthorizationChargerContextDto | Unset
-        if isinstance(_charger, Unset):
+        if isinstance(_charger, Unset) or _charger is None:
             charger = UNSET
         else:
             charger = AuthorizationChargerContextDto.from_dict(_charger)
 
         _tenant = d.pop("tenant", UNSET)
         tenant: AuthorizationTenantContextDto | Unset
-        if isinstance(_tenant, Unset):
+        if isinstance(_tenant, Unset) or _tenant is None:
             tenant = UNSET
         else:
             tenant = AuthorizationTenantContextDto.from_dict(_tenant)

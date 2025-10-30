@@ -65,7 +65,7 @@ class SetVariablesRequest:
 
         _custom_data = d.pop("customData", UNSET)
         custom_data: CustomDataType | Unset
-        if isinstance(_custom_data, Unset):
+        if isinstance(_custom_data, Unset) or _custom_data is None:
             custom_data = UNSET
         else:
             custom_data = CustomDataType.from_dict(_custom_data)

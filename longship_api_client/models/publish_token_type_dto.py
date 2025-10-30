@@ -66,7 +66,7 @@ class PublishTokenTypeDto:
 
         _type_ = d.pop("type", UNSET)
         type_: PublishTokenTypeDtoType | Unset
-        if isinstance(_type_, Unset):
+        if isinstance(_type_, Unset) or _type_ is None:
             type_ = UNSET
         else:
             type_ = PublishTokenTypeDtoType(_type_)

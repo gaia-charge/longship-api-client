@@ -65,7 +65,7 @@ class ChargingPeriodDto:
         d = dict(src_dict)
         _timestamp = d.pop("timestamp", UNSET)
         timestamp: datetime.datetime | Unset
-        if isinstance(_timestamp, Unset):
+        if isinstance(_timestamp, Unset) or _timestamp is None:
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)

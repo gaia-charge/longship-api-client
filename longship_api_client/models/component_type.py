@@ -71,14 +71,14 @@ class ComponentType:
 
         _custom_data = d.pop("customData", UNSET)
         custom_data: CustomDataType | Unset
-        if isinstance(_custom_data, Unset):
+        if isinstance(_custom_data, Unset) or _custom_data is None:
             custom_data = UNSET
         else:
             custom_data = CustomDataType.from_dict(_custom_data)
 
         _evse = d.pop("evse", UNSET)
         evse: EvseType | Unset
-        if isinstance(_evse, Unset):
+        if isinstance(_evse, Unset) or _evse is None:
             evse = UNSET
         else:
             evse = EvseType.from_dict(_evse)

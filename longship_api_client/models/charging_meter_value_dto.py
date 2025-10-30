@@ -66,7 +66,7 @@ class ChargingMeterValueDto:
         d = dict(src_dict)
         _timestamp = d.pop("timestamp", UNSET)
         timestamp: datetime.datetime | Unset
-        if isinstance(_timestamp, Unset):
+        if isinstance(_timestamp, Unset) or _timestamp is None:
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)
@@ -75,14 +75,14 @@ class ChargingMeterValueDto:
 
         _measurand = d.pop("measurand", UNSET)
         measurand: ChargingMeterValueDtoMeasurand | Unset
-        if isinstance(_measurand, Unset):
+        if isinstance(_measurand, Unset) or _measurand is None:
             measurand = UNSET
         else:
             measurand = ChargingMeterValueDtoMeasurand(_measurand)
 
         _unit = d.pop("unit", UNSET)
         unit: ChargingMeterValueDtoUnit | Unset
-        if isinstance(_unit, Unset):
+        if isinstance(_unit, Unset) or _unit is None:
             unit = UNSET
         else:
             unit = ChargingMeterValueDtoUnit(_unit)

@@ -191,14 +191,14 @@ class DynamicTariffGetDto:
 
         _modified = d.pop("modified", UNSET)
         modified: datetime.datetime | Unset
-        if isinstance(_modified, Unset):
+        if isinstance(_modified, Unset) or _modified is None:
             modified = UNSET
         else:
             modified = isoparse(_modified)
 
         _deleted = d.pop("deleted", UNSET)
         deleted: datetime.datetime | Unset
-        if isinstance(_deleted, Unset):
+        if isinstance(_deleted, Unset) or _deleted is None:
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)

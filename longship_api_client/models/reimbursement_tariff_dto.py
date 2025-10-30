@@ -184,7 +184,7 @@ class ReimbursementTariffDto:
 
         _last_updated = d.pop("lastUpdated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated, Unset) or _last_updated is None:
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
@@ -193,14 +193,14 @@ class ReimbursementTariffDto:
 
         _tariff_type = d.pop("tariffType", UNSET)
         tariff_type: ReimbursementTariffDtoTariffType | Unset
-        if isinstance(_tariff_type, Unset):
+        if isinstance(_tariff_type, Unset) or _tariff_type is None:
             tariff_type = UNSET
         else:
             tariff_type = ReimbursementTariffDtoTariffType(_tariff_type)
 
         _usage_type = d.pop("usageType", UNSET)
         usage_type: ReimbursementTariffDtoUsageType | Unset
-        if isinstance(_usage_type, Unset):
+        if isinstance(_usage_type, Unset) or _usage_type is None:
             usage_type = UNSET
         else:
             usage_type = ReimbursementTariffDtoUsageType(_usage_type)
@@ -217,7 +217,7 @@ class ReimbursementTariffDto:
 
         _deleted = d.pop("deleted", UNSET)
         deleted: datetime.datetime | Unset
-        if isinstance(_deleted, Unset):
+        if isinstance(_deleted, Unset) or _deleted is None:
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)

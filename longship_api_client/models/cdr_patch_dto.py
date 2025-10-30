@@ -40,7 +40,7 @@ class CdrPatchDto:
         d = dict(src_dict)
         _approval_status = d.pop("approvalStatus", UNSET)
         approval_status: CdrPatchDtoApprovalStatus | Unset
-        if isinstance(_approval_status, Unset):
+        if isinstance(_approval_status, Unset) or _approval_status is None:
             approval_status = UNSET
         else:
             approval_status = CdrPatchDtoApprovalStatus(_approval_status)

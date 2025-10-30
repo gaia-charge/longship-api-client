@@ -46,7 +46,7 @@ class EnergySourceDto:
         d = dict(src_dict)
         _source = d.pop("source", UNSET)
         source: EnergySourceDtoSource | Unset
-        if isinstance(_source, Unset):
+        if isinstance(_source, Unset) or _source is None:
             source = UNSET
         else:
             source = EnergySourceDtoSource(_source)

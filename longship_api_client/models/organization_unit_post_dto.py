@@ -181,7 +181,7 @@ class OrganizationUnitPostDto:
 
         _ou_type = d.pop("ouType", UNSET)
         ou_type: OrganizationUnitPostDtoOuType | Unset
-        if isinstance(_ou_type, Unset):
+        if isinstance(_ou_type, Unset) or _ou_type is None:
             ou_type = UNSET
         else:
             ou_type = OrganizationUnitPostDtoOuType(_ou_type)
@@ -224,7 +224,7 @@ class OrganizationUnitPostDto:
 
         _financial_details = d.pop("financialDetails", UNSET)
         financial_details: OrganizationUnitFinancialDetailsDto | Unset
-        if isinstance(_financial_details, Unset):
+        if isinstance(_financial_details, Unset) or _financial_details is None:
             financial_details = UNSET
         else:
             financial_details = OrganizationUnitFinancialDetailsDto.from_dict(_financial_details)

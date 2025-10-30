@@ -74,14 +74,14 @@ class SessionThresholdValueDtoDecimal:
 
         _threshold_hit_outcome = d.pop("thresholdHitOutcome", UNSET)
         threshold_hit_outcome: SessionThresholdValueDtoDecimalThresholdHitOutcome | Unset
-        if isinstance(_threshold_hit_outcome, Unset):
+        if isinstance(_threshold_hit_outcome, Unset) or _threshold_hit_outcome is None:
             threshold_hit_outcome = UNSET
         else:
             threshold_hit_outcome = SessionThresholdValueDtoDecimalThresholdHitOutcome(_threshold_hit_outcome)
 
         _status = d.pop("status", UNSET)
         status: SessionThresholdValueDtoDecimalStatus | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status, Unset) or _status is None:
             status = UNSET
         else:
             status = SessionThresholdValueDtoDecimalStatus(_status)

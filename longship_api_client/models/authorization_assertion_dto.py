@@ -58,7 +58,7 @@ class AuthorizationAssertionDto:
         d = dict(src_dict)
         _auth_scenario_type = d.pop("authScenarioType", UNSET)
         auth_scenario_type: AuthorizationAssertionDtoAuthScenarioType | Unset
-        if isinstance(_auth_scenario_type, Unset):
+        if isinstance(_auth_scenario_type, Unset) or _auth_scenario_type is None:
             auth_scenario_type = UNSET
         else:
             auth_scenario_type = AuthorizationAssertionDtoAuthScenarioType(_auth_scenario_type)
@@ -67,7 +67,7 @@ class AuthorizationAssertionDto:
 
         _status = d.pop("status", UNSET)
         status: AuthorizationAssertionDtoStatus | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status, Unset) or _status is None:
             status = UNSET
         else:
             status = AuthorizationAssertionDtoStatus(_status)

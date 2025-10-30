@@ -74,14 +74,14 @@ class SessionThresholdValueDtoInt32:
 
         _threshold_hit_outcome = d.pop("thresholdHitOutcome", UNSET)
         threshold_hit_outcome: SessionThresholdValueDtoInt32ThresholdHitOutcome | Unset
-        if isinstance(_threshold_hit_outcome, Unset):
+        if isinstance(_threshold_hit_outcome, Unset) or _threshold_hit_outcome is None:
             threshold_hit_outcome = UNSET
         else:
             threshold_hit_outcome = SessionThresholdValueDtoInt32ThresholdHitOutcome(_threshold_hit_outcome)
 
         _status = d.pop("status", UNSET)
         status: SessionThresholdValueDtoInt32Status | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status, Unset) or _status is None:
             status = UNSET
         else:
             status = SessionThresholdValueDtoInt32Status(_status)

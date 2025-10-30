@@ -52,7 +52,7 @@ class TariffAssertionDto:
         d = dict(src_dict)
         _tariff_type = d.pop("tariffType", UNSET)
         tariff_type: TariffAssertionDtoTariffType | Unset
-        if isinstance(_tariff_type, Unset):
+        if isinstance(_tariff_type, Unset) or _tariff_type is None:
             tariff_type = UNSET
         else:
             tariff_type = TariffAssertionDtoTariffType(_tariff_type)

@@ -69,14 +69,14 @@ class ConnectorOperationalStatusDto:
 
         _operational_status = d.pop("operationalStatus", UNSET)
         operational_status: ConnectorOperationalStatusDtoOperationalStatus | Unset
-        if isinstance(_operational_status, Unset):
+        if isinstance(_operational_status, Unset) or _operational_status is None:
             operational_status = UNSET
         else:
             operational_status = ConnectorOperationalStatusDtoOperationalStatus(_operational_status)
 
         _timestamp = d.pop("timestamp", UNSET)
         timestamp: datetime.datetime | Unset
-        if isinstance(_timestamp, Unset):
+        if isinstance(_timestamp, Unset) or _timestamp is None:
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)

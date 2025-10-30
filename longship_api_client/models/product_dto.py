@@ -126,21 +126,21 @@ class ProductDto:
 
         _modified = d.pop("modified", UNSET)
         modified: datetime.datetime | Unset
-        if isinstance(_modified, Unset):
+        if isinstance(_modified, Unset) or _modified is None:
             modified = UNSET
         else:
             modified = isoparse(_modified)
 
         _deleted = d.pop("deleted", UNSET)
         deleted: datetime.datetime | Unset
-        if isinstance(_deleted, Unset):
+        if isinstance(_deleted, Unset) or _deleted is None:
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)
 
         _valid_to = d.pop("validTo", UNSET)
         valid_to: datetime.datetime | Unset
-        if isinstance(_valid_to, Unset):
+        if isinstance(_valid_to, Unset) or _valid_to is None:
             valid_to = UNSET
         else:
             valid_to = isoparse(_valid_to)

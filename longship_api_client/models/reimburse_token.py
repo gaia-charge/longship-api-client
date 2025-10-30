@@ -90,14 +90,14 @@ class ReimburseToken:
 
         _created_timestamp = d.pop("createdTimestamp", UNSET)
         created_timestamp: datetime.datetime | Unset
-        if isinstance(_created_timestamp, Unset):
+        if isinstance(_created_timestamp, Unset) or _created_timestamp is None:
             created_timestamp = UNSET
         else:
             created_timestamp = isoparse(_created_timestamp)
 
         _valid_from = d.pop("validFrom", UNSET)
         valid_from: datetime.datetime | Unset
-        if isinstance(_valid_from, Unset):
+        if isinstance(_valid_from, Unset) or _valid_from is None:
             valid_from = UNSET
         else:
             valid_from = isoparse(_valid_from)

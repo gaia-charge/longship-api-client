@@ -203,7 +203,7 @@ class TariffPutDto:
 
         _private_emp_tariff = d.pop("privateEmpTariff", UNSET)
         private_emp_tariff: PrivateEmpTariffDto | Unset
-        if isinstance(_private_emp_tariff, Unset):
+        if isinstance(_private_emp_tariff, Unset) or _private_emp_tariff is None:
             private_emp_tariff = UNSET
         else:
             private_emp_tariff = PrivateEmpTariffDto.from_dict(_private_emp_tariff)
@@ -237,14 +237,14 @@ class TariffPutDto:
 
         _deleted = d.pop("deleted", UNSET)
         deleted: datetime.datetime | Unset
-        if isinstance(_deleted, Unset):
+        if isinstance(_deleted, Unset) or _deleted is None:
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)
 
         _reimburse_type = d.pop("reimburseType", UNSET)
         reimburse_type: TariffPutDtoReimburseType | Unset
-        if isinstance(_reimburse_type, Unset):
+        if isinstance(_reimburse_type, Unset) or _reimburse_type is None:
             reimburse_type = UNSET
         else:
             reimburse_type = TariffPutDtoReimburseType(_reimburse_type)

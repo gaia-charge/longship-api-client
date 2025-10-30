@@ -55,7 +55,7 @@ class CustomDataType:
 
         _additional_properties = d.pop("additionalProperties", UNSET)
         additional_properties: CustomDataTypeAdditionalProperties | Unset
-        if isinstance(_additional_properties, Unset):
+        if isinstance(_additional_properties, Unset) or _additional_properties is None:
             additional_properties = UNSET
         else:
             additional_properties = CustomDataTypeAdditionalProperties.from_dict(_additional_properties)

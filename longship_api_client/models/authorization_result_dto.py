@@ -79,14 +79,14 @@ class AuthorizationResultDto:
 
         _status = d.pop("status", UNSET)
         status: AuthorizationResultDtoStatus | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status, Unset) or _status is None:
             status = UNSET
         else:
             status = AuthorizationResultDtoStatus(_status)
 
         _reason = d.pop("reason", UNSET)
         reason: AuthorizationResultDtoReason | Unset
-        if isinstance(_reason, Unset):
+        if isinstance(_reason, Unset) or _reason is None:
             reason = UNSET
         else:
             reason = AuthorizationResultDtoReason(_reason)

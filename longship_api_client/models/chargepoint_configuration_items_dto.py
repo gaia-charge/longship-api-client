@@ -113,35 +113,35 @@ class ChargepointConfigurationItemsDto:
 
         _item_reference = d.pop("itemReference", UNSET)
         item_reference: ItemReferenceDto | Unset
-        if isinstance(_item_reference, Unset):
+        if isinstance(_item_reference, Unset) or _item_reference is None:
             item_reference = UNSET
         else:
             item_reference = ItemReferenceDto.from_dict(_item_reference)
 
         _item_characteristics = d.pop("itemCharacteristics", UNSET)
         item_characteristics: ItemCharacteristicsDto | Unset
-        if isinstance(_item_characteristics, Unset):
+        if isinstance(_item_characteristics, Unset) or _item_characteristics is None:
             item_characteristics = UNSET
         else:
             item_characteristics = ItemCharacteristicsDto.from_dict(_item_characteristics)
 
         _created = d.pop("created", UNSET)
         created: datetime.datetime | Unset
-        if isinstance(_created, Unset):
+        if isinstance(_created, Unset) or _created is None:
             created = UNSET
         else:
             created = isoparse(_created)
 
         _modified = d.pop("modified", UNSET)
         modified: datetime.datetime | Unset
-        if isinstance(_modified, Unset):
+        if isinstance(_modified, Unset) or _modified is None:
             modified = UNSET
         else:
             modified = isoparse(_modified)
 
         _deleted = d.pop("deleted", UNSET)
         deleted: datetime.datetime | Unset
-        if isinstance(_deleted, Unset):
+        if isinstance(_deleted, Unset) or _deleted is None:
             deleted = UNSET
         else:
             deleted = isoparse(_deleted)

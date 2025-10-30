@@ -65,7 +65,7 @@ class TariffDistributionHistoryDto:
         d = dict(src_dict)
         _valid_from = d.pop("validFrom", UNSET)
         valid_from: datetime.datetime | Unset
-        if isinstance(_valid_from, Unset):
+        if isinstance(_valid_from, Unset) or _valid_from is None:
             valid_from = UNSET
         else:
             valid_from = isoparse(_valid_from)
