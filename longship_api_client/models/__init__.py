@@ -257,6 +257,7 @@ from .tariff_dto_reimburse_type import TariffDtoReimburseType
 from .tariff_dto_tariff_type import TariffDtoTariffType
 from .tariff_dto_usage_type import TariffDtoUsageType
 from .tariff_info_dto import TariffInfoDto
+from .tariff_info_dto_tariff_type import TariffInfoDtoTariffType
 from .tariff_post_dto import TariffPostDto
 from .tariff_post_dto_reimburse_type import TariffPostDtoReimburseType
 from .tariff_post_dto_tariff_type import TariffPostDtoTariffType
@@ -536,6 +537,7 @@ __all__ = (
     "TariffDtoTariffType",
     "TariffDtoUsageType",
     "TariffInfoDto",
+    "TariffInfoDtoTariffType",
     "TariffPostDto",
     "TariffPostDtoReimburseType",
     "TariffPostDtoTariffType",

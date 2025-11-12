@@ -6,6 +6,7 @@ class TariffAssertionDtoTariffType(str, Enum):
     DYNAMICTARIFF = "DynamicTariff"
     PRIVATETARIFF = "PrivateTariff"
     REIMBURSEMENTTARIFF = "ReimbursementTariff"
+    SELLCUSTOMTARIFF = "SellCustomTariff"
     SELLTARIFF = "SellTariff"
 
     def __str__(self) -> str:

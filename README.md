@@ -99,5 +99,5 @@ If you want to install this client into another project without publishing it (e
 This client was generated with [`openapi-python-client`](https://pypi.org/project/openapi-python-client/) and to update it to the latest version of the Longship API, you need to download the Swagger configuration to a JSON file and run following in a directory one level above this repo:
 
 ```
-openapi-python-client update --path longship-api-client/fixtures/longship_24-06-23.json
+openapi-python-client generate --path longship-api-client/fixtures/longship_24-06-23.json
 ```

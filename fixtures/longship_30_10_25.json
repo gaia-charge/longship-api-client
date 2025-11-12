@@ -22252,7 +22252,8 @@
                             "PrivateTariff",
                             "SellTariff",
                             "DefaultTariff",
-                            "DynamicTariff"
+                            "DynamicTariff",
+                            "SellCustomTariff"
                         ],
                         "type": "string",
                         "default": "ReimbursementTariff"

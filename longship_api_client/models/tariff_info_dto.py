@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.tariff_info_dto_tariff_type import TariffInfoDtoTariffType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -30,6 +31,7 @@ class TariffInfoDto:
         time_tariff (float | Unset):
         time_step_size_in_minutes (int | Unset):
         time_grace_period_in_minutes (int | Unset):
+        tariff_type (TariffInfoDtoTariffType | Unset):  Default: TariffInfoDtoTariffType.REIMBURSEMENTTARIFF.
         assertions (list[TariffAssertionDto] | Unset):
     """
 
@@ -44,6 +46,7 @@ class TariffInfoDto:
     time_tariff: float | Unset = UNSET
     time_step_size_in_minutes: int | Unset = UNSET
     time_grace_period_in_minutes: int | Unset = UNSET
+    tariff_type: TariffInfoDtoTariffType | Unset = TariffInfoDtoTariffType.REIMBURSEMENTTARIFF
     assertions: list[TariffAssertionDto] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -69,6 +72,10 @@ class TariffInfoDto:
         time_step_size_in_minutes = self.time_step_size_in_minutes
 
         time_grace_period_in_minutes = self.time_grace_period_in_minutes
+
+        tariff_type: str | Unset = UNSET
+        if not isinstance(self.tariff_type, Unset):
+            tariff_type = self.tariff_type.value
 
         assertions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.assertions, Unset):
@@ -102,6 +109,8 @@ class TariffInfoDto:
             field_dict["timeStepSizeInMinutes"] = time_step_size_in_minutes
         if time_grace_period_in_minutes is not UNSET:
             field_dict["timeGracePeriodInMinutes"] = time_grace_period_in_minutes
+        if tariff_type is not UNSET:
+            field_dict["tariffType"] = tariff_type
         if assertions is not UNSET:
             field_dict["assertions"] = assertions
 
@@ -134,6 +143,13 @@ class TariffInfoDto:
 
         time_grace_period_in_minutes = d.pop("timeGracePeriodInMinutes", UNSET)
 
+        _tariff_type = d.pop("tariffType", UNSET)
+        tariff_type: TariffInfoDtoTariffType | Unset
+        if isinstance(_tariff_type, Unset):
+            tariff_type = UNSET
+        else:
+            tariff_type = TariffInfoDtoTariffType(_tariff_type)
+
         assertions = []
         _assertions = d.pop("assertions", UNSET)
         for assertions_item_data in _assertions or []:
@@ -153,6 +169,7 @@ class TariffInfoDto:
             time_tariff=time_tariff,
             time_step_size_in_minutes=time_step_size_in_minutes,
             time_grace_period_in_minutes=time_grace_period_in_minutes,
+            tariff_type=tariff_type,
             assertions=assertions,
         )
 
