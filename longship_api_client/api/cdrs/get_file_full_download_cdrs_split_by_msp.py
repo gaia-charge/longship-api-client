@@ -87,7 +87,7 @@ def sync_detailed(
 ) -> Response[FileContentResult | LongshipError]:
     """Gets a file of full-download cdrs split by msp.
 
-     Gets a file of full-download cdrs split by msp, taken the filters into account.
+     The DownloadSplitByMsp API is deprecated. Please use the new data export endpoints.
 
     Args:
         from_ (datetime.datetime | Unset):
@@ -121,7 +121,7 @@ def sync(
 ) -> FileContentResult | LongshipError | None:
     """Gets a file of full-download cdrs split by msp.
 
-     Gets a file of full-download cdrs split by msp, taken the filters into account.
+     The DownloadSplitByMsp API is deprecated. Please use the new data export endpoints.
 
     Args:
         from_ (datetime.datetime | Unset):
@@ -150,7 +150,7 @@ async def asyncio_detailed(
 ) -> Response[FileContentResult | LongshipError]:
     """Gets a file of full-download cdrs split by msp.
 
-     Gets a file of full-download cdrs split by msp, taken the filters into account.
+     The DownloadSplitByMsp API is deprecated. Please use the new data export endpoints.
 
     Args:
         from_ (datetime.datetime | Unset):
@@ -182,7 +182,7 @@ async def asyncio(
 ) -> FileContentResult | LongshipError | None:
     """Gets a file of full-download cdrs split by msp.
 
-     Gets a file of full-download cdrs split by msp, taken the filters into account.
+     The DownloadSplitByMsp API is deprecated. Please use the new data export endpoints.
 
     Args:
         from_ (datetime.datetime | Unset):

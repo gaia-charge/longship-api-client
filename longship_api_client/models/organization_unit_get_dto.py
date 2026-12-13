@@ -23,9 +23,9 @@ class OrganizationUnitGetDto:
     """
     Attributes:
         id (str):
+        name (str): The name of the ou.
         code (str):
         parent_id (str | Unset):
-        name (str | Unset): The name of the ou.
         ou_type (OrganizationUnitGetDtoOuType | Unset): This is the type of the OU: None(default), Company, Departement
             or Reimbursee.
         external_reference (str | Unset): This property can be used to link this OU to another system.
@@ -52,9 +52,9 @@ class OrganizationUnitGetDto:
     """
 
     id: str
+    name: str
     code: str
     parent_id: str | Unset = UNSET
-    name: str | Unset = UNSET
     ou_type: OrganizationUnitGetDtoOuType | Unset = UNSET
     external_reference: str | Unset = UNSET
     grid_owner_reference: str | Unset = UNSET
@@ -82,11 +82,11 @@ class OrganizationUnitGetDto:
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
+        name = self.name
+
         code = self.code
 
         parent_id = self.parent_id
-
-        name = self.name
 
         ou_type: str | Unset = UNSET
         if not isinstance(self.ou_type, Unset):
@@ -143,13 +143,12 @@ class OrganizationUnitGetDto:
         field_dict.update(
             {
                 "id": id,
+                "name": name,
                 "code": code,
             }
         )
         if parent_id is not UNSET:
             field_dict["parentId"] = parent_id
-        if name is not UNSET:
-            field_dict["name"] = name
         if ou_type is not UNSET:
             field_dict["ouType"] = ou_type
         if external_reference is not UNSET:
@@ -204,11 +203,11 @@ class OrganizationUnitGetDto:
         d = dict(src_dict)
         id = d.pop("id")
 
+        name = d.pop("name")
+
         code = d.pop("code")
 
         parent_id = d.pop("parentId", UNSET)
-
-        name = d.pop("name", UNSET)
 
         _ou_type = d.pop("ouType", UNSET)
         ou_type: OrganizationUnitGetDtoOuType | Unset
@@ -271,9 +270,9 @@ class OrganizationUnitGetDto:
 
         organization_unit_get_dto = cls(
             id=id,
+            name=name,
             code=code,
             parent_id=parent_id,
-            name=name,
             ou_type=ou_type,
             external_reference=external_reference,
             grid_owner_reference=grid_owner_reference,

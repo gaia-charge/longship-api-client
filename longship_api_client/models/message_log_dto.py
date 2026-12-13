@@ -29,6 +29,7 @@ class MessageLogDto:
         tenant_id (str | Unset):
         payload (str | Unset):
         timestamp (datetime.datetime | Unset):
+        is_invalid_ocpp (bool | Unset):
     """
 
     id: str | Unset = UNSET
@@ -40,6 +41,7 @@ class MessageLogDto:
     tenant_id: str | Unset = UNSET
     payload: str | Unset = UNSET
     timestamp: datetime.datetime | Unset = UNSET
+    is_invalid_ocpp: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -69,6 +71,8 @@ class MessageLogDto:
         if not isinstance(self.timestamp, Unset):
             timestamp = self.timestamp.isoformat()
 
+        is_invalid_ocpp = self.is_invalid_ocpp
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -90,6 +94,8 @@ class MessageLogDto:
             field_dict["payload"] = payload
         if timestamp is not UNSET:
             field_dict["timestamp"] = timestamp
+        if is_invalid_ocpp is not UNSET:
+            field_dict["isInvalidOcpp"] = is_invalid_ocpp
 
         return field_dict
 
@@ -134,6 +140,8 @@ class MessageLogDto:
         else:
             timestamp = isoparse(_timestamp)
 
+        is_invalid_ocpp = d.pop("isInvalidOcpp", UNSET)
+
         message_log_dto = cls(
             id=id,
             charge_point_id=charge_point_id,
@@ -144,6 +152,7 @@ class MessageLogDto:
             tenant_id=tenant_id,
             payload=payload,
             timestamp=timestamp,
+            is_invalid_ocpp=is_invalid_ocpp,
         )
 
         message_log_dto.additional_properties = d

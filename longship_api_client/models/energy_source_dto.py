@@ -17,11 +17,11 @@ class EnergySourceDto:
     """
     Attributes:
         source (EnergySourceDtoSource | Unset):  Default: EnergySourceDtoSource.NUCLEAR.
-        percentage (int | Unset):
+        percentage (float | Unset):
     """
 
     source: EnergySourceDtoSource | Unset = EnergySourceDtoSource.NUCLEAR
-    percentage: int | Unset = UNSET
+    percentage: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -25,6 +25,8 @@ class TariffInfoDto:
         start_tariff (float | Unset):
         tariff_price (float | Unset):
         parking_tariff (float | Unset):
+        max_price (float | Unset):
+        vat (float | Unset):
         parking_step_size_in_minutes (int | Unset):
         parking_grace_period_in_minutes (int | Unset):
         parking_always_active_after_in_minutes (int | Unset):
@@ -40,6 +42,8 @@ class TariffInfoDto:
     start_tariff: float | Unset = UNSET
     tariff_price: float | Unset = UNSET
     parking_tariff: float | Unset = UNSET
+    max_price: float | Unset = UNSET
+    vat: float | Unset = UNSET
     parking_step_size_in_minutes: int | Unset = UNSET
     parking_grace_period_in_minutes: int | Unset = UNSET
     parking_always_active_after_in_minutes: int | Unset = UNSET
@@ -60,6 +64,10 @@ class TariffInfoDto:
         tariff_price = self.tariff_price
 
         parking_tariff = self.parking_tariff
+
+        max_price = self.max_price
+
+        vat = self.vat
 
         parking_step_size_in_minutes = self.parking_step_size_in_minutes
 
@@ -97,6 +105,10 @@ class TariffInfoDto:
             field_dict["tariffPrice"] = tariff_price
         if parking_tariff is not UNSET:
             field_dict["parkingTariff"] = parking_tariff
+        if max_price is not UNSET:
+            field_dict["maxPrice"] = max_price
+        if vat is not UNSET:
+            field_dict["vat"] = vat
         if parking_step_size_in_minutes is not UNSET:
             field_dict["parkingStepSizeInMinutes"] = parking_step_size_in_minutes
         if parking_grace_period_in_minutes is not UNSET:
@@ -131,6 +143,10 @@ class TariffInfoDto:
 
         parking_tariff = d.pop("parkingTariff", UNSET)
 
+        max_price = d.pop("maxPrice", UNSET)
+
+        vat = d.pop("vat", UNSET)
+
         parking_step_size_in_minutes = d.pop("parkingStepSizeInMinutes", UNSET)
 
         parking_grace_period_in_minutes = d.pop("parkingGracePeriodInMinutes", UNSET)
@@ -145,7 +161,7 @@ class TariffInfoDto:
 
         _tariff_type = d.pop("tariffType", UNSET)
         tariff_type: TariffInfoDtoTariffType | Unset
-        if isinstance(_tariff_type, Unset):
+        if isinstance(_tariff_type, Unset) or _tariff_type is None:
             tariff_type = UNSET
         else:
             tariff_type = TariffInfoDtoTariffType(_tariff_type)
@@ -163,6 +179,8 @@ class TariffInfoDto:
             start_tariff=start_tariff,
             tariff_price=tariff_price,
             parking_tariff=parking_tariff,
+            max_price=max_price,
+            vat=vat,
             parking_step_size_in_minutes=parking_step_size_in_minutes,
             parking_grace_period_in_minutes=parking_grace_period_in_minutes,
             parking_always_active_after_in_minutes=parking_always_active_after_in_minutes,

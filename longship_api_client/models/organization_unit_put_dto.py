@@ -20,7 +20,7 @@ T = TypeVar("T", bound="OrganizationUnitPutDto")
 class OrganizationUnitPutDto:
     """
     Attributes:
-        name (str | Unset): The name of the ou.
+        name (str): The name of the ou.
         ou_type (OrganizationUnitPutDtoOuType | Unset): This is the type of the OU: None(default), Company, Departement
             or Reimbursee.
         external_reference (str | Unset): This property can be used to link this OU to another system.
@@ -44,7 +44,7 @@ class OrganizationUnitPutDto:
         financial_details (OrganizationUnitFinancialDetailsDto | Unset):
     """
 
-    name: str | Unset = UNSET
+    name: str
     ou_type: OrganizationUnitPutDtoOuType | Unset = UNSET
     external_reference: str | Unset = UNSET
     grid_owner_reference: str | Unset = UNSET
@@ -116,9 +116,11 @@ class OrganizationUnitPutDto:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if name is not UNSET:
-            field_dict["name"] = name
+        field_dict.update(
+            {
+                "name": name,
+            }
+        )
         if ou_type is not UNSET:
             field_dict["ouType"] = ou_type
         if external_reference is not UNSET:
@@ -167,7 +169,7 @@ class OrganizationUnitPutDto:
         from ..models.organization_unit_financial_details_dto import OrganizationUnitFinancialDetailsDto
 
         d = dict(src_dict)
-        name = d.pop("name", UNSET)
+        name = d.pop("name")
 
         _ou_type = d.pop("ouType", UNSET)
         ou_type: OrganizationUnitPutDtoOuType | Unset

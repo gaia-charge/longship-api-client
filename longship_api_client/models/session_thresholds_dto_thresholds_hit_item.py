@@ -3,6 +3,7 @@ from enum import Enum
 
 class SessionThresholdsDtoThresholdsHitItem(str, Enum):
     CHECKCHARGINGSPEED = "CheckChargingSpeed"
+    CHECKPERIODSINSESSIONBOUNDS = "CheckPeriodsInSessionBounds"
     CHECKSESSIONINFUTURE = "CheckSessionInFuture"
     MAXKWHAC = "MaxKwhAc"
     MAXKWHDC = "MaxKwhDc"

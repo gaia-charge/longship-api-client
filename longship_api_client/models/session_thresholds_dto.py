@@ -32,6 +32,7 @@ class SessionThresholdsDto:
         max_session_age_in_days (SessionThresholdValueDtoInt32 | Unset):
         check_charging_speed (SessionThresholdCheckDto | Unset):
         check_session_in_future (SessionThresholdCheckDto | Unset):
+        check_periods_in_session_bounds (SessionThresholdCheckDto | Unset):
     """
 
     thresholds_hit: list[SessionThresholdsDtoThresholdsHitItem] | Unset = UNSET
@@ -44,6 +45,7 @@ class SessionThresholdsDto:
     max_session_age_in_days: SessionThresholdValueDtoInt32 | Unset = UNSET
     check_charging_speed: SessionThresholdCheckDto | Unset = UNSET
     check_session_in_future: SessionThresholdCheckDto | Unset = UNSET
+    check_periods_in_session_bounds: SessionThresholdCheckDto | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -90,6 +92,10 @@ class SessionThresholdsDto:
         if not isinstance(self.check_session_in_future, Unset):
             check_session_in_future = self.check_session_in_future.to_dict()
 
+        check_periods_in_session_bounds: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.check_periods_in_session_bounds, Unset):
+            check_periods_in_session_bounds = self.check_periods_in_session_bounds.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -113,6 +119,8 @@ class SessionThresholdsDto:
             field_dict["checkChargingSpeed"] = check_charging_speed
         if check_session_in_future is not UNSET:
             field_dict["checkSessionInFuture"] = check_session_in_future
+        if check_periods_in_session_bounds is not UNSET:
+            field_dict["checkPeriodsInSessionBounds"] = check_periods_in_session_bounds
 
         return field_dict
 
@@ -193,6 +201,13 @@ class SessionThresholdsDto:
         else:
             check_session_in_future = SessionThresholdCheckDto.from_dict(_check_session_in_future)
 
+        _check_periods_in_session_bounds = d.pop("checkPeriodsInSessionBounds", UNSET)
+        check_periods_in_session_bounds: SessionThresholdCheckDto | Unset
+        if isinstance(_check_periods_in_session_bounds, Unset) or _check_periods_in_session_bounds is None:
+            check_periods_in_session_bounds = UNSET
+        else:
+            check_periods_in_session_bounds = SessionThresholdCheckDto.from_dict(_check_periods_in_session_bounds)
+
         session_thresholds_dto = cls(
             thresholds_hit=thresholds_hit,
             min_kwh_ac=min_kwh_ac,
@@ -204,6 +219,7 @@ class SessionThresholdsDto:
             max_session_age_in_days=max_session_age_in_days,
             check_charging_speed=check_charging_speed,
             check_session_in_future=check_session_in_future,
+            check_periods_in_session_bounds=check_periods_in_session_bounds,
         )
 
         session_thresholds_dto.additional_properties = d

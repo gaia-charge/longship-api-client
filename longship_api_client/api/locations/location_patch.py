@@ -5,15 +5,15 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.location_patch_dto import LocationPatchDto
 from ...models.longship_error import LongshipError
-from ...models.tariff_put_dto import TariffPutDto
 from ...types import Response
 
 
 def _get_kwargs(
     id: str,
     *,
-    body: TariffPutDto,
+    body: LocationPatchDto,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -79,7 +79,7 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TariffPutDto,
+    body: LocationPatchDto,
 ) -> Response[Any | LongshipError]:
     """Patches the Location.
 
@@ -87,7 +87,7 @@ def sync_detailed(
 
     Args:
         id (str):
-        body (TariffPutDto):
+        body (LocationPatchDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,7 +113,7 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TariffPutDto,
+    body: LocationPatchDto,
 ) -> Any | LongshipError | None:
     """Patches the Location.
 
@@ -121,7 +121,7 @@ def sync(
 
     Args:
         id (str):
-        body (TariffPutDto):
+        body (LocationPatchDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -142,7 +142,7 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TariffPutDto,
+    body: LocationPatchDto,
 ) -> Response[Any | LongshipError]:
     """Patches the Location.
 
@@ -150,7 +150,7 @@ async def asyncio_detailed(
 
     Args:
         id (str):
-        body (TariffPutDto):
+        body (LocationPatchDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,7 +174,7 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TariffPutDto,
+    body: LocationPatchDto,
 ) -> Any | LongshipError | None:
     """Patches the Location.
 
@@ -182,7 +182,7 @@ async def asyncio(
 
     Args:
         id (str):
-        body (TariffPutDto):
+        body (LocationPatchDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

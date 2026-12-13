@@ -101,3 +101,10 @@ This client was generated with [`openapi-python-client`](https://pypi.org/projec
 ```
 openapi-python-client generate --path longship-api-client/fixtures/longship_24-06-23.json
 ```
+
+Longship sends `null` for many optional fields, which the generated `from_dict` methods only treat as unset after
+this edit. Run it inside the repo after every regeneration:
+
+```
+grep -rlE 'if isinstance\(_[a-z0-9_]+, Unset\):$' longship_api_client | xargs sed -i '' -E 's/if isinstance\(_([a-z0-9_]+), Unset\):$/if isinstance(_\1, Unset) or _\1 is None:/'
+```

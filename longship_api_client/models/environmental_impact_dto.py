@@ -17,11 +17,11 @@ class EnvironmentalImpactDto:
     """
     Attributes:
         category (EnvironmentalImpactDtoCategory | Unset):  Default: EnvironmentalImpactDtoCategory.NUCLEAR_WASTE.
-        amount (int | Unset):
+        amount (float | Unset):
     """
 
     category: EnvironmentalImpactDtoCategory | Unset = EnvironmentalImpactDtoCategory.NUCLEAR_WASTE
-    amount: int | Unset = UNSET
+    amount: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -68,6 +68,9 @@ class SessionDto:
         delay_in_minutes (int | Unset):
         parking_time_start (datetime.datetime | Unset):
         parking_time_always_active_start (datetime.datetime | Unset):
+        is_managed (bool | Unset):
+        is_direct_payment (bool | Unset):
+        authorization_id (str | Unset):
     """
 
     id: str | Unset = UNSET
@@ -108,6 +111,9 @@ class SessionDto:
     delay_in_minutes: int | Unset = UNSET
     parking_time_start: datetime.datetime | Unset = UNSET
     parking_time_always_active_start: datetime.datetime | Unset = UNSET
+    is_managed: bool | Unset = UNSET
+    is_direct_payment: bool | Unset = UNSET
+    authorization_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -225,6 +231,12 @@ class SessionDto:
         if not isinstance(self.parking_time_always_active_start, Unset):
             parking_time_always_active_start = self.parking_time_always_active_start.isoformat()
 
+        is_managed = self.is_managed
+
+        is_direct_payment = self.is_direct_payment
+
+        authorization_id = self.authorization_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -304,6 +316,12 @@ class SessionDto:
             field_dict["parkingTimeStart"] = parking_time_start
         if parking_time_always_active_start is not UNSET:
             field_dict["parkingTimeAlwaysActiveStart"] = parking_time_always_active_start
+        if is_managed is not UNSET:
+            field_dict["isManaged"] = is_managed
+        if is_direct_payment is not UNSET:
+            field_dict["isDirectPayment"] = is_direct_payment
+        if authorization_id is not UNSET:
+            field_dict["authorizationId"] = authorization_id
 
         return field_dict
 
@@ -474,6 +492,12 @@ class SessionDto:
         else:
             parking_time_always_active_start = isoparse(_parking_time_always_active_start)
 
+        is_managed = d.pop("isManaged", UNSET)
+
+        is_direct_payment = d.pop("isDirectPayment", UNSET)
+
+        authorization_id = d.pop("authorizationId", UNSET)
+
         session_dto = cls(
             id=id,
             tenant_id=tenant_id,
@@ -513,6 +537,9 @@ class SessionDto:
             delay_in_minutes=delay_in_minutes,
             parking_time_start=parking_time_start,
             parking_time_always_active_start=parking_time_always_active_start,
+            is_managed=is_managed,
+            is_direct_payment=is_direct_payment,
+            authorization_id=authorization_id,
         )
 
         session_dto.additional_properties = d

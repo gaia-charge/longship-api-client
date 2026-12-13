@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,6 +11,10 @@ from ..models.chargepoint_connector_dto_operational_status import ChargepointCon
 from ..models.chargepoint_connector_dto_power_type import ChargepointConnectorDtoPowerType
 from ..models.chargepoint_connector_dto_standard import ChargepointConnectorDtoStandard
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.terminal_reference_dto import TerminalReferenceDto
+
 
 T = TypeVar("T", bound="ChargepointConnectorDto")
 
@@ -30,6 +34,7 @@ class ChargepointConnectorDto:
         max_electric_power (int | Unset):
         tariff_id (str | Unset):
         ad_hoc_tariff_id (str | Unset):
+        terminals (list[TerminalReferenceDto] | Unset):
     """
 
     id: str | Unset = UNSET
@@ -44,6 +49,7 @@ class ChargepointConnectorDto:
     max_electric_power: int | Unset = UNSET
     tariff_id: str | Unset = UNSET
     ad_hoc_tariff_id: str | Unset = UNSET
+    terminals: list[TerminalReferenceDto] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -75,6 +81,13 @@ class ChargepointConnectorDto:
 
         ad_hoc_tariff_id = self.ad_hoc_tariff_id
 
+        terminals: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.terminals, Unset):
+            terminals = []
+            for terminals_item_data in self.terminals:
+                terminals_item = terminals_item_data.to_dict()
+                terminals.append(terminals_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -98,11 +111,15 @@ class ChargepointConnectorDto:
             field_dict["tariffId"] = tariff_id
         if ad_hoc_tariff_id is not UNSET:
             field_dict["adHocTariffId"] = ad_hoc_tariff_id
+        if terminals is not UNSET:
+            field_dict["terminals"] = terminals
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.terminal_reference_dto import TerminalReferenceDto
+
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -144,6 +161,13 @@ class ChargepointConnectorDto:
 
         ad_hoc_tariff_id = d.pop("adHocTariffId", UNSET)
 
+        terminals = []
+        _terminals = d.pop("terminals", UNSET)
+        for terminals_item_data in _terminals or []:
+            terminals_item = TerminalReferenceDto.from_dict(terminals_item_data)
+
+            terminals.append(terminals_item)
+
         chargepoint_connector_dto = cls(
             id=id,
             operational_status=operational_status,
@@ -155,6 +179,7 @@ class ChargepointConnectorDto:
             max_electric_power=max_electric_power,
             tariff_id=tariff_id,
             ad_hoc_tariff_id=ad_hoc_tariff_id,
+            terminals=terminals,
         )
 
         chargepoint_connector_dto.additional_properties = d

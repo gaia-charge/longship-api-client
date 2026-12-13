@@ -8,6 +8,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.tariff_distribution_history_dto_distribution_source import TariffDistributionHistoryDtoDistributionSource
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="TariffDistributionHistoryDto")
@@ -22,6 +23,8 @@ class TariffDistributionHistoryDto:
         fixed_tenant_k_wh_fee (float | Unset):
         percentage_fee_customer (float | Unset):
         percentage_fee_tenant (float | Unset):
+        distribution_source (TariffDistributionHistoryDtoDistributionSource | Unset):  Default:
+            TariffDistributionHistoryDtoDistributionSource.CPO.
     """
 
     valid_from: datetime.datetime | Unset = UNSET
@@ -29,6 +32,9 @@ class TariffDistributionHistoryDto:
     fixed_tenant_k_wh_fee: float | Unset = UNSET
     percentage_fee_customer: float | Unset = UNSET
     percentage_fee_tenant: float | Unset = UNSET
+    distribution_source: TariffDistributionHistoryDtoDistributionSource | Unset = (
+        TariffDistributionHistoryDtoDistributionSource.CPO
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,6 +50,10 @@ class TariffDistributionHistoryDto:
 
         percentage_fee_tenant = self.percentage_fee_tenant
 
+        distribution_source: str | Unset = UNSET
+        if not isinstance(self.distribution_source, Unset):
+            distribution_source = self.distribution_source.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -57,6 +67,8 @@ class TariffDistributionHistoryDto:
             field_dict["percentageFeeCustomer"] = percentage_fee_customer
         if percentage_fee_tenant is not UNSET:
             field_dict["percentageFeeTenant"] = percentage_fee_tenant
+        if distribution_source is not UNSET:
+            field_dict["distributionSource"] = distribution_source
 
         return field_dict
 
@@ -78,12 +90,20 @@ class TariffDistributionHistoryDto:
 
         percentage_fee_tenant = d.pop("percentageFeeTenant", UNSET)
 
+        _distribution_source = d.pop("distributionSource", UNSET)
+        distribution_source: TariffDistributionHistoryDtoDistributionSource | Unset
+        if isinstance(_distribution_source, Unset) or _distribution_source is None:
+            distribution_source = UNSET
+        else:
+            distribution_source = TariffDistributionHistoryDtoDistributionSource(_distribution_source)
+
         tariff_distribution_history_dto = cls(
             valid_from=valid_from,
             energy_compensation=energy_compensation,
             fixed_tenant_k_wh_fee=fixed_tenant_k_wh_fee,
             percentage_fee_customer=percentage_fee_customer,
             percentage_fee_tenant=percentage_fee_tenant,
+            distribution_source=distribution_source,
         )
 
         tariff_distribution_history_dto.additional_properties = d

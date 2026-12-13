@@ -42,6 +42,7 @@ class LocationPutDto:
         coordinates (GeoLocationDto):
         time_zone (str):
         last_updated (datetime.datetime):
+        ou (str):
         publish_allowed_to (list[PublishTokenTypeDto] | Unset):
         name (str | Unset):
         house_number (str | Unset):
@@ -63,7 +64,6 @@ class LocationPutDto:
         deleted_on (datetime.datetime | Unset):
         has_reimbursement (bool | Unset):
         reimburse_info (ReimburseInfoDto | Unset):
-        ou (str | Unset):
         ou_id (str | Unset):
         ou_name (str | Unset):
         external_reference_1 (str | Unset):
@@ -81,6 +81,7 @@ class LocationPutDto:
     coordinates: GeoLocationDto
     time_zone: str
     last_updated: datetime.datetime
+    ou: str
     publish_allowed_to: list[PublishTokenTypeDto] | Unset = UNSET
     name: str | Unset = UNSET
     house_number: str | Unset = UNSET
@@ -102,7 +103,6 @@ class LocationPutDto:
     deleted_on: datetime.datetime | Unset = UNSET
     has_reimbursement: bool | Unset = UNSET
     reimburse_info: ReimburseInfoDto | Unset = UNSET
-    ou: str | Unset = UNSET
     ou_id: str | Unset = UNSET
     ou_name: str | Unset = UNSET
     external_reference_1: str | Unset = UNSET
@@ -130,6 +130,8 @@ class LocationPutDto:
         time_zone = self.time_zone
 
         last_updated = self.last_updated.isoformat()
+
+        ou = self.ou
 
         publish_allowed_to: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.publish_allowed_to, Unset):
@@ -219,8 +221,6 @@ class LocationPutDto:
         if not isinstance(self.reimburse_info, Unset):
             reimburse_info = self.reimburse_info.to_dict()
 
-        ou = self.ou
-
         ou_id = self.ou_id
 
         ou_name = self.ou_name
@@ -245,6 +245,7 @@ class LocationPutDto:
                 "coordinates": coordinates,
                 "time_zone": time_zone,
                 "last_updated": last_updated,
+                "ou": ou,
             }
         )
         if publish_allowed_to is not UNSET:
@@ -289,8 +290,6 @@ class LocationPutDto:
             field_dict["hasReimbursement"] = has_reimbursement
         if reimburse_info is not UNSET:
             field_dict["reimburseInfo"] = reimburse_info
-        if ou is not UNSET:
-            field_dict["ou"] = ou
         if ou_id is not UNSET:
             field_dict["ouId"] = ou_id
         if ou_name is not UNSET:
@@ -337,6 +336,8 @@ class LocationPutDto:
         time_zone = d.pop("time_zone")
 
         last_updated = isoparse(d.pop("last_updated"))
+
+        ou = d.pop("ou")
 
         publish_allowed_to = []
         _publish_allowed_to = d.pop("publish_allowed_to", UNSET)
@@ -450,8 +451,6 @@ class LocationPutDto:
         else:
             reimburse_info = ReimburseInfoDto.from_dict(_reimburse_info)
 
-        ou = d.pop("ou", UNSET)
-
         ou_id = d.pop("ouId", UNSET)
 
         ou_name = d.pop("ouName", UNSET)
@@ -473,6 +472,7 @@ class LocationPutDto:
             coordinates=coordinates,
             time_zone=time_zone,
             last_updated=last_updated,
+            ou=ou,
             publish_allowed_to=publish_allowed_to,
             name=name,
             house_number=house_number,
@@ -494,7 +494,6 @@ class LocationPutDto:
             deleted_on=deleted_on,
             has_reimbursement=has_reimbursement,
             reimburse_info=reimburse_info,
-            ou=ou,
             ou_id=ou_id,
             ou_name=ou_name,
             external_reference_1=external_reference_1,

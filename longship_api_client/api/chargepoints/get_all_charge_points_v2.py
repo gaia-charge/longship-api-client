@@ -23,6 +23,8 @@ def _get_kwargs(
     search_property: GetAllChargePointsV2SearchProperty | Unset = GetAllChargePointsV2SearchProperty.CHARGEPOINTID,
     is_online: bool | Unset = UNSET,
     tariff_id: str | Unset = UNSET,
+    product_id: str | Unset = UNSET,
+    ad_hoc_tariff_id: str | Unset = UNSET,
     operationalstatus: GetAllChargePointsV2Operationalstatus | Unset = GetAllChargePointsV2Operationalstatus.AVAILABLE,
     accesstype: GetAllChargePointsV2Accesstype | Unset = GetAllChargePointsV2Accesstype.PUBLIC,
     chargerpowertype: GetAllChargePointsV2Chargerpowertype | Unset = GetAllChargePointsV2Chargerpowertype.AC,
@@ -52,6 +54,10 @@ def _get_kwargs(
     params["isOnline"] = is_online
 
     params["tariffId"] = tariff_id
+
+    params["productId"] = product_id
+
+    params["adHocTariffId"] = ad_hoc_tariff_id
 
     json_operationalstatus: str | Unset = UNSET
     if not isinstance(operationalstatus, Unset):
@@ -158,6 +164,8 @@ def sync_detailed(
     search_property: GetAllChargePointsV2SearchProperty | Unset = GetAllChargePointsV2SearchProperty.CHARGEPOINTID,
     is_online: bool | Unset = UNSET,
     tariff_id: str | Unset = UNSET,
+    product_id: str | Unset = UNSET,
+    ad_hoc_tariff_id: str | Unset = UNSET,
     operationalstatus: GetAllChargePointsV2Operationalstatus | Unset = GetAllChargePointsV2Operationalstatus.AVAILABLE,
     accesstype: GetAllChargePointsV2Accesstype | Unset = GetAllChargePointsV2Accesstype.PUBLIC,
     chargerpowertype: GetAllChargePointsV2Chargerpowertype | Unset = GetAllChargePointsV2Chargerpowertype.AC,
@@ -182,6 +190,8 @@ def sync_detailed(
             GetAllChargePointsV2SearchProperty.CHARGEPOINTID.
         is_online (bool | Unset):
         tariff_id (str | Unset):
+        product_id (str | Unset):
+        ad_hoc_tariff_id (str | Unset):
         operationalstatus (GetAllChargePointsV2Operationalstatus | Unset):  Default:
             GetAllChargePointsV2Operationalstatus.AVAILABLE.
         accesstype (GetAllChargePointsV2Accesstype | Unset):  Default:
@@ -213,6 +223,8 @@ def sync_detailed(
         search_property=search_property,
         is_online=is_online,
         tariff_id=tariff_id,
+        product_id=product_id,
+        ad_hoc_tariff_id=ad_hoc_tariff_id,
         operationalstatus=operationalstatus,
         accesstype=accesstype,
         chargerpowertype=chargerpowertype,
@@ -242,6 +254,8 @@ def sync(
     search_property: GetAllChargePointsV2SearchProperty | Unset = GetAllChargePointsV2SearchProperty.CHARGEPOINTID,
     is_online: bool | Unset = UNSET,
     tariff_id: str | Unset = UNSET,
+    product_id: str | Unset = UNSET,
+    ad_hoc_tariff_id: str | Unset = UNSET,
     operationalstatus: GetAllChargePointsV2Operationalstatus | Unset = GetAllChargePointsV2Operationalstatus.AVAILABLE,
     accesstype: GetAllChargePointsV2Accesstype | Unset = GetAllChargePointsV2Accesstype.PUBLIC,
     chargerpowertype: GetAllChargePointsV2Chargerpowertype | Unset = GetAllChargePointsV2Chargerpowertype.AC,
@@ -266,6 +280,8 @@ def sync(
             GetAllChargePointsV2SearchProperty.CHARGEPOINTID.
         is_online (bool | Unset):
         tariff_id (str | Unset):
+        product_id (str | Unset):
+        ad_hoc_tariff_id (str | Unset):
         operationalstatus (GetAllChargePointsV2Operationalstatus | Unset):  Default:
             GetAllChargePointsV2Operationalstatus.AVAILABLE.
         accesstype (GetAllChargePointsV2Accesstype | Unset):  Default:
@@ -298,6 +314,8 @@ def sync(
         search_property=search_property,
         is_online=is_online,
         tariff_id=tariff_id,
+        product_id=product_id,
+        ad_hoc_tariff_id=ad_hoc_tariff_id,
         operationalstatus=operationalstatus,
         accesstype=accesstype,
         chargerpowertype=chargerpowertype,
@@ -321,6 +339,8 @@ async def asyncio_detailed(
     search_property: GetAllChargePointsV2SearchProperty | Unset = GetAllChargePointsV2SearchProperty.CHARGEPOINTID,
     is_online: bool | Unset = UNSET,
     tariff_id: str | Unset = UNSET,
+    product_id: str | Unset = UNSET,
+    ad_hoc_tariff_id: str | Unset = UNSET,
     operationalstatus: GetAllChargePointsV2Operationalstatus | Unset = GetAllChargePointsV2Operationalstatus.AVAILABLE,
     accesstype: GetAllChargePointsV2Accesstype | Unset = GetAllChargePointsV2Accesstype.PUBLIC,
     chargerpowertype: GetAllChargePointsV2Chargerpowertype | Unset = GetAllChargePointsV2Chargerpowertype.AC,
@@ -345,6 +365,8 @@ async def asyncio_detailed(
             GetAllChargePointsV2SearchProperty.CHARGEPOINTID.
         is_online (bool | Unset):
         tariff_id (str | Unset):
+        product_id (str | Unset):
+        ad_hoc_tariff_id (str | Unset):
         operationalstatus (GetAllChargePointsV2Operationalstatus | Unset):  Default:
             GetAllChargePointsV2Operationalstatus.AVAILABLE.
         accesstype (GetAllChargePointsV2Accesstype | Unset):  Default:
@@ -376,6 +398,8 @@ async def asyncio_detailed(
         search_property=search_property,
         is_online=is_online,
         tariff_id=tariff_id,
+        product_id=product_id,
+        ad_hoc_tariff_id=ad_hoc_tariff_id,
         operationalstatus=operationalstatus,
         accesstype=accesstype,
         chargerpowertype=chargerpowertype,
@@ -403,6 +427,8 @@ async def asyncio(
     search_property: GetAllChargePointsV2SearchProperty | Unset = GetAllChargePointsV2SearchProperty.CHARGEPOINTID,
     is_online: bool | Unset = UNSET,
     tariff_id: str | Unset = UNSET,
+    product_id: str | Unset = UNSET,
+    ad_hoc_tariff_id: str | Unset = UNSET,
     operationalstatus: GetAllChargePointsV2Operationalstatus | Unset = GetAllChargePointsV2Operationalstatus.AVAILABLE,
     accesstype: GetAllChargePointsV2Accesstype | Unset = GetAllChargePointsV2Accesstype.PUBLIC,
     chargerpowertype: GetAllChargePointsV2Chargerpowertype | Unset = GetAllChargePointsV2Chargerpowertype.AC,
@@ -427,6 +453,8 @@ async def asyncio(
             GetAllChargePointsV2SearchProperty.CHARGEPOINTID.
         is_online (bool | Unset):
         tariff_id (str | Unset):
+        product_id (str | Unset):
+        ad_hoc_tariff_id (str | Unset):
         operationalstatus (GetAllChargePointsV2Operationalstatus | Unset):  Default:
             GetAllChargePointsV2Operationalstatus.AVAILABLE.
         accesstype (GetAllChargePointsV2Accesstype | Unset):  Default:
@@ -460,6 +488,8 @@ async def asyncio(
             search_property=search_property,
             is_online=is_online,
             tariff_id=tariff_id,
+            product_id=product_id,
+            ad_hoc_tariff_id=ad_hoc_tariff_id,
             operationalstatus=operationalstatus,
             accesstype=accesstype,
             chargerpowertype=chargerpowertype,

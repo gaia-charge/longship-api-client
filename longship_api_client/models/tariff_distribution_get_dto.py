@@ -8,6 +8,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.tariff_distribution_get_dto_distribution_source import TariffDistributionGetDtoDistributionSource
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -28,6 +29,8 @@ class TariffDistributionGetDto:
         fixed_tenant_k_wh_fee (float | Unset):
         percentage_fee_customer (float | Unset):
         percentage_fee_tenant (float | Unset):
+        distribution_source (TariffDistributionGetDtoDistributionSource | Unset):  Default:
+            TariffDistributionGetDtoDistributionSource.CPO.
         price_history (list[TariffDistributionHistoryDto] | Unset):
         created (datetime.datetime | Unset):
         deleted (datetime.datetime | Unset):
@@ -41,6 +44,9 @@ class TariffDistributionGetDto:
     fixed_tenant_k_wh_fee: float | Unset = UNSET
     percentage_fee_customer: float | Unset = UNSET
     percentage_fee_tenant: float | Unset = UNSET
+    distribution_source: TariffDistributionGetDtoDistributionSource | Unset = (
+        TariffDistributionGetDtoDistributionSource.CPO
+    )
     price_history: list[TariffDistributionHistoryDto] | Unset = UNSET
     created: datetime.datetime | Unset = UNSET
     deleted: datetime.datetime | Unset = UNSET
@@ -61,6 +67,10 @@ class TariffDistributionGetDto:
         percentage_fee_customer = self.percentage_fee_customer
 
         percentage_fee_tenant = self.percentage_fee_tenant
+
+        distribution_source: str | Unset = UNSET
+        if not isinstance(self.distribution_source, Unset):
+            distribution_source = self.distribution_source.value
 
         price_history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.price_history, Unset):
@@ -100,6 +110,8 @@ class TariffDistributionGetDto:
             field_dict["percentageFeeCustomer"] = percentage_fee_customer
         if percentage_fee_tenant is not UNSET:
             field_dict["percentageFeeTenant"] = percentage_fee_tenant
+        if distribution_source is not UNSET:
+            field_dict["distributionSource"] = distribution_source
         if price_history is not UNSET:
             field_dict["priceHistory"] = price_history
         if created is not UNSET:
@@ -129,6 +141,13 @@ class TariffDistributionGetDto:
         percentage_fee_customer = d.pop("percentageFeeCustomer", UNSET)
 
         percentage_fee_tenant = d.pop("percentageFeeTenant", UNSET)
+
+        _distribution_source = d.pop("distributionSource", UNSET)
+        distribution_source: TariffDistributionGetDtoDistributionSource | Unset
+        if isinstance(_distribution_source, Unset) or _distribution_source is None:
+            distribution_source = UNSET
+        else:
+            distribution_source = TariffDistributionGetDtoDistributionSource(_distribution_source)
 
         price_history = []
         _price_history = d.pop("priceHistory", UNSET)
@@ -166,6 +185,7 @@ class TariffDistributionGetDto:
             fixed_tenant_k_wh_fee=fixed_tenant_k_wh_fee,
             percentage_fee_customer=percentage_fee_customer,
             percentage_fee_tenant=percentage_fee_tenant,
+            distribution_source=distribution_source,
             price_history=price_history,
             created=created,
             deleted=deleted,

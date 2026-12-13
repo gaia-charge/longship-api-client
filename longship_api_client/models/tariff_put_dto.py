@@ -15,6 +15,8 @@ if TYPE_CHECKING:
     from ..models.pricing_element import PricingElement
     from ..models.private_emp_tariff_dto import PrivateEmpTariffDto
     from ..models.reimburse_token import ReimburseToken
+    from ..models.roaming_connection_filter_dto import RoamingConnectionFilterDto
+    from ..models.tariff_description import TariffDescription
     from ..models.tariff_restriction import TariffRestriction
 
 
@@ -31,6 +33,8 @@ class TariffPutDto:
         start_tariff (float | Unset):
         price (float | Unset):
         parking_tariff (float | Unset):
+        max_price (float | Unset):
+        vat (float | Unset):
         parking_step_size_in_minutes (int | Unset):
         parking_grace_period_in_minutes (int | Unset):
         parking_tariff_restrictions (list[TariffRestriction] | Unset):
@@ -47,6 +51,9 @@ class TariffPutDto:
         ou_id (str | Unset):
         ou_name (str | Unset):
         pricing_elements (list[PricingElement] | Unset):
+        is_ocpi_payments_tariff (bool | Unset):
+        descriptions (list[TariffDescription] | Unset):
+        roaming_connection_filter (RoamingConnectionFilterDto | Unset):
     """
 
     name: str | Unset = UNSET
@@ -55,6 +62,8 @@ class TariffPutDto:
     start_tariff: float | Unset = UNSET
     price: float | Unset = UNSET
     parking_tariff: float | Unset = UNSET
+    max_price: float | Unset = UNSET
+    vat: float | Unset = UNSET
     parking_step_size_in_minutes: int | Unset = UNSET
     parking_grace_period_in_minutes: int | Unset = UNSET
     parking_tariff_restrictions: list[TariffRestriction] | Unset = UNSET
@@ -71,6 +80,9 @@ class TariffPutDto:
     ou_id: str | Unset = UNSET
     ou_name: str | Unset = UNSET
     pricing_elements: list[PricingElement] | Unset = UNSET
+    is_ocpi_payments_tariff: bool | Unset = UNSET
+    descriptions: list[TariffDescription] | Unset = UNSET
+    roaming_connection_filter: RoamingConnectionFilterDto | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -87,6 +99,10 @@ class TariffPutDto:
         price = self.price
 
         parking_tariff = self.parking_tariff
+
+        max_price = self.max_price
+
+        vat = self.vat
 
         parking_step_size_in_minutes = self.parking_step_size_in_minutes
 
@@ -139,6 +155,19 @@ class TariffPutDto:
                 pricing_elements_item = pricing_elements_item_data.to_dict()
                 pricing_elements.append(pricing_elements_item)
 
+        is_ocpi_payments_tariff = self.is_ocpi_payments_tariff
+
+        descriptions: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.descriptions, Unset):
+            descriptions = []
+            for descriptions_item_data in self.descriptions:
+                descriptions_item = descriptions_item_data.to_dict()
+                descriptions.append(descriptions_item)
+
+        roaming_connection_filter: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.roaming_connection_filter, Unset):
+            roaming_connection_filter = self.roaming_connection_filter.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -154,6 +183,10 @@ class TariffPutDto:
             field_dict["price"] = price
         if parking_tariff is not UNSET:
             field_dict["parkingTariff"] = parking_tariff
+        if max_price is not UNSET:
+            field_dict["maxPrice"] = max_price
+        if vat is not UNSET:
+            field_dict["vat"] = vat
         if parking_step_size_in_minutes is not UNSET:
             field_dict["parkingStepSizeInMinutes"] = parking_step_size_in_minutes
         if parking_grace_period_in_minutes is not UNSET:
@@ -186,6 +219,12 @@ class TariffPutDto:
             field_dict["ouName"] = ou_name
         if pricing_elements is not UNSET:
             field_dict["pricingElements"] = pricing_elements
+        if is_ocpi_payments_tariff is not UNSET:
+            field_dict["isOcpiPaymentsTariff"] = is_ocpi_payments_tariff
+        if descriptions is not UNSET:
+            field_dict["descriptions"] = descriptions
+        if roaming_connection_filter is not UNSET:
+            field_dict["roamingConnectionFilter"] = roaming_connection_filter
 
         return field_dict
 
@@ -194,6 +233,8 @@ class TariffPutDto:
         from ..models.pricing_element import PricingElement
         from ..models.private_emp_tariff_dto import PrivateEmpTariffDto
         from ..models.reimburse_token import ReimburseToken
+        from ..models.roaming_connection_filter_dto import RoamingConnectionFilterDto
+        from ..models.tariff_description import TariffDescription
         from ..models.tariff_restriction import TariffRestriction
 
         d = dict(src_dict)
@@ -213,6 +254,10 @@ class TariffPutDto:
         price = d.pop("price", UNSET)
 
         parking_tariff = d.pop("parkingTariff", UNSET)
+
+        max_price = d.pop("maxPrice", UNSET)
+
+        vat = d.pop("vat", UNSET)
 
         parking_step_size_in_minutes = d.pop("parkingStepSizeInMinutes", UNSET)
 
@@ -271,6 +316,22 @@ class TariffPutDto:
 
             pricing_elements.append(pricing_elements_item)
 
+        is_ocpi_payments_tariff = d.pop("isOcpiPaymentsTariff", UNSET)
+
+        descriptions = []
+        _descriptions = d.pop("descriptions", UNSET)
+        for descriptions_item_data in _descriptions or []:
+            descriptions_item = TariffDescription.from_dict(descriptions_item_data)
+
+            descriptions.append(descriptions_item)
+
+        _roaming_connection_filter = d.pop("roamingConnectionFilter", UNSET)
+        roaming_connection_filter: RoamingConnectionFilterDto | Unset
+        if isinstance(_roaming_connection_filter, Unset) or _roaming_connection_filter is None:
+            roaming_connection_filter = UNSET
+        else:
+            roaming_connection_filter = RoamingConnectionFilterDto.from_dict(_roaming_connection_filter)
+
         tariff_put_dto = cls(
             name=name,
             hubject_id=hubject_id,
@@ -278,6 +339,8 @@ class TariffPutDto:
             start_tariff=start_tariff,
             price=price,
             parking_tariff=parking_tariff,
+            max_price=max_price,
+            vat=vat,
             parking_step_size_in_minutes=parking_step_size_in_minutes,
             parking_grace_period_in_minutes=parking_grace_period_in_minutes,
             parking_tariff_restrictions=parking_tariff_restrictions,
@@ -294,6 +357,9 @@ class TariffPutDto:
             ou_id=ou_id,
             ou_name=ou_name,
             pricing_elements=pricing_elements,
+            is_ocpi_payments_tariff=is_ocpi_payments_tariff,
+            descriptions=descriptions,
+            roaming_connection_filter=roaming_connection_filter,
         )
 
         tariff_put_dto.additional_properties = d

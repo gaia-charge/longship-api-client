@@ -59,6 +59,8 @@ class CdrDto:
         financial_type (CdrDtoFinancialType | Unset):  Default: CdrDtoFinancialType.DEBIT.
         debit_cdr_id (str | Unset):
         reimbursement_type (CdrDtoReimbursementType | Unset):  Default: CdrDtoReimbursementType.ORGANIZATIONUNIT.
+        is_managed (bool | Unset):
+        authorization_id (str | Unset):
     """
 
     id: str | Unset = UNSET
@@ -93,6 +95,8 @@ class CdrDto:
     financial_type: CdrDtoFinancialType | Unset = CdrDtoFinancialType.DEBIT
     debit_cdr_id: str | Unset = UNSET
     reimbursement_type: CdrDtoReimbursementType | Unset = CdrDtoReimbursementType.ORGANIZATIONUNIT
+    is_managed: bool | Unset = UNSET
+    authorization_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -189,6 +193,10 @@ class CdrDto:
         if not isinstance(self.reimbursement_type, Unset):
             reimbursement_type = self.reimbursement_type.value
 
+        is_managed = self.is_managed
+
+        authorization_id = self.authorization_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -256,6 +264,10 @@ class CdrDto:
             field_dict["debitCdrId"] = debit_cdr_id
         if reimbursement_type is not UNSET:
             field_dict["reimbursementType"] = reimbursement_type
+        if is_managed is not UNSET:
+            field_dict["isManaged"] = is_managed
+        if authorization_id is not UNSET:
+            field_dict["authorizationId"] = authorization_id
 
         return field_dict
 
@@ -396,6 +408,10 @@ class CdrDto:
         else:
             reimbursement_type = CdrDtoReimbursementType(_reimbursement_type)
 
+        is_managed = d.pop("isManaged", UNSET)
+
+        authorization_id = d.pop("authorizationId", UNSET)
+
         cdr_dto = cls(
             id=id,
             tenant_id=tenant_id,
@@ -429,6 +445,8 @@ class CdrDto:
             financial_type=financial_type,
             debit_cdr_id=debit_cdr_id,
             reimbursement_type=reimbursement_type,
+            is_managed=is_managed,
+            authorization_id=authorization_id,
         )
 
         cdr_dto.additional_properties = d

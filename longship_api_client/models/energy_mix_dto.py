@@ -20,14 +20,18 @@ T = TypeVar("T", bound="EnergyMixDto")
 class EnergyMixDto:
     """
     Attributes:
-        is_green_energy (bool | Unset):
-        energy_sources (list[EnergySourceDto] | Unset):
-        environ_impact (list[EnvironmentalImpactDto] | Unset):
+        is_green_energy (bool): True if 100% from regenerative sources. (CO2 and nuclear waste is zero).
+        energy_sources (list[EnergySourceDto] | Unset): Energy sources of this locationâ€™s tariff.
+        environ_impact (list[EnvironmentalImpactDto] | Unset): Environmental impact of this locationâ€™s tariff.
+        supplier_name (str | Unset): The name of the energy supplier.
+        energy_product_name (str | Unset): The name of the energy product.
     """
 
-    is_green_energy: bool | Unset = UNSET
+    is_green_energy: bool
     energy_sources: list[EnergySourceDto] | Unset = UNSET
     environ_impact: list[EnvironmentalImpactDto] | Unset = UNSET
+    supplier_name: str | Unset = UNSET
+    energy_product_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,15 +51,25 @@ class EnergyMixDto:
                 environ_impact_item = environ_impact_item_data.to_dict()
                 environ_impact.append(environ_impact_item)
 
+        supplier_name = self.supplier_name
+
+        energy_product_name = self.energy_product_name
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if is_green_energy is not UNSET:
-            field_dict["is_green_energy"] = is_green_energy
+        field_dict.update(
+            {
+                "is_green_energy": is_green_energy,
+            }
+        )
         if energy_sources is not UNSET:
             field_dict["energy_sources"] = energy_sources
         if environ_impact is not UNSET:
             field_dict["environ_impact"] = environ_impact
+        if supplier_name is not UNSET:
+            field_dict["supplier_name"] = supplier_name
+        if energy_product_name is not UNSET:
+            field_dict["energy_product_name"] = energy_product_name
 
         return field_dict
 
@@ -65,7 +79,7 @@ class EnergyMixDto:
         from ..models.environmental_impact_dto import EnvironmentalImpactDto
 
         d = dict(src_dict)
-        is_green_energy = d.pop("is_green_energy", UNSET)
+        is_green_energy = d.pop("is_green_energy")
 
         energy_sources = []
         _energy_sources = d.pop("energy_sources", UNSET)
@@ -81,10 +95,16 @@ class EnergyMixDto:
 
             environ_impact.append(environ_impact_item)
 
+        supplier_name = d.pop("supplier_name", UNSET)
+
+        energy_product_name = d.pop("energy_product_name", UNSET)
+
         energy_mix_dto = cls(
             is_green_energy=is_green_energy,
             energy_sources=energy_sources,
             environ_impact=environ_impact,
+            supplier_name=supplier_name,
+            energy_product_name=energy_product_name,
         )
 
         energy_mix_dto.additional_properties = d

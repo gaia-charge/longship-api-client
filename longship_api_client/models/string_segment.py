@@ -20,6 +20,7 @@ class StringSegment:
         length (int | Unset):
         value (str | Unset):
         has_value (bool | Unset):
+        item (str | Unset):
     """
 
     buffer: str | Unset = UNSET
@@ -27,6 +28,7 @@ class StringSegment:
     length: int | Unset = UNSET
     value: str | Unset = UNSET
     has_value: bool | Unset = UNSET
+    item: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +41,8 @@ class StringSegment:
         value = self.value
 
         has_value = self.has_value
+
+        item = self.item
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,6 +57,8 @@ class StringSegment:
             field_dict["value"] = value
         if has_value is not UNSET:
             field_dict["hasValue"] = has_value
+        if item is not UNSET:
+            field_dict["item"] = item
 
         return field_dict
 
@@ -69,12 +75,15 @@ class StringSegment:
 
         has_value = d.pop("hasValue", UNSET)
 
+        item = d.pop("item", UNSET)
+
         string_segment = cls(
             buffer=buffer,
             offset=offset,
             length=length,
             value=value,
             has_value=has_value,
+            item=item,
         )
 
         string_segment.additional_properties = d

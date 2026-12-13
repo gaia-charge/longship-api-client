@@ -67,7 +67,7 @@ def sync_detailed(
 ) -> Response[Any | LongshipError]:
     """Deletes a webhook.
 
-     Deletes a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):
@@ -98,7 +98,7 @@ def sync(
 ) -> Any | LongshipError | None:
     """Deletes a webhook.
 
-     Deletes a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):
@@ -124,7 +124,7 @@ async def asyncio_detailed(
 ) -> Response[Any | LongshipError]:
     """Deletes a webhook.
 
-     Deletes a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):
@@ -153,7 +153,7 @@ async def asyncio(
 ) -> Any | LongshipError | None:
     """Deletes a webhook.
 
-     Deletes a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):

@@ -28,6 +28,7 @@ class StartedByInfoDto:
             StartedByInfoDtoAuthorizationState.APPROVEDBYREMOTE.
         roaming_platform_connection_id (str | Unset):
         is_guest_usage (bool | Unset):
+        is_plug_and_charge_session (bool | Unset):
     """
 
     token_info: StartedByTokenDto | Unset = UNSET
@@ -37,6 +38,7 @@ class StartedByInfoDto:
     )
     roaming_platform_connection_id: str | Unset = UNSET
     is_guest_usage: bool | Unset = UNSET
+    is_plug_and_charge_session: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -56,6 +58,8 @@ class StartedByInfoDto:
 
         is_guest_usage = self.is_guest_usage
 
+        is_plug_and_charge_session = self.is_plug_and_charge_session
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -69,6 +73,8 @@ class StartedByInfoDto:
             field_dict["roamingPlatformConnectionId"] = roaming_platform_connection_id
         if is_guest_usage is not UNSET:
             field_dict["isGuestUsage"] = is_guest_usage
+        if is_plug_and_charge_session is not UNSET:
+            field_dict["isPlugAndChargeSession"] = is_plug_and_charge_session
 
         return field_dict
 
@@ -102,12 +108,15 @@ class StartedByInfoDto:
 
         is_guest_usage = d.pop("isGuestUsage", UNSET)
 
+        is_plug_and_charge_session = d.pop("isPlugAndChargeSession", UNSET)
+
         started_by_info_dto = cls(
             token_info=token_info,
             roaming_platform_type=roaming_platform_type,
             authorization_state=authorization_state,
             roaming_platform_connection_id=roaming_platform_connection_id,
             is_guest_usage=is_guest_usage,
+            is_plug_and_charge_session=is_plug_and_charge_session,
         )
 
         started_by_info_dto.additional_properties = d

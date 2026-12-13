@@ -6,6 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.tariff_distribution_put_dto_distribution_source import TariffDistributionPutDtoDistributionSource
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="TariffDistributionPutDto")
@@ -21,6 +22,8 @@ class TariffDistributionPutDto:
         fixed_tenant_k_wh_fee (float | Unset):
         percentage_fee_customer (float | Unset):
         percentage_fee_tenant (float | Unset):
+        distribution_source (TariffDistributionPutDtoDistributionSource | Unset):  Default:
+            TariffDistributionPutDtoDistributionSource.CPO.
     """
 
     name: str | Unset = UNSET
@@ -29,6 +32,9 @@ class TariffDistributionPutDto:
     fixed_tenant_k_wh_fee: float | Unset = UNSET
     percentage_fee_customer: float | Unset = UNSET
     percentage_fee_tenant: float | Unset = UNSET
+    distribution_source: TariffDistributionPutDtoDistributionSource | Unset = (
+        TariffDistributionPutDtoDistributionSource.CPO
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,6 +49,10 @@ class TariffDistributionPutDto:
         percentage_fee_customer = self.percentage_fee_customer
 
         percentage_fee_tenant = self.percentage_fee_tenant
+
+        distribution_source: str | Unset = UNSET
+        if not isinstance(self.distribution_source, Unset):
+            distribution_source = self.distribution_source.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,6 +69,8 @@ class TariffDistributionPutDto:
             field_dict["percentageFeeCustomer"] = percentage_fee_customer
         if percentage_fee_tenant is not UNSET:
             field_dict["percentageFeeTenant"] = percentage_fee_tenant
+        if distribution_source is not UNSET:
+            field_dict["distributionSource"] = distribution_source
 
         return field_dict
 
@@ -77,6 +89,13 @@ class TariffDistributionPutDto:
 
         percentage_fee_tenant = d.pop("percentageFeeTenant", UNSET)
 
+        _distribution_source = d.pop("distributionSource", UNSET)
+        distribution_source: TariffDistributionPutDtoDistributionSource | Unset
+        if isinstance(_distribution_source, Unset) or _distribution_source is None:
+            distribution_source = UNSET
+        else:
+            distribution_source = TariffDistributionPutDtoDistributionSource(_distribution_source)
+
         tariff_distribution_put_dto = cls(
             name=name,
             ou_code=ou_code,
@@ -84,6 +103,7 @@ class TariffDistributionPutDto:
             fixed_tenant_k_wh_fee=fixed_tenant_k_wh_fee,
             percentage_fee_customer=percentage_fee_customer,
             percentage_fee_tenant=percentage_fee_tenant,
+            distribution_source=distribution_source,
         )
 
         tariff_distribution_put_dto.additional_properties = d

@@ -7,15 +7,24 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.longship_error import LongshipError
 from ...models.session_dto import SessionDto
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     id: str,
+    *,
+    exclude_telemetry: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+
+    params["excludeTelemetry"] = exclude_telemetry
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": f"/v1/sessions/{id}",
+        "params": params,
     }
 
     return _kwargs
@@ -70,6 +79,7 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_telemetry: bool | Unset = UNSET,
 ) -> Response[LongshipError | SessionDto]:
     """Gets the session.
 
@@ -77,6 +87,7 @@ def sync_detailed(
 
     Args:
         id (str):
+        exclude_telemetry (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -88,6 +99,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        exclude_telemetry=exclude_telemetry,
     )
 
     response = client.get_httpx_client().request(
@@ -101,6 +113,7 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_telemetry: bool | Unset = UNSET,
 ) -> LongshipError | SessionDto | None:
     """Gets the session.
 
@@ -108,6 +121,7 @@ def sync(
 
     Args:
         id (str):
+        exclude_telemetry (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -120,6 +134,7 @@ def sync(
     return sync_detailed(
         id=id,
         client=client,
+        exclude_telemetry=exclude_telemetry,
     ).parsed
 
 
@@ -127,6 +142,7 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_telemetry: bool | Unset = UNSET,
 ) -> Response[LongshipError | SessionDto]:
     """Gets the session.
 
@@ -134,6 +150,7 @@ async def asyncio_detailed(
 
     Args:
         id (str):
+        exclude_telemetry (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -145,6 +162,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        exclude_telemetry=exclude_telemetry,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -156,6 +174,7 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_telemetry: bool | Unset = UNSET,
 ) -> LongshipError | SessionDto | None:
     """Gets the session.
 
@@ -163,6 +182,7 @@ async def asyncio(
 
     Args:
         id (str):
+        exclude_telemetry (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,5 +196,6 @@ async def asyncio(
         await asyncio_detailed(
             id=id,
             client=client,
+            exclude_telemetry=exclude_telemetry,
         )
     ).parsed

@@ -44,6 +44,7 @@ from .chargepoint_connector_dto_standard import ChargepointConnectorDtoStandard
 from .chargepoint_dto import ChargepointDto
 from .chargepoint_dto_connectivity_status import ChargepointDtoConnectivityStatus
 from .chargepoint_evse_dto import ChargepointEVSEDto
+from .chargepoint_patch_dto import ChargepointPatchDto
 from .chargepoint_put_dto import ChargepointPutDto
 from .chargepoint_status_dto import ChargepointStatusDto
 from .chargepoint_status_dto_connectivity_status import ChargepointStatusDtoConnectivityStatus
@@ -79,8 +80,6 @@ from .custom_data_type_additional_properties_additional_property import (
 )
 from .data_transfer_request import DataTransferRequest
 from .display_text_dto import DisplayTextDto
-from .dynamic_tariff_get_dto import DynamicTariffGetDto
-from .dynamic_tariff_get_dto_tariff_type import DynamicTariffGetDtoTariffType
 from .energy_mix_dto import EnergyMixDto
 from .energy_source_dto import EnergySourceDto
 from .energy_source_dto_source import EnergySourceDtoSource
@@ -149,6 +148,7 @@ from .location_evse_dto import LocationEVSEDto
 from .location_evse_dto_capabilities_item import LocationEVSEDtoCapabilitiesItem
 from .location_evse_dto_parking_restrictions_item import LocationEVSEDtoParkingRestrictionsItem
 from .location_evse_dto_status import LocationEVSEDtoStatus
+from .location_patch_dto import LocationPatchDto
 from .location_post_dto import LocationPostDto
 from .location_post_dto_facilities_item import LocationPostDtoFacilitiesItem
 from .location_post_dto_parking_type import LocationPostDtoParkingType
@@ -209,8 +209,11 @@ from .remote_stop_transaction_request import RemoteStopTransactionRequest
 from .reserve_now_request import ReserveNowRequest
 from .reset_request import ResetRequest
 from .reset_request_type import ResetRequestType
+from .roaming_connection_filter_dto import RoamingConnectionFilterDto
 from .send_local_list_request import SendLocalListRequest
 from .send_local_list_request_update_type import SendLocalListRequestUpdateType
+from .session_approval_status_patch_dto import SessionApprovalStatusPatchDto
+from .session_approval_status_patch_dto_approval_status import SessionApprovalStatusPatchDtoApprovalStatus
 from .session_dto import SessionDto
 from .session_dto_approval_status import SessionDtoApprovalStatus
 from .session_dto_review_scenario_type import SessionDtoReviewScenarioType
@@ -248,10 +251,15 @@ from .status_schedule_dto_status import StatusScheduleDtoStatus
 from .string_segment import StringSegment
 from .tariff_assertion_dto import TariffAssertionDto
 from .tariff_assertion_dto_tariff_type import TariffAssertionDtoTariffType
+from .tariff_description import TariffDescription
 from .tariff_distribution_get_dto import TariffDistributionGetDto
+from .tariff_distribution_get_dto_distribution_source import TariffDistributionGetDtoDistributionSource
 from .tariff_distribution_history_dto import TariffDistributionHistoryDto
+from .tariff_distribution_history_dto_distribution_source import TariffDistributionHistoryDtoDistributionSource
 from .tariff_distribution_post_dto import TariffDistributionPostDto
+from .tariff_distribution_post_dto_distribution_source import TariffDistributionPostDtoDistributionSource
 from .tariff_distribution_put_dto import TariffDistributionPutDto
+from .tariff_distribution_put_dto_distribution_source import TariffDistributionPutDtoDistributionSource
 from .tariff_dto import TariffDto
 from .tariff_dto_reimburse_type import TariffDtoReimburseType
 from .tariff_dto_tariff_type import TariffDtoTariffType
@@ -268,6 +276,7 @@ from .tariff_put_dto import TariffPutDto
 from .tariff_put_dto_reimburse_type import TariffPutDtoReimburseType
 from .tariff_restriction import TariffRestriction
 from .tariff_restriction_day_of_week import TariffRestrictionDayOfWeek
+from .terminal_reference_dto import TerminalReferenceDto
 from .token_info_dto import TokenInfoDto
 from .token_info_dto_token_type import TokenInfoDtoTokenType
 from .trigger_message_request import TriggerMessageRequest
@@ -328,6 +337,7 @@ __all__ = (
     "ChargepointDto",
     "ChargepointDtoConnectivityStatus",
     "ChargepointEVSEDto",
+    "ChargepointPatchDto",
     "ChargepointPutDto",
     "ChargepointStatusDto",
     "ChargepointStatusDtoConnectivityStatus",
@@ -361,8 +371,6 @@ __all__ = (
     "CustomDataTypeAdditionalPropertiesAdditionalProperty",
     "DataTransferRequest",
     "DisplayTextDto",
-    "DynamicTariffGetDto",
-    "DynamicTariffGetDtoTariffType",
     "EnergyMixDto",
     "EnergySourceDto",
     "EnergySourceDtoSource",
@@ -431,6 +439,7 @@ __all__ = (
     "LocationEVSEDtoCapabilitiesItem",
     "LocationEVSEDtoParkingRestrictionsItem",
     "LocationEVSEDtoStatus",
+    "LocationPatchDto",
     "LocationPostDto",
     "LocationPostDtoFacilitiesItem",
     "LocationPostDtoParkingType",
@@ -491,8 +500,11 @@ __all__ = (
     "ReserveNowRequest",
     "ResetRequest",
     "ResetRequestType",
+    "RoamingConnectionFilterDto",
     "SendLocalListRequest",
     "SendLocalListRequestUpdateType",
+    "SessionApprovalStatusPatchDto",
+    "SessionApprovalStatusPatchDtoApprovalStatus",
     "SessionDto",
     "SessionDtoApprovalStatus",
     "SessionDtoReviewScenarioType",
@@ -528,10 +540,15 @@ __all__ = (
     "StringSegment",
     "TariffAssertionDto",
     "TariffAssertionDtoTariffType",
+    "TariffDescription",
     "TariffDistributionGetDto",
+    "TariffDistributionGetDtoDistributionSource",
     "TariffDistributionHistoryDto",
+    "TariffDistributionHistoryDtoDistributionSource",
     "TariffDistributionPostDto",
+    "TariffDistributionPostDtoDistributionSource",
     "TariffDistributionPutDto",
+    "TariffDistributionPutDtoDistributionSource",
     "TariffDto",
     "TariffDtoReimburseType",
     "TariffDtoTariffType",
@@ -548,6 +565,7 @@ __all__ = (
     "TariffPutDtoReimburseType",
     "TariffRestriction",
     "TariffRestrictionDayOfWeek",
+    "TerminalReferenceDto",
     "TokenInfoDto",
     "TokenInfoDtoTokenType",
     "TriggerMessageRequest",

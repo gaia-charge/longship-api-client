@@ -81,7 +81,7 @@ def sync_detailed(
 ) -> Response[Any | LongshipError]:
     """Creates a webhook.
 
-     Creates a new webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         body (WebhookPostDto):
@@ -112,7 +112,7 @@ def sync(
 ) -> Any | LongshipError | None:
     """Creates a webhook.
 
-     Creates a new webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         body (WebhookPostDto):
@@ -138,7 +138,7 @@ async def asyncio_detailed(
 ) -> Response[Any | LongshipError]:
     """Creates a webhook.
 
-     Creates a new webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         body (WebhookPostDto):
@@ -167,7 +167,7 @@ async def asyncio(
 ) -> Any | LongshipError | None:
     """Creates a webhook.
 
-     Creates a new webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         body (WebhookPostDto):

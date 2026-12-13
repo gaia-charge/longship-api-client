@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,6 +28,7 @@ class ConnectorDto:
         max_amperage (int | Unset):
         max_electric_power (int | Unset):
         calc_max_electric_power (bool | Unset):
+        tariff_ids (list[str] | Unset):
         terms_and_conditions (str | Unset):
         last_updated (datetime.datetime | Unset):
     """
@@ -40,6 +41,7 @@ class ConnectorDto:
     max_amperage: int | Unset = UNSET
     max_electric_power: int | Unset = UNSET
     calc_max_electric_power: bool | Unset = UNSET
+    tariff_ids: list[str] | Unset = UNSET
     terms_and_conditions: str | Unset = UNSET
     last_updated: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -67,6 +69,10 @@ class ConnectorDto:
 
         calc_max_electric_power = self.calc_max_electric_power
 
+        tariff_ids: list[str] | Unset = UNSET
+        if not isinstance(self.tariff_ids, Unset):
+            tariff_ids = self.tariff_ids
+
         terms_and_conditions = self.terms_and_conditions
 
         last_updated: str | Unset = UNSET
@@ -92,6 +98,8 @@ class ConnectorDto:
             field_dict["max_electric_power"] = max_electric_power
         if calc_max_electric_power is not UNSET:
             field_dict["calc_max_electric_power"] = calc_max_electric_power
+        if tariff_ids is not UNSET:
+            field_dict["tariff_ids"] = tariff_ids
         if terms_and_conditions is not UNSET:
             field_dict["terms_and_conditions"] = terms_and_conditions
         if last_updated is not UNSET:
@@ -133,6 +141,8 @@ class ConnectorDto:
 
         calc_max_electric_power = d.pop("calc_max_electric_power", UNSET)
 
+        tariff_ids = cast(list[str], d.pop("tariff_ids", UNSET))
+
         terms_and_conditions = d.pop("terms_and_conditions", UNSET)
 
         _last_updated = d.pop("last_updated", UNSET)
@@ -151,6 +161,7 @@ class ConnectorDto:
             max_amperage=max_amperage,
             max_electric_power=max_electric_power,
             calc_max_electric_power=calc_max_electric_power,
+            tariff_ids=tariff_ids,
             terms_and_conditions=terms_and_conditions,
             last_updated=last_updated,
         )

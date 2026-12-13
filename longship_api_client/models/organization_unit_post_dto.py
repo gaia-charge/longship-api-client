@@ -21,7 +21,7 @@ class OrganizationUnitPostDto:
     """
     Attributes:
         parent_id (str): The id of parent ou.
-        name (str | Unset): The name of the ou.
+        name (str): The name of the ou.
         ou_type (OrganizationUnitPostDtoOuType | Unset): This is the type of the OU: None(default), Company, Departement
             or Reimbursee.
         external_reference (str | Unset): This property can be used to link this OU to another system.
@@ -46,7 +46,7 @@ class OrganizationUnitPostDto:
     """
 
     parent_id: str
-    name: str | Unset = UNSET
+    name: str
     ou_type: OrganizationUnitPostDtoOuType | Unset = UNSET
     external_reference: str | Unset = UNSET
     grid_owner_reference: str | Unset = UNSET
@@ -123,10 +123,9 @@ class OrganizationUnitPostDto:
         field_dict.update(
             {
                 "parentId": parent_id,
+                "name": name,
             }
         )
-        if name is not UNSET:
-            field_dict["name"] = name
         if ou_type is not UNSET:
             field_dict["ouType"] = ou_type
         if external_reference is not UNSET:
@@ -177,7 +176,7 @@ class OrganizationUnitPostDto:
         d = dict(src_dict)
         parent_id = d.pop("parentId")
 
-        name = d.pop("name", UNSET)
+        name = d.pop("name")
 
         _ou_type = d.pop("ouType", UNSET)
         ou_type: OrganizationUnitPostDtoOuType | Unset

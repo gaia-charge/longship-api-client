@@ -7,15 +7,24 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.cdr_dto import CdrDto
 from ...models.longship_error import LongshipError
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     id: str,
+    *,
+    exclude_charging_periods: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+
+    params["excludeChargingPeriods"] = exclude_charging_periods
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": f"/v1/cdrs/{id}",
+        "params": params,
     }
 
     return _kwargs
@@ -68,6 +77,7 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_charging_periods: bool | Unset = UNSET,
 ) -> Response[CdrDto | LongshipError]:
     """Gets the cdr.
 
@@ -75,6 +85,7 @@ def sync_detailed(
 
     Args:
         id (str):
+        exclude_charging_periods (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -86,6 +97,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        exclude_charging_periods=exclude_charging_periods,
     )
 
     response = client.get_httpx_client().request(
@@ -99,6 +111,7 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_charging_periods: bool | Unset = UNSET,
 ) -> CdrDto | LongshipError | None:
     """Gets the cdr.
 
@@ -106,6 +119,7 @@ def sync(
 
     Args:
         id (str):
+        exclude_charging_periods (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,6 +132,7 @@ def sync(
     return sync_detailed(
         id=id,
         client=client,
+        exclude_charging_periods=exclude_charging_periods,
     ).parsed
 
 
@@ -125,6 +140,7 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_charging_periods: bool | Unset = UNSET,
 ) -> Response[CdrDto | LongshipError]:
     """Gets the cdr.
 
@@ -132,6 +148,7 @@ async def asyncio_detailed(
 
     Args:
         id (str):
+        exclude_charging_periods (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +160,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        exclude_charging_periods=exclude_charging_periods,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -154,6 +172,7 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
+    exclude_charging_periods: bool | Unset = UNSET,
 ) -> CdrDto | LongshipError | None:
     """Gets the cdr.
 
@@ -161,6 +180,7 @@ async def asyncio(
 
     Args:
         id (str):
+        exclude_charging_periods (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,5 +194,6 @@ async def asyncio(
         await asyncio_detailed(
             id=id,
             client=client,
+            exclude_charging_periods=exclude_charging_periods,
         )
     ).parsed

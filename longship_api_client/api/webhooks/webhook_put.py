@@ -89,7 +89,7 @@ def sync_detailed(
 ) -> Response[LongshipError | WebhookGetDto]:
     """Updates a webhook.
 
-     Updates a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):
@@ -123,7 +123,7 @@ def sync(
 ) -> LongshipError | WebhookGetDto | None:
     """Updates a webhook.
 
-     Updates a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):
@@ -152,7 +152,7 @@ async def asyncio_detailed(
 ) -> Response[LongshipError | WebhookGetDto]:
     """Updates a webhook.
 
-     Updates a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):
@@ -184,7 +184,7 @@ async def asyncio(
 ) -> LongshipError | WebhookGetDto | None:
     """Updates a webhook.
 
-     Updates a webhook.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         id (str):

@@ -104,7 +104,7 @@ def sync_detailed(
 ) -> Response[LongshipError | list[WebhookSummaryGetDto]]:
     """Get a list of webhooks.
 
-     Get a paged list of webhooks, taken the filters into account.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         skip (int | Unset):
@@ -147,7 +147,7 @@ def sync(
 ) -> LongshipError | list[WebhookSummaryGetDto] | None:
     """Get a list of webhooks.
 
-     Get a paged list of webhooks, taken the filters into account.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         skip (int | Unset):
@@ -185,7 +185,7 @@ async def asyncio_detailed(
 ) -> Response[LongshipError | list[WebhookSummaryGetDto]]:
     """Get a list of webhooks.
 
-     Get a paged list of webhooks, taken the filters into account.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         skip (int | Unset):
@@ -226,7 +226,7 @@ async def asyncio(
 ) -> LongshipError | list[WebhookSummaryGetDto] | None:
     """Get a list of webhooks.
 
-     Get a paged list of webhooks, taken the filters into account.
+     This endpoint is deprecated. Please use the Webhooks API.
 
     Args:
         skip (int | Unset):

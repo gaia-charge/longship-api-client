@@ -25,6 +25,7 @@ def _get_kwargs(
     charger_to_cpo_only: bool | Unset = UNSET,
     cpo_to_charger_only: bool | Unset = UNSET,
     message_id: str | Unset = UNSET,
+    message_types: list[str] | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -55,6 +56,12 @@ def _get_kwargs(
     params["cpoToChargerOnly"] = cpo_to_charger_only
 
     params["messageId"] = message_id
+
+    json_message_types: list[str] | Unset = UNSET
+    if not isinstance(message_types, Unset):
+        json_message_types = message_types
+
+    params["messageTypes"] = json_message_types
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -129,6 +136,7 @@ def sync_detailed(
     charger_to_cpo_only: bool | Unset = UNSET,
     cpo_to_charger_only: bool | Unset = UNSET,
     message_id: str | Unset = UNSET,
+    message_types: list[str] | Unset = UNSET,
 ) -> Response[LongshipError | list[MessageLogDto]]:
     """Get a list of chargepointmessages.
 
@@ -147,6 +155,7 @@ def sync_detailed(
         charger_to_cpo_only (bool | Unset):
         cpo_to_charger_only (bool | Unset):
         message_id (str | Unset):
+        message_types (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -169,6 +178,7 @@ def sync_detailed(
         charger_to_cpo_only=charger_to_cpo_only,
         cpo_to_charger_only=cpo_to_charger_only,
         message_id=message_id,
+        message_types=message_types,
     )
 
     response = client.get_httpx_client().request(
@@ -193,6 +203,7 @@ def sync(
     charger_to_cpo_only: bool | Unset = UNSET,
     cpo_to_charger_only: bool | Unset = UNSET,
     message_id: str | Unset = UNSET,
+    message_types: list[str] | Unset = UNSET,
 ) -> LongshipError | list[MessageLogDto] | None:
     """Get a list of chargepointmessages.
 
@@ -211,6 +222,7 @@ def sync(
         charger_to_cpo_only (bool | Unset):
         cpo_to_charger_only (bool | Unset):
         message_id (str | Unset):
+        message_types (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -234,6 +246,7 @@ def sync(
         charger_to_cpo_only=charger_to_cpo_only,
         cpo_to_charger_only=cpo_to_charger_only,
         message_id=message_id,
+        message_types=message_types,
     ).parsed
 
 
@@ -252,6 +265,7 @@ async def asyncio_detailed(
     charger_to_cpo_only: bool | Unset = UNSET,
     cpo_to_charger_only: bool | Unset = UNSET,
     message_id: str | Unset = UNSET,
+    message_types: list[str] | Unset = UNSET,
 ) -> Response[LongshipError | list[MessageLogDto]]:
     """Get a list of chargepointmessages.
 
@@ -270,6 +284,7 @@ async def asyncio_detailed(
         charger_to_cpo_only (bool | Unset):
         cpo_to_charger_only (bool | Unset):
         message_id (str | Unset):
+        message_types (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -292,6 +307,7 @@ async def asyncio_detailed(
         charger_to_cpo_only=charger_to_cpo_only,
         cpo_to_charger_only=cpo_to_charger_only,
         message_id=message_id,
+        message_types=message_types,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -314,6 +330,7 @@ async def asyncio(
     charger_to_cpo_only: bool | Unset = UNSET,
     cpo_to_charger_only: bool | Unset = UNSET,
     message_id: str | Unset = UNSET,
+    message_types: list[str] | Unset = UNSET,
 ) -> LongshipError | list[MessageLogDto] | None:
     """Get a list of chargepointmessages.
 
@@ -332,6 +349,7 @@ async def asyncio(
         charger_to_cpo_only (bool | Unset):
         cpo_to_charger_only (bool | Unset):
         message_id (str | Unset):
+        message_types (list[str] | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -356,5 +374,6 @@ async def asyncio(
             charger_to_cpo_only=charger_to_cpo_only,
             cpo_to_charger_only=cpo_to_charger_only,
             message_id=message_id,
+            message_types=message_types,
         )
     ).parsed

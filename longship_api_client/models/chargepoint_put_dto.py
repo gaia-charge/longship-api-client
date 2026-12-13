@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.terminal_reference_dto import TerminalReferenceDto
+
 
 T = TypeVar("T", bound="ChargepointPutDto")
 
@@ -21,6 +25,7 @@ class ChargepointPutDto:
         ou_code (str | Unset):
         tariff_id (str | Unset):
         ad_hoc_tariff_id (str | Unset):
+        terminals (list[TerminalReferenceDto] | Unset):
         sim_card_number (str | Unset):
         is_new (bool | Unset):
         max_capacity_in_kw (float | Unset):
@@ -33,6 +38,7 @@ class ChargepointPutDto:
     ou_code: str | Unset = UNSET
     tariff_id: str | Unset = UNSET
     ad_hoc_tariff_id: str | Unset = UNSET
+    terminals: list[TerminalReferenceDto] | Unset = UNSET
     sim_card_number: str | Unset = UNSET
     is_new: bool | Unset = UNSET
     max_capacity_in_kw: float | Unset = UNSET
@@ -51,6 +57,13 @@ class ChargepointPutDto:
         tariff_id = self.tariff_id
 
         ad_hoc_tariff_id = self.ad_hoc_tariff_id
+
+        terminals: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.terminals, Unset):
+            terminals = []
+            for terminals_item_data in self.terminals:
+                terminals_item = terminals_item_data.to_dict()
+                terminals.append(terminals_item)
 
         sim_card_number = self.sim_card_number
 
@@ -75,6 +88,8 @@ class ChargepointPutDto:
             field_dict["tariffId"] = tariff_id
         if ad_hoc_tariff_id is not UNSET:
             field_dict["adHocTariffId"] = ad_hoc_tariff_id
+        if terminals is not UNSET:
+            field_dict["terminals"] = terminals
         if sim_card_number is not UNSET:
             field_dict["simCardNumber"] = sim_card_number
         if is_new is not UNSET:
@@ -88,6 +103,8 @@ class ChargepointPutDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.terminal_reference_dto import TerminalReferenceDto
+
         d = dict(src_dict)
         display_name = d.pop("displayName", UNSET)
 
@@ -100,6 +117,13 @@ class ChargepointPutDto:
         tariff_id = d.pop("tariffId", UNSET)
 
         ad_hoc_tariff_id = d.pop("adHocTariffId", UNSET)
+
+        terminals = []
+        _terminals = d.pop("terminals", UNSET)
+        for terminals_item_data in _terminals or []:
+            terminals_item = TerminalReferenceDto.from_dict(terminals_item_data)
+
+            terminals.append(terminals_item)
 
         sim_card_number = d.pop("simCardNumber", UNSET)
 
@@ -116,6 +140,7 @@ class ChargepointPutDto:
             ou_code=ou_code,
             tariff_id=tariff_id,
             ad_hoc_tariff_id=ad_hoc_tariff_id,
+            terminals=terminals,
             sim_card_number=sim_card_number,
             is_new=is_new,
             max_capacity_in_kw=max_capacity_in_kw,

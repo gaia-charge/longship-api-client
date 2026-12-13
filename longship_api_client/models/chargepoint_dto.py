@@ -13,6 +13,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.chargepoint_evse_dto import ChargepointEVSEDto
+    from ..models.terminal_reference_dto import TerminalReferenceDto
 
 
 T = TypeVar("T", bound="ChargepointDto")
@@ -51,6 +52,7 @@ class ChargepointDto:
         ou_name (str | Unset):
         tariff_id (str | Unset):
         ad_hoc_tariff_id (str | Unset):
+        terminals (list[TerminalReferenceDto] | Unset):
         tariff_name (str | Unset):
         ad_hoc_tariff_name (str | Unset):
         start_tariff (float | Unset):
@@ -71,6 +73,7 @@ class ChargepointDto:
         is_quarantined (bool | Unset):
         last_known_ocpp_version (str | Unset):
         websocket_disconnected (datetime.datetime | Unset):
+        websocket_is_secure (bool | Unset):
     """
 
     id: str | Unset = UNSET
@@ -101,6 +104,7 @@ class ChargepointDto:
     ou_name: str | Unset = UNSET
     tariff_id: str | Unset = UNSET
     ad_hoc_tariff_id: str | Unset = UNSET
+    terminals: list[TerminalReferenceDto] | Unset = UNSET
     tariff_name: str | Unset = UNSET
     ad_hoc_tariff_name: str | Unset = UNSET
     start_tariff: float | Unset = UNSET
@@ -121,6 +125,7 @@ class ChargepointDto:
     is_quarantined: bool | Unset = UNSET
     last_known_ocpp_version: str | Unset = UNSET
     websocket_disconnected: datetime.datetime | Unset = UNSET
+    websocket_is_secure: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -193,6 +198,13 @@ class ChargepointDto:
 
         ad_hoc_tariff_id = self.ad_hoc_tariff_id
 
+        terminals: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.terminals, Unset):
+            terminals = []
+            for terminals_item_data in self.terminals:
+                terminals_item = terminals_item_data.to_dict()
+                terminals.append(terminals_item)
+
         tariff_name = self.tariff_name
 
         ad_hoc_tariff_name = self.ad_hoc_tariff_name
@@ -236,6 +248,8 @@ class ChargepointDto:
         websocket_disconnected: str | Unset = UNSET
         if not isinstance(self.websocket_disconnected, Unset):
             websocket_disconnected = self.websocket_disconnected.isoformat()
+
+        websocket_is_secure = self.websocket_is_secure
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -283,7 +297,7 @@ class ChargepointDto:
         if allow_any_token is not UNSET:
             field_dict["allowAnyToken"] = allow_any_token
         if date_created is not UNSET:
-            field_dict["dateCreated"] = date_created
+            field_dict["DateCreated"] = date_created
         if updated is not UNSET:
             field_dict["updated"] = updated
         if ou is not UNSET:
@@ -296,6 +310,8 @@ class ChargepointDto:
             field_dict["tariffId"] = tariff_id
         if ad_hoc_tariff_id is not UNSET:
             field_dict["adHocTariffId"] = ad_hoc_tariff_id
+        if terminals is not UNSET:
+            field_dict["terminals"] = terminals
         if tariff_name is not UNSET:
             field_dict["tariffName"] = tariff_name
         if ad_hoc_tariff_name is not UNSET:
@@ -336,12 +352,15 @@ class ChargepointDto:
             field_dict["lastKnownOcppVersion"] = last_known_ocpp_version
         if websocket_disconnected is not UNSET:
             field_dict["websocketDisconnected"] = websocket_disconnected
+        if websocket_is_secure is not UNSET:
+            field_dict["websocketIsSecure"] = websocket_is_secure
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.chargepoint_evse_dto import ChargepointEVSEDto
+        from ..models.terminal_reference_dto import TerminalReferenceDto
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -401,7 +420,7 @@ class ChargepointDto:
 
         allow_any_token = d.pop("allowAnyToken", UNSET)
 
-        _date_created = d.pop("dateCreated", UNSET)
+        _date_created = d.pop("DateCreated", UNSET)
         date_created: datetime.datetime | Unset
         if isinstance(_date_created, Unset) or _date_created is None:
             date_created = UNSET
@@ -424,6 +443,13 @@ class ChargepointDto:
         tariff_id = d.pop("tariffId", UNSET)
 
         ad_hoc_tariff_id = d.pop("adHocTariffId", UNSET)
+
+        terminals = []
+        _terminals = d.pop("terminals", UNSET)
+        for terminals_item_data in _terminals or []:
+            terminals_item = TerminalReferenceDto.from_dict(terminals_item_data)
+
+            terminals.append(terminals_item)
 
         tariff_name = d.pop("tariffName", UNSET)
 
@@ -470,6 +496,8 @@ class ChargepointDto:
         else:
             websocket_disconnected = isoparse(_websocket_disconnected)
 
+        websocket_is_secure = d.pop("websocketIsSecure", UNSET)
+
         chargepoint_dto = cls(
             id=id,
             charge_point_id=charge_point_id,
@@ -499,6 +527,7 @@ class ChargepointDto:
             ou_name=ou_name,
             tariff_id=tariff_id,
             ad_hoc_tariff_id=ad_hoc_tariff_id,
+            terminals=terminals,
             tariff_name=tariff_name,
             ad_hoc_tariff_name=ad_hoc_tariff_name,
             start_tariff=start_tariff,
@@ -519,6 +548,7 @@ class ChargepointDto:
             is_quarantined=is_quarantined,
             last_known_ocpp_version=last_known_ocpp_version,
             websocket_disconnected=websocket_disconnected,
+            websocket_is_secure=websocket_is_secure,
         )
 
         chargepoint_dto.additional_properties = d

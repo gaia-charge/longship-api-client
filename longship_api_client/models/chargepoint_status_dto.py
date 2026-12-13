@@ -29,11 +29,13 @@ class ChargepointStatusDto:
         ou_id (str | Unset):
         ou_name (str | Unset):
         timestamp (datetime.datetime | Unset):
+        last_heartbeat (datetime.datetime | Unset):
         connectivity_status (ChargepointStatusDtoConnectivityStatus | Unset):  Default:
             ChargepointStatusDtoConnectivityStatus.ONLINE.
         connectors (list[ConnectorOperationalStatusDto] | Unset):
         websocket_connected (datetime.datetime | Unset):
         websocket_disconnected (datetime.datetime | Unset):
+        websocket_is_secure (bool | Unset):
     """
 
     id: str | Unset = UNSET
@@ -43,10 +45,12 @@ class ChargepointStatusDto:
     ou_id: str | Unset = UNSET
     ou_name: str | Unset = UNSET
     timestamp: datetime.datetime | Unset = UNSET
+    last_heartbeat: datetime.datetime | Unset = UNSET
     connectivity_status: ChargepointStatusDtoConnectivityStatus | Unset = ChargepointStatusDtoConnectivityStatus.ONLINE
     connectors: list[ConnectorOperationalStatusDto] | Unset = UNSET
     websocket_connected: datetime.datetime | Unset = UNSET
     websocket_disconnected: datetime.datetime | Unset = UNSET
+    websocket_is_secure: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +69,10 @@ class ChargepointStatusDto:
         timestamp: str | Unset = UNSET
         if not isinstance(self.timestamp, Unset):
             timestamp = self.timestamp.isoformat()
+
+        last_heartbeat: str | Unset = UNSET
+        if not isinstance(self.last_heartbeat, Unset):
+            last_heartbeat = self.last_heartbeat.isoformat()
 
         connectivity_status: str | Unset = UNSET
         if not isinstance(self.connectivity_status, Unset):
@@ -85,6 +93,8 @@ class ChargepointStatusDto:
         if not isinstance(self.websocket_disconnected, Unset):
             websocket_disconnected = self.websocket_disconnected.isoformat()
 
+        websocket_is_secure = self.websocket_is_secure
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -102,6 +112,8 @@ class ChargepointStatusDto:
             field_dict["ouName"] = ou_name
         if timestamp is not UNSET:
             field_dict["timestamp"] = timestamp
+        if last_heartbeat is not UNSET:
+            field_dict["lastHeartbeat"] = last_heartbeat
         if connectivity_status is not UNSET:
             field_dict["connectivityStatus"] = connectivity_status
         if connectors is not UNSET:
@@ -110,6 +122,8 @@ class ChargepointStatusDto:
             field_dict["websocketConnected"] = websocket_connected
         if websocket_disconnected is not UNSET:
             field_dict["websocketDisconnected"] = websocket_disconnected
+        if websocket_is_secure is not UNSET:
+            field_dict["websocketIsSecure"] = websocket_is_secure
 
         return field_dict
 
@@ -136,6 +150,13 @@ class ChargepointStatusDto:
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)
+
+        _last_heartbeat = d.pop("lastHeartbeat", UNSET)
+        last_heartbeat: datetime.datetime | Unset
+        if isinstance(_last_heartbeat, Unset) or _last_heartbeat is None:
+            last_heartbeat = UNSET
+        else:
+            last_heartbeat = isoparse(_last_heartbeat)
 
         _connectivity_status = d.pop("connectivityStatus", UNSET)
         connectivity_status: ChargepointStatusDtoConnectivityStatus | Unset
@@ -165,6 +186,8 @@ class ChargepointStatusDto:
         else:
             websocket_disconnected = isoparse(_websocket_disconnected)
 
+        websocket_is_secure = d.pop("websocketIsSecure", UNSET)
+
         chargepoint_status_dto = cls(
             id=id,
             display_name=display_name,
@@ -173,10 +196,12 @@ class ChargepointStatusDto:
             ou_id=ou_id,
             ou_name=ou_name,
             timestamp=timestamp,
+            last_heartbeat=last_heartbeat,
             connectivity_status=connectivity_status,
             connectors=connectors,
             websocket_connected=websocket_connected,
             websocket_disconnected=websocket_disconnected,
+            websocket_is_secure=websocket_is_secure,
         )
 
         chargepoint_status_dto.additional_properties = d
