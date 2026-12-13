@@ -66,8 +66,6 @@ def test_set_charge_point_max_power_posts_charging_profile(mocked):
             "chargingProfilePurpose": "ChargePointMaxProfile",
             "chargingProfileKind": "Absolute",
             "chargingSchedule": _expected_schedule(11000, 1000, 3),
-            # Not set by the wrapper: the generated model defaults recurrency_kind to DAILY (from the OpenAPI spec).
-            "recurrencyKind": "Daily",
         },
     }
 
@@ -95,7 +93,6 @@ def test_set_transaction_max_power_posts_tx_profile(mocked):
             "chargingProfilePurpose": "TxProfile",
             "chargingProfileKind": "Absolute",
             "chargingSchedule": _expected_schedule(7400, 1400, 1),
-            "recurrencyKind": "Daily",
         },
     }
 

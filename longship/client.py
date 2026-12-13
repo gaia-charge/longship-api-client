@@ -42,6 +42,7 @@ from longship_api_client.models.get_composite_schedule_request_charging_rate_uni
 )
 from longship_api_client.models.message_log_dto import MessageLogDto
 from longship_api_client.models.session_dto import SessionDto
+from longship_api_client.types import UNSET
 
 
 class Longship:
@@ -125,6 +126,8 @@ class Longship:
             charging_profile_purpose=CsChargingProfilesChargingProfilePurpose.CHARGEPOINTMAXPROFILE,
             charging_profile_kind=CsChargingProfilesChargingProfileKind.ABSOLUTE,
             charging_schedule=schedule,
+            # The generated model defaults to DAILY; OCPP only allows it for Recurring profiles.
+            recurrency_kind=UNSET,
         )
         request = SetChargingProfileRequest(
             connector_id=0, cs_charging_profiles=profiles
@@ -152,6 +155,7 @@ class Longship:
             charging_profile_purpose=CsChargingProfilesChargingProfilePurpose.TXPROFILE,
             charging_profile_kind=CsChargingProfilesChargingProfileKind.ABSOLUTE,
             charging_schedule=schedule,
+            recurrency_kind=UNSET,
         )
         request = SetChargingProfileRequest(
             connector_id=connector_id, cs_charging_profiles=profiles
