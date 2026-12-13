@@ -68,7 +68,7 @@ class Longship:
             connector_id=connector_id, duration=duration, charging_rate_unit=unit
         )
         response = await send_get_composite_schedule_request.asyncio_detailed(
-            id=chargepoint_id, json_body=request, client=self._client
+            id=chargepoint_id, body=request, client=self._client
         )
         if response.status_code == 404:
             raise ChargepointNotFoundError
@@ -130,7 +130,7 @@ class Longship:
             connector_id=0, cs_charging_profiles=profiles
         )
         return await send_set_charging_profile_request.asyncio_detailed(
-            id=chargepoint_id, json_body=request, client=self._client
+            id=chargepoint_id, body=request, client=self._client
         )
 
     async def set_transaction_max_power(
@@ -157,7 +157,7 @@ class Longship:
             connector_id=connector_id, cs_charging_profiles=profiles
         )
         return await send_set_charging_profile_request.asyncio_detailed(
-            id=chargepoint_id, json_body=request, client=self._client
+            id=chargepoint_id, body=request, client=self._client
         )
 
     async def get_messages(
