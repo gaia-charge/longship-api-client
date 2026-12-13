@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "longship"
-version = "2026.11.2"
+version = "2026.12.13"
 description = "A client library for accessing Longship API"
 
 authors = ["Wojtek Siudzinski <admin@suda.pl>"]
